@@ -1,0 +1,197 @@
+"""HTML parsing helpers for tvtropes.org PmWiki pages.
+
+Parsing strategy
+----------------
+Every PmWiki page wraps its content in ``<div id="main-article"> ... </article>``.
+Within that block:
+
+* The page **title** comes from ``<title>`` (``"Name (Namespace) - TV Tropes"``)
+  or the ``wrapped_title`` span.
+* The **description** is the run of lead ``<p>`` paragraphs *before* the first
+  example folder / example list.
+* **Examples** live under media-type folders: a ``<div class="folderlabel">``
+  giving the media name, followed by a ``<div class="folder">`` whose top-level
+  ``<li>`` items each cite a work via the first ``<a class="twikilink">``.
+* **Cross-references** (related tropes) are ``Main/...`` twikilinks in the lead.
+
+The parser uses BeautifulSoup so nested folder lists are handled structurally
+rather than with brittle regex over deeply nested markup.
+"""
+from __future__ import annotations
+
+import re
+from typing import List, Optional, Tuple
+
+from pytvtropes._clean import clean
+
+_LINK_RE = re.compile(r"/pmwiki/pmwiki\.php/([^/]+)/([^/?#]+)")
+
+
+def _soup(html: str):
+    from bs4 import BeautifulSoup
+
+    return BeautifulSoup(html, "html.parser")
+
+
+def parse_title(html: str) -> str:
+    """Extract the human-readable page title from ``<title>``."""
+    m = re.search(r"<title>(.*?)</title>", html, re.S)
+    if not m:
+        return ""
+    raw = clean(m.group(1))
+    raw = re.sub(r"\s*-\s*TV Tropes\s*$", "", raw)
+    # Drop a trailing "(Namespace)" qualifier; the namespace is tracked apart.
+    raw = re.sub(r"\s*\([^()]+\)\s*$", "", raw).strip()
+    return raw
+
+
+def link_to_id(href: str) -> Optional[Tuple[str, str]]:
+    """``/pmwiki/pmwiki.php/Film/BackToTheFuture`` -> ``("Film", "BackToTheFuture")``."""
+    m = _LINK_RE.search(href or "")
+    if not m:
+        return None
+    return m.group(1), m.group(2)
+
+
+def _article_node(html: str):
+    soup = _soup(html)
+    node = soup.find(id="main-article")
+    return node
+
+
+def parse_description(html: str) -> Tuple[str, List[str]]:
+    """Return ``(description_text, related_main_trope_ids)``.
+
+    The description is the lead paragraphs before the first folder/example
+    list; related tropes are the distinct ``Main/...`` links within them.
+    """
+    node = _article_node(html)
+    if node is None:
+        return "", []
+
+    paras: List[str] = []
+    related: List[str] = []
+    seen = set()
+
+    for p in node.find_all("p", recursive=True):
+        # Stop once we hit the example folders.
+        if p.find("div", class_="folderlabel") or p.find("ul"):
+            break
+        for a in p.find_all("a", class_="twikilink"):
+            parsed = link_to_id(a.get("href", ""))
+            if parsed and parsed[0] == "Main":
+                rid = f"{parsed[0]}/{parsed[1]}"
+                if rid not in seen:
+                    seen.add(rid)
+                    related.append(rid)
+        txt = clean(p.decode_contents())
+        if txt:
+            paras.append(txt)
+
+    return "\n\n".join(paras), related
+
+
+def _media_from_folder_label(label) -> str:
+    return clean(label.get_text())
+
+
+def parse_examples(html: str, trope_id: str) -> Tuple[List[dict], List[str]]:
+    """Extract example edges from a trope page.
+
+    Returns ``(examples, media_types)`` where each example is a dict with keys
+    ``work_namespace``, ``work_page``, ``work_id``, ``work_title``, ``media``,
+    ``text``.  ``media_types`` is the ordered distinct list of folder labels.
+
+    Top-level ``<li>`` items inside a media folder are treated as one example
+    per cited work; the first ``twikilink`` in the item is the work.  Items
+    outside any folder (un-foldered pages) carry ``media=""``.
+    """
+    from bs4 import Tag
+
+    node = _article_node(html)
+    examples: List[dict] = []
+    media_types: List[str] = []
+    if node is None:
+        return examples, media_types
+
+    def emit(li: Tag, media: str) -> None:
+        a = li.find("a", class_="twikilink")
+        if a is None:
+            return
+        parsed = link_to_id(a.get("href", ""))
+        if not parsed:
+            return
+        ns, page = parsed
+        if ns == "Main":
+            # A leading Main/ link inside an example list is a trope reference,
+            # not a work citation; skip it as an example edge.
+            return
+        work_id = f"{ns}/{page}"
+        title = clean(a.get_text())
+        text = clean(li.decode_contents())
+        examples.append(
+            {
+                "work_namespace": ns,
+                "work_page": page,
+                "work_id": work_id,
+                "work_title": title,
+                "media": media,
+                "text": text,
+            }
+        )
+
+    folders = node.find_all("div", class_="folder")
+    if folders:
+        for folder in folders:
+            label = folder.find_previous_sibling("div", class_="folderlabel")
+            media = _media_from_folder_label(label) if label else ""
+            if media and media not in media_types:
+                media_types.append(media)
+            top_ul = folder.find("ul", recursive=False) or folder.find("ul")
+            if top_ul is None:
+                continue
+            for li in top_ul.find_all("li", recursive=False):
+                emit(li, media)
+    else:
+        # Un-foldered page: take top-level list items in the article.
+        for ul in node.find_all("ul", recursive=True):
+            for li in ul.find_all("li", recursive=False):
+                emit(li, "")
+
+    return examples, media_types
+
+
+def parse_work_tropes(html: str) -> List[str]:
+    """Trope ids (``Main/...``) referenced on a work page's example lists."""
+    node = _article_node(html)
+    if node is None:
+        return []
+    seen: List[str] = []
+    s = set()
+    for a in node.find_all("a", class_="twikilink"):
+        parsed = link_to_id(a.get("href", ""))
+        if parsed and parsed[0] == "Main":
+            tid = f"{parsed[0]}/{parsed[1]}"
+            if tid not in s:
+                s.add(tid)
+                seen.append(tid)
+    return seen
+
+
+def parse_index_links(html: str, namespace: str = "Main") -> List[Tuple[str, str]]:
+    """Return ``(namespace, page)`` pairs linked from an index/category page."""
+    node = _article_node(html)
+    if node is None:
+        return []
+    out: List[Tuple[str, str]] = []
+    seen = set()
+    for a in node.find_all("a", class_="twikilink"):
+        parsed = link_to_id(a.get("href", ""))
+        if not parsed:
+            continue
+        if namespace and parsed[0] != namespace:
+            continue
+        if parsed not in seen:
+            seen.add(parsed)
+            out.append(parsed)
+    return out

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytvtropes"
+dynamic = ["version"]
+description = "Python scraper / client for the tvtropes.org narrative-knowledge graph"
+license = { text = "Apache-2.0" }
+authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
+requires-python = ">=3.8"
+dependencies = [
+    "unblock_requests",
+    "beautifulsoup4",
+]
+
+[project.optional-dependencies]
+dataset = ["datasets"]
+test = ["pytest"]
+
+[project.scripts]
+pytvtropes = "pytvtropes.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/TigreGotico/pytvtropes"
+
+[tool.pytest.ini_options]
+markers = [
+    "live: tests that perform live HTTP requests to tvtropes.org",
+]
+addopts = "-m 'not live'"
+
+[tool.setuptools.dynamic]
+version = { attr = "pytvtropes.version.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["pytvtropes*"]
