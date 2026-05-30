@@ -1,7 +1,7 @@
-"""Converters from pytvtropes models to ``ExternalIds.extra`` dicts.
+"""Converters from pytvtropes models to flat ``extra`` key-value dicts.
 
-These serialise pytvtropes data into the mediavocab ``ExternalIds.extra``
-key-space so a metadata provider can attach TVTropes knowledge to a work or a
+These serialise pytvtropes data into a flat dict keyed by ``tvtropes_*``
+strings so any metadata provider can attach TVTropes knowledge to a work or a
 trope.  Every dict carries a canonical ``tvtropes_id`` anchor of the form
 ``<Namespace>/<Page>``.
 

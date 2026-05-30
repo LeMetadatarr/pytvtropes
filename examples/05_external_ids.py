@@ -1,4 +1,4 @@
-"""Serialise a trope into an ExternalIds.extra dict anchored on tvtropes_id."""
+"""Serialise a trope into a flat tvtropes_* key-value dict anchored on tvtropes_id."""
 import json
 
 import pytvtropes

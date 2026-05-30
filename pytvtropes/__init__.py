@@ -11,7 +11,7 @@ Public API
 * :func:`list_index` / :func:`iter_tropes` — enumerate tropes via index pages.
 * :mod:`pytvtropes.dataset` — :func:`export_jsonl` / :func:`export_all` for
   the HF-publishable ``tropes`` and ``trope_examples`` configs.
-* :mod:`pytvtropes.ids` — ``ExternalIds.extra`` converters anchored on
+* :mod:`pytvtropes.ids` — flat ``extra`` dict converters anchored on
   ``tvtropes_id``.
 """
 from pytvtropes.dataset import export_all, export_jsonl

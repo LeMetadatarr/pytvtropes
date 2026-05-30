@@ -8,6 +8,17 @@ dynamic = ["version"]
 description = "Python scraper / client for the tvtropes.org narrative-knowledge graph"
 license = { text = "Apache-2.0" }
 authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
 requires-python = ">=3.8"
 dependencies = [
     "unblock_requests",
@@ -24,6 +35,8 @@ pytvtropes = "pytvtropes.__main__:main"
 
 [project.urls]
 Homepage = "https://github.com/TigreGotico/pytvtropes"
+Source = "https://github.com/TigreGotico/pytvtropes"
+"Bug Tracker" = "https://github.com/TigreGotico/pytvtropes/issues"
 
 [tool.pytest.ini_options]
 markers = [

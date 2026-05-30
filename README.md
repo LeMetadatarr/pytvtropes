@@ -51,10 +51,10 @@ for namespace, page in pytvtropes.iter_tropes():
     print(namespace, page)        # ('Main', 'ChekhovsGun'), ...
 ```
 
-## ExternalIds
+## External ID converters
 
-`pytvtropes.ids` serialises models into the mediavocab `ExternalIds.extra`
-key-space, anchored on a canonical `tvtropes_id`:
+`pytvtropes.ids` serialises models into flat `tvtropes_*` key-value dicts,
+anchored on a canonical `tvtropes_id`:
 
 ```python
 from pytvtropes.ids import trope_to_extra, work_to_extra

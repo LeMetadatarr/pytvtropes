@@ -25,11 +25,11 @@ Return `(namespace, page)` pairs of `Main/...` links on an index page.
 Yield distinct `(namespace, page)` trope ids across the seed index pages. See
 [enumeration.md](enumeration.md).
 
-## ExternalIds converters
+## External ID converters
 
 ### `trope_to_extra(trope) -> dict`
 ### `work_to_extra(work) -> dict`
-Serialise a model into a mediavocab `ExternalIds.extra` dict, anchored on
+Serialise a model into a flat `tvtropes_*` key-value dict, anchored on
 `tvtropes_id`. Keys are documented in `pytvtropes/ids.py`.
 
 ## Dataset export

@@ -16,7 +16,7 @@ metadata only; never media files. Models on the `pyiafd` HTML-scraper sibling.
 | `pytvtropes/trope.py` | `get_trope` / `parse_trope` |
 | `pytvtropes/work.py` | `get_work` / `parse_work` |
 | `pytvtropes/index.py` | `list_index` / `iter_tropes` enumeration |
-| `pytvtropes/ids.py` | `ExternalIds.extra` converters, anchored on `tvtropes_id` |
+| `pytvtropes/ids.py` | flat `tvtropes_*` key-value dict converters, anchored on `tvtropes_id` |
 | `pytvtropes/dataset.py` | `export_jsonl` / `export_all` → `tropes`, `trope_examples` configs |
 
 ## The graph
