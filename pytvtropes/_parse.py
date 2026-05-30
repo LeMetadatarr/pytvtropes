@@ -178,6 +178,48 @@ def parse_work_tropes(html: str) -> List[str]:
     return seen
 
 
+def parse_laconic(html: str) -> str:
+    """Return the brief laconic description from a ``Laconic/...`` page.
+
+    Laconic pages have a single short paragraph describing the trope in one
+    sentence.  Falls back to :func:`parse_description` when the article
+    structure differs.
+    """
+    node = _article_node(html)
+    if node is None:
+        return ""
+    for p in node.find_all("p", recursive=True):
+        txt = clean(p.decode_contents())
+        if txt:
+            return txt
+    return ""
+
+
+def parse_redirect_target(html: str) -> Optional[Tuple[str, str]]:
+    """Return the ``(namespace, page)`` target if the page is a redirect.
+
+    TVTropes redirect pages contain a ``<meta http-equiv="refresh">`` with a
+    ``url=`` pointing at the canonical destination, or a single prominent link
+    in the article to the canonical page.
+    """
+    # meta refresh redirect
+    m = re.search(
+        r'<meta[^>]+http-equiv=["\']refresh["\'][^>]+content=["\'][^"\']*url=([^"\']+)',
+        html,
+        re.I,
+    )
+    if m:
+        return link_to_id(m.group(1))
+
+    # Single-link article (soft redirect)
+    node = _article_node(html)
+    if node:
+        links = node.find_all("a", class_="twikilink")
+        if len(links) == 1:
+            return link_to_id(links[0].get("href", ""))
+    return None
+
+
 def parse_index_links(html: str, namespace: str = "Main") -> List[Tuple[str, str]]:
     """Return ``(namespace, page)`` pairs linked from an index/category page."""
     node = _article_node(html)

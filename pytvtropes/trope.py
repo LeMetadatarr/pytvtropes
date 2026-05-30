@@ -56,6 +56,25 @@ def parse_trope(html: str, page: str, namespace: str = "Main") -> Trope:
     )
 
 
+def get_laconic(page: str, namespace: str = "Main") -> str:
+    """Fetch the ``Laconic/...`` one-liner for a trope.
+
+    TVTropes maintains a ``Laconic`` namespace where each trope has a one-
+    sentence summary, e.g. ``Laconic/ChekhovsGun``.  Returns the summary
+    string, or an empty string if the page does not exist.
+
+    Args:
+        page:      WikiWord trope slug (e.g. ``"ChekhovsGun"``).
+        namespace: Ignored — laconic pages live in the ``Laconic`` namespace;
+                   the argument exists for API symmetry.
+    """
+    try:
+        html = get_html(trope_path(page, "Laconic"))
+        return _parse.parse_laconic(html)
+    except Exception:
+        return ""
+
+
 def get_trope(page: str, namespace: str = "Main") -> Trope:
     """Fetch ``<namespace>/<page>`` and return a populated :class:`Trope`.
 

@@ -18,8 +18,9 @@ from pytvtropes.dataset import export_all, export_jsonl
 from pytvtropes.ids import trope_to_extra, work_to_extra
 from pytvtropes.index import iter_tropes, list_index
 from pytvtropes.models import Example, Trope, Work
+from pytvtropes.search import SearchResult, search
 from pytvtropes.transport import get_html, reset_session, set_delay, use_requests
-from pytvtropes.trope import get_trope, parse_trope
+from pytvtropes.trope import get_laconic, get_trope, parse_trope
 from pytvtropes.work import get_work, parse_work
 from pytvtropes.version import __version__
 
@@ -31,9 +32,13 @@ __all__ = [
     "Example",
     # fetch
     "get_trope",
+    "get_laconic",
     "get_work",
     "parse_trope",
     "parse_work",
+    # search
+    "search",
+    "SearchResult",
     # enumerate
     "list_index",
     "iter_tropes",
