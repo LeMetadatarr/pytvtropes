@@ -15,6 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+anon = ["anon_requests"]
 dataset = ["datasets"]
 test = ["pytest"]
 
