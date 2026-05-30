@@ -1,7 +1,9 @@
 # AGENTS.md — pytvtropes
 
-Python client for the tvtropes.org narrative-knowledge graph. Structured
-metadata only; never media files. Models on the `pyiafd` HTML-scraper sibling.
+Python HTML scraper for the tvtropes.org PmWiki narrative-knowledge graph.
+Fetches pages and parses HTML with best-effort selectors (may break on site
+redesigns). Structured metadata only; never media files. Modelled on the
+`pyiafd` HTML-scraper sibling.
 
 ## Layout
 

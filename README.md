@@ -1,7 +1,9 @@
 # pytvtropes
 
-Python scraper / client for the [tvtropes.org](https://tvtropes.org) PmWiki — a
+Python HTML scraper for the [tvtropes.org](https://tvtropes.org) PmWiki — a
 catalogue of narrative devices (*tropes*) and the media *works* that use them.
+TVTropes has no public API; `pytvtropes` fetches pages and parses the HTML with
+best-effort CSS/tag selectors that **may break on site redesigns**.
 
 `pytvtropes` extracts **structured metadata only**: trope definitions and the
 trope&harr;work cross-reference graph. It never downloads media files.

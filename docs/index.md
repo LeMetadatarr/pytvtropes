@@ -1,8 +1,10 @@
 # pytvtropes documentation
 
-`pytvtropes` is a Python client for the [tvtropes.org](https://tvtropes.org)
-PmWiki. It turns trope and work pages into typed dataclasses and exposes the
-trope&harr;work cross-reference graph as a publishable dataset.
+`pytvtropes` is a Python HTML scraper for the [tvtropes.org](https://tvtropes.org)
+PmWiki. It fetches pages, parses the HTML with best-effort CSS/tag selectors
+(which may break on site redesigns), and turns trope and work pages into typed
+dataclasses, exposing the trope&harr;work cross-reference graph as a publishable
+dataset. TVTropes has no public API; all data is extracted from HTML.
 
 Structured metadata only — no media files are ever downloaded.
 

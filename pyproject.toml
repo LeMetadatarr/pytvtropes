@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pytvtropes"
 dynamic = ["version"]
-description = "Python scraper / client for the tvtropes.org narrative-knowledge graph"
+description = "Python HTML scraper for the tvtropes.org PmWiki (best-effort CSS selectors, no public API)"
 license = { text = "Apache-2.0" }
 authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
 classifiers = [
