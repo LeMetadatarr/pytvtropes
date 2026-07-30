@@ -1,15 +1,15 @@
 # Transport
 
 `pytvtropes.transport` handles HTTP. TVTropes serves its PmWiki over plain
-HTTPS, so a request with a browser User-Agent succeeds directly — **no
-FlareSolverr proxy is required**.
+HTTPS, so a request with a browser User-Agent succeeds directly. **No
+FlareSolverr proxy is required.**
 
 ## Backend selection
 
 `get_session()` builds a session lazily, preferring (in order):
 
-1. `unblock_requests.CloudflareSession` — the workspace's pre-emptive anti-bot
-   transport (CF bypass + Wayback fallback).
+1. `unblock_requests.CloudflareSession`, a pre-emptive anti-bot transport
+   (CF bypass and Wayback fallback).
 2. `curl-cffi` with browser impersonation (`firefox120` / `chrome124` / …).
 3. plain `requests` (last resort).
 
@@ -37,6 +37,9 @@ Call `reset_session()` to drop the cached session at any time.
 
 ## Politeness
 
-- Default 1 s delay; raise it for bulk jobs.
+- Default 1 s delay. Raise it for bulk jobs.
 - Browser User-Agent and `Referer` header are set.
-- No headed browser / Selenium — HTTP only.
+- No headed browser or Selenium. HTTP only.
+
+---
+[← Dataset export](dataset.md) · [Home](index.md) · [Reverse-engineering notes →](reverse-engineering.md)

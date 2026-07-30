@@ -35,10 +35,10 @@ Serialise a model into a flat `tvtropes_*` key-value dict, anchored on
 ## Dataset export
 
 ### `export_jsonl(tropes, path, config="tropes") -> int`
-Write one config (`"tropes"` or `"trope_examples"`) as JSONL; returns row count.
+Write one config (`"tropes"` or `"trope_examples"`) as JSONL. Returns the row count.
 
 ### `export_all(tropes, out_dir) -> dict[str, int]`
-Write both configs plus `manifest.json`; returns `{config: row_count}`.
+Write both configs plus `manifest.json`. Returns `{config: row_count}`.
 
 ## Transport controls
 
@@ -53,3 +53,6 @@ Drop the cached HTTP session.
 
 ### `get_html(path, **kwargs) -> str`
 Low-level GET of a page path or URL.
+
+---
+[← Models](models.md) · [Home](index.md) · [Enumeration →](enumeration.md)

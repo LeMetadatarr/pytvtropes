@@ -25,9 +25,9 @@ print(len(trope.examples), "examples")
 
 `get_trope` accepts:
 
-- a bare WikiWord — `"ChekhovsGun"` (assumes the `Main` namespace),
-- a namespaced id — `"Main/ChekhovsGun"`,
-- a full URL — `"https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGun"`.
+- a bare WikiWord, such as `"ChekhovsGun"` (assumes the `Main` namespace),
+- a namespaced id, such as `"Main/ChekhovsGun"`,
+- a full URL, such as `"https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGun"`.
 
 ## Fetch a work
 
@@ -47,3 +47,6 @@ If you already have the HTML (e.g. a cached page), parse it without the network:
 from pytvtropes import parse_trope
 trope = parse_trope(html, "ChekhovsGun")
 ```
+
+---
+[Home](index.md) · [Data models →](models.md)

@@ -1,8 +1,8 @@
 # pytvtropes
 
-Python HTML scraper for the [tvtropes.org](https://tvtropes.org) PmWiki — a
+Python HTML scraper for the [tvtropes.org](https://tvtropes.org) PmWiki, a
 catalogue of narrative devices (*tropes*) and the media *works* that use them.
-TVTropes has no public API; `pytvtropes` fetches pages and parses the HTML with
+TVTropes has no public API. `pytvtropes` fetches pages and parses the HTML with
 best-effort CSS/tag selectors that **may break on site redesigns**.
 
 `pytvtropes` extracts **structured metadata only**: trope definitions and the
@@ -15,8 +15,8 @@ pip install -e . --no-deps   # then provide unblock_requests + beautifulsoup4
 ```
 
 Transport prefers `unblock_requests.CloudflareSession`, falling back to
-`curl-cffi` and then plain `requests`. TVTropes serves PmWiki over plain HTTPS;
-a browser User-Agent is enough — no FlareSolverr proxy is needed.
+`curl-cffi` and then plain `requests`. TVTropes serves PmWiki over plain HTTPS.
+A browser User-Agent is enough, so no FlareSolverr proxy is needed.
 
 ## The graph
 
@@ -26,7 +26,7 @@ Three entities map onto the wiki structure:
 | --------- | -------------------------------------- | -------------------- |
 | `Trope`   | `Main/<Trope>`                         | `Main/ChekhovsGun`   |
 | `Work`    | `<Namespace>/<Work>`                   | `Film/Inception`     |
-| `Example` | an edge `(trope, work, media)`         | — (an edge, no page) |
+| `Example` | an edge `(trope, work, media)`         | none (an edge, no page) |
 
 ## Quick start
 
@@ -39,8 +39,8 @@ print(trope.description)     # lead definition paragraphs
 print(trope.related[:3])     # ['Main/Foreshadowing', ...]
 
 for ex in trope.examples[:3]:
-    print(ex.media, ex.work_id, "—", ex.work_title)
-    # "Film" "Film/Inception" — "Inception"
+    print(ex.media, ex.work_id, "-", ex.work_title)
+    # "Film" "Film/Inception" - "Inception"
 
 work = pytvtropes.get_work("Film/Inception")
 print(work.media, work.title, len(work.tropes))
@@ -75,6 +75,11 @@ pytvtropes.export_all(tropes, "./tvtropes_data")
 See [`docs/`](docs/) for the full reference and [`docs/dataset.md`](docs/dataset.md)
 for the HF-publishable configs. Source attribution and the non-commercial note
 are in [`PROVENANCE.md`](PROVENANCE.md).
+
+## Related projects
+
+- [TigreGotico/unblock_requests](https://github.com/TigreGotico/unblock_requests):
+  the `requests.Session` subclass that gives `pytvtropes` its Cloudflare bypass.
 
 ## CLI
 

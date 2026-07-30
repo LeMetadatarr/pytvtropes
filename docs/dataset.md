@@ -57,6 +57,9 @@ edges  = load_dataset("json", data_files="tvtropes_data/trope_examples.jsonl",
 
 ## Provenance
 
-TVTropes content is CC BY-NC-SA — derived datasets are **non-commercial** and
+TVTropes content is CC BY-NC-SA. Derived datasets are **non-commercial** and
 must attribute the source (every record carries `id` / `tvtropes_id`). See
 [`../PROVENANCE.md`](../PROVENANCE.md).
+
+---
+[← Enumeration](enumeration.md) · [Home](index.md) · [Transport →](transport.md)
