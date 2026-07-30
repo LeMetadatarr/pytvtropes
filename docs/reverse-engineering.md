@@ -1,10 +1,10 @@
-# Reverse-engineering Notes — TVTropes Search & Data Endpoints
+# Reverse-engineering Notes: TVTropes Search and Data Endpoints
 
 ## Summary
 
-TVTropes has **no native JSON/AJAX API**.  All search results are served by a
-Google Custom Search Engine (CSE) widget that renders client-side.  The rest
-of the site is a plain PmWiki installation returning full HTML pages.
+TVTropes has **no native JSON/AJAX API**. A Google Custom Search Engine (CSE)
+widget serves all search results and renders them client-side. The rest
+of the site is a plain PmWiki installation that returns full HTML pages.
 
 ---
 
@@ -63,7 +63,7 @@ Each rendered `<div class="gsc-result">` contains:
 | URL | `<a class="gs-title" data-ctorig="…">` attribute |
 | Snippet | `<div class="gs-snippet">` text |
 
-The `data-ctorig` attribute holds the direct destination URL; `href` goes
+The `data-ctorig` attribute holds the direct destination URL. `href` goes
 through a Google redirect wrapper.
 
 ### Namespace filtering
@@ -88,9 +88,9 @@ Returns an HTML page (not JSON) with a **Wick Check** panel showing:
 
 - Redirect aliases pointing to this page
 - A count of how many articles reference this page
-- An alphabetical list of **all** Main-namespace trope links on the site (not
-  filtered by relevance — it is a site-wide alphabetical index, not a
-  semantic "related" list)
+- An alphabetical list of **all** Main-namespace trope links on the site. It is
+  not filtered by relevance: it is a site-wide alphabetical index, not a
+  semantic "related" list.
 
 Useful for finding aliases/redirects (`<a href="/pmwiki/relatedsearch.php?term=…">`).
 
@@ -100,13 +100,20 @@ Useful for finding aliases/redirects (`<a href="/pmwiki/relatedsearch.php?term=�
 
 All page content is at `/pmwiki/pmwiki.php/<Namespace>/<Page>`.
 
+Trope namespaces:
+
 | Namespace | Content |
 |---|---|
 | `Main` | Trope definitions |
 | `Laconic` | One-sentence trope summaries |
-| `PlayingWith` | Trope variant examples (straight / inverted / exaggerated…) |
+| `PlayingWith` | Trope variant examples (straight / inverted / exaggerated...) |
 | `JustForFun` | Parody / humour pages |
-| `Film`, `Literature`, `Series`, `Anime`, … | Work pages by media type |
+
+Work namespaces:
+
+| Namespace | Content |
+|---|---|
+| `Film`, `Literature`, `Series`, `Anime`, etc. | Work pages by media type |
 | `Characters` | Character sheets for specific works |
 | `Recap` | Episode recap pages |
 | `YMMV` | Your Mileage May Vary (audience-reaction pages) |
@@ -116,11 +123,14 @@ All page content is at `/pmwiki/pmwiki.php/<Namespace>/<Page>`.
 
 ## Transport notes
 
-TVTropes is behind Cloudflare.  Direct `requests` calls work for regular page
+TVTropes is behind Cloudflare. Direct `requests` calls work for regular page
 GETs (Cloudflare challenge is not triggered for crawlers using a Firefox UA).
-The search page requires JS execution; use FlareSolverr for that path.
+The search page requires JS execution. Use FlareSolverr for that path.
 
 ```python
 # Configure FlareSolverr URL (do not hard-code in committed code):
 export PYTVTROPES_FLARESOLVERR_URL=http://localhost:8191
 ```
+
+---
+[← Transport](transport.md) · [Home](index.md)
