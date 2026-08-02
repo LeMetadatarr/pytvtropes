@@ -34,9 +34,9 @@ test = ["pytest"]
 pytvtropes = "pytvtropes.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/TigreGotico/pytvtropes"
-Source = "https://github.com/TigreGotico/pytvtropes"
-"Bug Tracker" = "https://github.com/TigreGotico/pytvtropes/issues"
+Homepage = "https://github.com/LeMetadatarr/pytvtropes"
+Source = "https://github.com/LeMetadatarr/pytvtropes"
+"Bug Tracker" = "https://github.com/LeMetadatarr/pytvtropes/issues"
 
 [tool.pytest.ini_options]
 markers = [

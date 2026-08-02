@@ -78,7 +78,7 @@ are in [`PROVENANCE.md`](PROVENANCE.md).
 
 ## Related projects
 
-- [TigreGotico/unblock_requests](https://github.com/TigreGotico/unblock_requests):
+- [LeMetadatarr/unblock_requests](https://github.com/LeMetadatarr/unblock_requests):
   the `requests.Session` subclass that gives `pytvtropes` its Cloudflare bypass.
 
 ## CLI
