@@ -82,10 +82,11 @@ def get_trope(page: str, namespace: str = "Main") -> Trope:
     a full URL.
     """
     if page.startswith("http"):
-        parsed = _parse.link_to_id(page)
+        url = page
+        parsed = _parse.link_to_id(url)
         if parsed:
             namespace, page = parsed
-        html = get_html(page)
+        html = get_html(url)
         return parse_trope(html, page, namespace)
     if "/" in page:
         namespace, page = page.split("/", 1)
