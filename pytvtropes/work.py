@@ -42,10 +42,11 @@ def get_work(page: str, namespace: str = "") -> Work:
     id or URL is given.
     """
     if page.startswith("http"):
-        parsed = _parse.link_to_id(page)
+        url = page
+        parsed = _parse.link_to_id(url)
         if parsed:
             namespace, page = parsed
-        html = get_html(page)
+        html = get_html(url)
         return parse_work(html, page, namespace)
     if "/" in page:
         namespace, page = page.split("/", 1)
