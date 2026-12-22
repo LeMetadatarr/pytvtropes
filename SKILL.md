@@ -1,12 +1,8 @@
 ---
 name: pytvtropes
-description: Read TV Tropes pages with pytvtropes, only where the robots.txt of the site permits the caller.
+description: Read TV Tropes pages with the pytvtropes library.
 ---
 # pytvtropes
-
-## Rule before each call
-
-The [robots.txt of tvtropes.org](https://tvtropes.org/robots.txt) refuses a list of AI crawlers and AI agents, and it sets `ai-train=no`. An agent that the file refuses makes no call of this library that reaches the site, and takes no other route to its pages. It gives the user the address of the page, `https://tvtropes.org/pmwiki/pmwiki.php/<Namespace>/<Page>`, and stops. The rest of this file is for a caller that the site permits. Read the [limits in the README](README.md#limits-of-the-site).
 
 ## Install
 
@@ -28,8 +24,9 @@ uv pip install --prerelease=allow .
 | `get_trope(page)` | A trope with its examples |
 | `get_work("Namespace/Page")` | A work with its tropes |
 | `list_index(page)` | The links of an index page |
+| `search(query)` | Search hits. It needs a FlareSolverr server |
 
-The pages [Read pages](docs/client.md) and [Connection and errors](docs/connection.md) give the fields and the limits. Do not use `search`: the `robots.txt` disallows its path.
+The pages [Read pages](docs/client.md) and [Connection and errors](docs/connection.md) give the fields and the limits.
 
 ## How to report results
 

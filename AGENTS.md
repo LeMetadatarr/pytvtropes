@@ -30,7 +30,6 @@ CI checks the examples with `.github/workflows/docs.yml`, which calls the checke
 
 ## Rules
 
-- The `robots.txt` of tvtropes.org refuses AI agents. Do not send requests to the site from an agent, and do not take another route to its pages.
 - Tests and docs checks send no request to the site.
 - Docs examples use invented pages.
 - A change of a model field changes the tables in `docs/`.

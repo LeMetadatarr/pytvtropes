@@ -9,7 +9,7 @@ see: ../README.md
 
 pytvtropes turns TV Tropes pages into Python objects that link tropes to works.
 
-Read the [limits of the site](../README.md#limits-of-the-site) first. To install the library, see the [quickstart](../README.md#quickstart).
+To install the library, see the [quickstart](../README.md#quickstart).
 
 ## Pages
 

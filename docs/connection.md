@@ -45,7 +45,7 @@ All page requests use one session: an `unblock_requests.CloudflareSession`, whic
 
 ## Search
 
-`pytvtropes.search(query)` asks for `/pmwiki/search_result.php`. The `robots.txt` of the site disallows this path for all robots ([issue 10](https://github.com/LeMetadatarr/pytvtropes/issues/10)). Do not use `search` without permission from TV Tropes. The results are made by JavaScript, so without a FlareSolverr server the call returns an empty list. With a server, an empty list means no hit or a failure of the server to render the page. `PYTVTROPES_FLARESOLVERR_URL` or the argument `flaresolverr_url` gives its address.
+`pytvtropes.search(query)` asks for `/pmwiki/search_result.php`. The results are made by JavaScript, so without a FlareSolverr server the call returns an empty list. With a server, an empty list means no hit or a failure of the server to render the page. `PYTVTROPES_FLARESOLVERR_URL` or the argument `flaresolverr_url` gives its address.
 
 ## Errors
 

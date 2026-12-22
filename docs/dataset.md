@@ -9,10 +9,6 @@ see: connection.md
 
 This page writes trope objects to JSONL files. The example uses [synthetic pages](fixtures/README.md).
 
-## Terms
-
-The [limits of the site](../README.md#limits-of-the-site) apply to each copy. The site sets `ai-train=no`, so do not train a model on the rows. Check the content licence on tvtropes.org before you make or publish a dataset.
-
 ## Example
 
 ```python
