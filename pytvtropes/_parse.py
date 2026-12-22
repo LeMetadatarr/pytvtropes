@@ -29,8 +29,8 @@ _LINK_RE = re.compile(r"/pmwiki/pmwiki\.php/([^/]+)/([^/?#]+)")
 
 # Text that the site can serve with status 200 in place of an article. The
 # wording is not verified against the live site.
-_NO_ARTICLE = re.compile(r"we (don['’]t|do not) have an article (named|by that name)|there is no article (named|with this)",
-                         re.I)
+_NO_ARTICLE = re.compile(r"(we (don['’]t|do not) have an article|there is no article) "
+                         r"(?P<bare>(by|with) (that|this) (name|title))?(?(bare)|named)", re.I)
 _BLOCKED = re.compile(r"you (have been|are) (temporarily )?(blocked|banned)|access (to this (page|site) )?(is |has been )?denied"
                       r"|too many requests|unusual traffic|verify (that )?you are (a )?human", re.I)
 _EXAMPLES_HEADING = re.compile(r"\bexamples?\b", re.I)
@@ -86,11 +86,13 @@ def _names(text: str, title: str) -> bool:
 
 
 def require_article(html: str, namespace: str, page: str) -> None:
-    """Raise :class:`PageNotFound` when the article opens with "no article" and
-    the requested title. The same sentence anywhere else is normal text."""
+    """Raise :class:`PageNotFound` when the article opens with "no article by
+    that name", or with "no article named" and the requested title. The same
+    words anywhere else are normal text."""
     text = " ".join(_article_node(html).get_text(" ").split())
     found = _NO_ARTICLE.match(text)
-    if found and any(_names(text[found.end():], title) for title in (page, f"{namespace}/{page}")):
+    if found and (found["bare"] or any(_names(text[found.end():], title)
+                                       for title in (page, f"{namespace}/{page}"))):
         raise PageNotFound(f"the site has no article {namespace}/{page}")
 
 

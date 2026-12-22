@@ -169,6 +169,23 @@ def test_a_no_article_page_with_more_text_is_a_missing_page(serve, call, rest):
             CALLS[call]()
 
 
+@pytest.mark.parametrize("sentence", ["We don't have an article by that name.", "We do not have an article by this name.",
+                                      "There is no article with this title."])
+@pytest.mark.parametrize("call", CALLS)
+def test_a_sentence_without_a_title_is_a_missing_page(serve, call, sentence):
+    serve(REAL.format(f"<p>{sentence}</p><p><a href='/create'>Start a new page.</a></p>"))
+    if call == "laconic":
+        assert CALLS[call]() == ""
+    else:
+        with pytest.raises(pytvtropes.PageNotFound):
+            CALLS[call]()
+
+
+def test_the_sentence_without_a_title_later_in_the_article_is_normal_text(serve):
+    serve(REAL.format("<p>The screen says: we don't have an article by that name.</p>"))
+    assert "by that name" in pytvtropes.get_trope("Gun").description
+
+
 def test_the_title_can_be_spaced_and_quoted(serve):
     serve(REAL.format("<p>We don't have an article named \"Chekhov's Gun\". Create it?</p><p>More.</p>"))
     with pytest.raises(pytvtropes.PageNotFound):
