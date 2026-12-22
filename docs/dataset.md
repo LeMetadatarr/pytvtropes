@@ -38,6 +38,8 @@ with open("tvtropes_data/trope_examples.jsonl", encoding="utf-8") as rows:
 
 Another `config` name raises `ValueError`. A new export replaces the files.
 
+`datasets.load_dataset("json", data_files="tvtropes_data/tropes.jsonl")` reads a file. The `dataset` extra installs `datasets`.
+
 ## Rows
 
 | Config | Fields |

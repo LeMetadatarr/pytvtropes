@@ -1,12 +1,12 @@
 ---
 name: pytvtropes
-description: Read TV Tropes pages with the pytvtropes library. The robots.txt of the site refuses many AI agents, so check it before you send a request.
+description: Read TV Tropes pages with pytvtropes, only where the robots.txt of the site permits the caller.
 ---
 # pytvtropes
 
-## Before you use it
+## Rule before each call
 
-The [robots.txt of tvtropes.org](https://tvtropes.org/robots.txt) refuses a list of AI crawlers and agents, and it sets `ai-train=no`. An agent that the file refuses must send no request to the site, and must take no other route to its pages. Give the user the address of the page as an alternative. Read the [limits in the README](README.md#limits-of-the-site).
+The [robots.txt of tvtropes.org](https://tvtropes.org/robots.txt) refuses a list of AI crawlers and AI agents, and it sets `ai-train=no`. An agent that the file refuses makes no call of this library that reaches the site, and takes no other route to its pages. It gives the user the address of the page, `https://tvtropes.org/pmwiki/pmwiki.php/<Namespace>/<Page>`, and stops. The rest of this file is for a caller that the site permits. Read the [limits in the README](README.md#limits-of-the-site).
 
 ## Install
 
@@ -34,4 +34,4 @@ The pages [Read pages](docs/client.md) and [Connection and errors](docs/connecti
 ## How to report results
 
 - Name TV Tropes as the source and give the page address.
-- A list of examples can be incomplete.
+- A list of examples can be incomplete, and an empty list can come from a changed page.

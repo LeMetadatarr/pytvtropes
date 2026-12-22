@@ -33,6 +33,8 @@ Example Movie | Film | ['Main/ExampleTrope']
 
 An identifier is `<Namespace>/<Page>`, with the page name as the site writes it in the address. `Main` holds tropes. A namespace such as `Film` or `Literature` holds works.
 
+`Laconic` holds the one-sentence summaries. The site has other namespaces, such as `Characters`, `Recap`, `YMMV` and `Trivia`. A franchise page or a page that separates works of one name lists other pages, so it gives few tropes.
+
 `get_trope` and `get_work` also take a full address. `get_work` needs a namespace, and it raises `ValueError` without one. There is no lookup by a title with spaces.
 
 ## Calls
@@ -58,11 +60,13 @@ An identifier is `<Namespace>/<Page>`, with the page name as the site writes it 
 | `Example` | `trope_id`, `work_id`, `work_title`, `media`, `text` |
 | `Work` | `id`, `title`, `namespace`, `page`, `url`, `media`, `description`, `tropes` |
 
-Each object has `as_dict`. `description` is the text of the paragraphs of the article, also of paragraphs that follow a list ([issue 13](https://github.com/LeMetadatarr/pytvtropes/issues/13)). `related` holds the `Main` links of these paragraphs. An example is one item of a list whose first wiki link is not a `Main` page. `media` is the folder label, or empty on a page with no folders. `Work.media` comes from the namespace. `Work.tropes` holds each `Main` link of the page.
+Each object has `as_dict`. `description` is the text of the paragraphs of the article, also of paragraphs that follow a list ([issue 13](https://github.com/LeMetadatarr/pytvtropes/issues/13)). `related` holds the `Main` links of these paragraphs. An example is one item of the outer list of a folder, or of a list on a page with no folders. Only the first wiki link of the item counts. An item with two works gives one example, and an item whose first link is a `Main` page gives none. A work that has two items gives two examples, and `works` names it one time. `media` is the folder label, or empty on a page with no folders. `Work.media` comes from the namespace. `Work.tropes` holds each `Main` link of the page.
 
 pytvtropes reads one page for each call. It does not follow the sub-pages that a long page has, so the list of examples can be incomplete.
 
 `pytvtropes.trope_to_extra(trope)` and `work_to_extra(work)` give flat dictionaries of strings with `tvtropes_` keys, such as `tvtropes_id` and `tvtropes_url`.
+
+A request with HTTP status 400 or higher raises an error. A page that answers 200 without the expected HTML gives an object with empty lists, so an empty list does not prove that a trope has no examples.
 
 ## Command line
 
