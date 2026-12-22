@@ -33,8 +33,8 @@ _NO_ARTICLE = re.compile(r"we (don['’]t|do not) have an article (named|by that
                          re.I)
 _BLOCKED = re.compile(r"you (have been|are) (temporarily )?(blocked|banned)|access (to this (page|site) )?(is |has been )?denied"
                       r"|too many requests|unusual traffic|verify (that )?you are (a )?human", re.I)
-_BLOCKED_LENGTH = 1000  # a longer article can quote such text
-_EXAMPLES_HEADING = re.compile(r"\bexamples?\b|\btropes\b", re.I)
+_EXAMPLES_HEADING = re.compile(r"\bexamples?\b", re.I)
+_WORK_PAGE_HEADING = re.compile(r"\bexamples?\b|\btropes\b", re.I)
 
 
 def _soup(html: str):
@@ -66,13 +66,15 @@ def link_to_id(href: str) -> Optional[Tuple[str, str]]:
 def _article_node(html: str):
     soup = _soup(html)
     node = soup.find(id="main-article")
+    text = " ".join((node or soup).get_text(" ").split())
+    # the article markup of the site marks a real page, whatever its words say
+    if (node is None or "article-content" not in node.get("class", [])) and _BLOCKED.search(text):
+        raise TVTropesError(f"the site refused the request: {text[:200]}")
     if node is None:
         raise TVTropesError("the page has no article")
-    text = " ".join(node.get_text(" ").split())
-    if _NO_ARTICLE.search(text):
+    if (_NO_ARTICLE.match(text) and not node.find(["ul", "ol", "h1", "h2"]) and not node.find(_is_folder)
+            and sum(bool(p.get_text(strip=True)) for p in node.find_all("p")) <= 1):
         raise PageNotFound("the site has no such article")
-    if len(text) < _BLOCKED_LENGTH and _BLOCKED.search(text):
-        raise TVTropesError(f"the site refused the request: {text[:200]}")
     return node
 
 
@@ -80,9 +82,19 @@ def _is_folder(tag) -> bool:
     return bool({"folder", "folderlabel"} & set(tag.get("class", [])))
 
 
-def _has_examples_part(node) -> bool:
-    return bool(node.find(_is_folder)) or any(
-        _EXAMPLES_HEADING.search(h.get_text()) for h in node.find_all(["h1", "h2"]))
+def _listed_items(node, heading) -> list:
+    """The outer list items in a folder or under a heading that *heading* matches."""
+    items, under = [], False
+    for tag in node.find_all(["h1", "h2", "li"]):
+        if tag.name != "li":
+            under = bool(heading.search(tag.get_text()))
+        elif not tag.find_parent("li") and (under or tag.find_parent("div", class_="folder")):
+            items.append(tag)
+    return items
+
+
+def _first_wiki_link(item) -> Optional[Tuple[str, str]]:
+    return next(filter(None, (link_to_id(a.get("href", "")) for a in item.find_all("a"))), None)
 
 
 def parse_description(html: str) -> Tuple[str, List[str]]:
@@ -138,34 +150,38 @@ def parse_examples(html: str, trope_id: str) -> Tuple[List[dict], List[str]]:
 
     Top-level ``<li>`` items inside a media folder are treated as one example
     per cited work; the first ``twikilink`` in the item is the work.  Items
-    outside any folder (un-foldered pages) carry ``media=""``.
+    outside any folder (un-foldered pages) carry ``media=""``.  An item of a
+    folder or of an examples heading with no wiki link is an example with an
+    empty ``work_id``.
     """
     from bs4 import Tag
 
     node = _article_node(html)
     examples: List[dict] = []
     media_types: List[str] = []
+    listed = _listed_items(node, _EXAMPLES_HEADING)
+    listed_ids = {id(li) for li in listed}
 
     def emit(li: Tag, media: str) -> None:
-        a = li.find("a", class_="twikilink")
-        if a is None:
-            return
-        parsed = link_to_id(a.get("href", ""))
-        if not parsed:
-            return
-        ns, page = parsed
-        if ns == "Main":
+        text = clean(li.decode_contents())
+        ns = page = title = ""
+        if _first_wiki_link(li) is None:
+            if id(li) not in listed_ids or not text:
+                return
+        else:
+            a = li.find("a", class_="twikilink")
+            parsed = link_to_id(a.get("href", "")) if a else None
             # A leading Main/ link inside an example list is a trope reference,
             # not a work citation; skip it as an example edge.
-            return
-        work_id = f"{ns}/{page}"
-        title = clean(a.get_text())
-        text = clean(li.decode_contents())
+            if not parsed or parsed[0] == "Main":
+                return
+            ns, page = parsed
+            title = clean(a.get_text())
         examples.append(
             {
                 "work_namespace": ns,
                 "work_page": page,
-                "work_id": work_id,
+                "work_id": f"{ns}/{page}" if ns else "",
                 "work_title": title,
                 "media": media,
                 "text": text,
@@ -190,7 +206,8 @@ def parse_examples(html: str, trope_id: str) -> Tuple[List[dict], List[str]]:
             for li in ul.find_all("li", recursive=False):
                 emit(li, "")
 
-    if not examples and _has_examples_part(node):
+    works = (_first_wiki_link(li) for li in listed)
+    if not any(e["work_id"] for e in examples) and any(link and link[0] != "Main" for link in works):
         raise TVTropesError(f"{trope_id}: no example can be read from the examples of the page")
     return examples, media_types
 
@@ -207,9 +224,10 @@ def parse_work_tropes(html: str) -> List[str]:
             if tid not in s:
                 s.add(tid)
                 seen.append(tid)
-    if _has_examples_part(node) and not any(
-            (link_to_id(a.get("href", "")) or ("",))[0] == "Main"
-            for a in node.select("div.folder a.twikilink, li a.twikilink")):
+    listed = _listed_items(node, _WORK_PAGE_HEADING)
+    links = (link_to_id(a.get("href", "")) for li in listed for a in li.find_all("a", class_="twikilink"))
+    if (any((_first_wiki_link(li) or ("",))[0] == "Main" for li in listed)
+            and not any(link and link[0] == "Main" for link in links)):
         raise TVTropesError("no trope can be read from the examples of the page")
     return seen
 

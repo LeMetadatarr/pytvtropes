@@ -26,7 +26,8 @@ class Example:
 
     Attributes:
         trope_id:   ``<Namespace>/<Page>`` of the trope (usually ``Main/...``).
-        work_id:    ``<Namespace>/<Page>`` of the cited work.
+        work_id:    ``<Namespace>/<Page>`` of the cited work; ``""`` for an
+                    example with no wiki link.
         work_title: Display title of the work as rendered on the page.
         media:      The media-type folder the example sat under
                     (e.g. ``"Film"``, ``"Western Animation"``); ``""`` if the
@@ -86,7 +87,7 @@ class Trope:
         """Distinct work ids cited as examples of this trope."""
         seen: List[str] = []
         for ex in self.examples:
-            if ex.work_id not in seen:
+            if ex.work_id and ex.work_id not in seen:
                 seen.append(ex.work_id)
         return seen
 

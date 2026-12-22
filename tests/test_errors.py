@@ -135,19 +135,67 @@ def test_a_block_text_in_the_article_raises(serve, call):
         CALLS[call]()
 
 
-def test_a_long_article_can_quote_a_block_text():
-    html = ARTICLE.format("<p>Too many requests. " + "word " * 300 + "</p>")
-    assert _parse.parse_description(html)[0].startswith("Too many requests.")
+REAL = ("<html><title>X - TV Tropes</title><div id='main-article' class='article-content retro-folders'>"
+        "{}</div></html>")
+QUOTE = "We don't have an article named Gun"
 
 
-CHANGED = ["<p>Lead.</p><h2>Examples:</h2><ul><li><a class='newlink' href='/pmwiki/pmwiki.php/Film/X'>X</a></li></ul>",
-           "<p>Lead.</p><div class='folderlabel'>Film</div><div class='folder'><section>X</section></div>"]
+@pytest.mark.parametrize("body", [
+    f"<p>{QUOTE}, says the screen in the first act.</p><p>If there is a rifle on the wall, it must go off.</p>",
+    f"<p>If there is a rifle on the wall, it must go off. {QUOTE}.</p>",
+    f"<p>{QUOTE}.</p><div class='folderlabel'>Film</div><div class='folder'><ul><li>Jaws.</li></ul></div>",
+], ids=["opens a longer article", "inside the lead", "before folders"])
+def test_an_article_can_quote_the_no_article_text(serve, body):
+    serve(REAL.format(body))
+    assert QUOTE in pytvtropes.get_laconic("Gun")
+    assert QUOTE in pytvtropes.get_trope("Gun").description
 
 
-@pytest.mark.parametrize("body", CHANGED, ids=["link class", "folder content"])
-@pytest.mark.parametrize("call", ["trope", "work"])
-def test_examples_that_cannot_be_read_raise(serve, call, body):
-    serve(ARTICLE.format(body))
+def test_a_real_page_can_say_access_denied(serve):
+    serve(REAL.format("<p>The computer says access denied, and the hero types one more password.</p>"))
+    assert pytvtropes.get_laconic("AccessDenied").startswith("The computer says access denied")
+
+
+def test_a_block_page_without_an_article_says_so(serve):
+    serve("<html><body>Access denied. Too many requests.</body></html>")
+    with pytest.raises(TVTropesError, match="refused"):
+        pytvtropes.get_laconic("Gun")
+
+
+LEAD = "<p>A red herring is a clue that leads nowhere.</p>"
+NOTHING_TO_READ = {
+    "no real life examples": "<h2>No Real Life Examples, Please!</h2>",
+    "related tropes": "<h2>Related Tropes</h2><ul><li><a class='twikilink' "
+                      "href='/pmwiki/pmwiki.php/Main/RedHerring'>Red Herring</a>, its opposite.</li></ul>",
+    "folder of text": "<div class='folderlabel'>Real Life</div><div class='folder'>Truth in Television.</div>",
+}
+
+
+@pytest.mark.parametrize("body", NOTHING_TO_READ.values(), ids=NOTHING_TO_READ)
+def test_a_page_without_examples_gives_an_empty_list(serve, body):
+    serve(REAL.format(LEAD + body))
+    assert pytvtropes.get_trope("RedHerring").examples == []
+
+
+@pytest.mark.parametrize("body, media", [
+    ("<h2>Examples:</h2><ul><li>In Jaws, the air tank kills the shark.</li></ul>", ""),
+    ("<div class='folderlabel'>Film</div><div class='folder'><ul><li>In Jaws, the air tank kills the shark.</li>"
+     "</ul></div>", "Film"),
+], ids=["heading", "folder"])
+def test_an_example_without_a_link_gives_its_text(serve, body, media):
+    serve(REAL.format(LEAD + body))
+    trope = pytvtropes.get_trope("ChekhovsGun")
+    [example] = trope.examples
+    assert (example.work_id, example.media, example.text) == ("", media, "In Jaws, the air tank kills the shark.")
+    assert trope.works == []
+
+
+@pytest.mark.parametrize("body", ["<h2>Examples:</h2>{}", "<div class='folderlabel'>Film</div><div class='folder'>{}</div>"],
+                         ids=["heading", "folder"])
+@pytest.mark.parametrize("call, namespace", [("trope", "Film"), ("work", "Main")])
+def test_examples_that_cannot_be_read_raise(serve, call, namespace, body):
+    items = f"<ul><li><a class='newlink' href='/pmwiki/pmwiki.php/{namespace}/X'>X</a></li></ul>"
+    serve(ARTICLE.format("<p>Lead.</p>" + body.format(items)))
     with pytest.raises(TVTropesError, match="examples"):
         CALLS[call]()
 
