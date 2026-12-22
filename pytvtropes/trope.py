@@ -27,6 +27,7 @@ def parse_trope(html: str, page: str, namespace: str = "Main") -> Trope:
     ``page`` / ``namespace`` identify the page (used to build the id and URL);
     the title comes from the document where available.
     """
+    _parse.require_article(html, namespace, page)
     tid = Trope.make_id(namespace, page)
     name = _parse.parse_title(html) or slug_to_title(page)
     description, related = _parse.parse_description(html)
@@ -82,6 +83,7 @@ def get_laconic(page: str, namespace: str = "Main") -> str:
             raise
         return ""
     try:
+        _parse.require_article(html, "Laconic", page)
         return _parse.parse_laconic(html)
     except PageNotFound:
         return ""

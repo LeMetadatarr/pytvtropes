@@ -18,6 +18,7 @@ def work_url(page: str, namespace: str) -> str:
 
 def parse_work(html: str, page: str, namespace: str) -> Work:
     """Parse work-page HTML into a populated :class:`Work`."""
+    _parse.require_article(html, namespace, page)
     wid = Work.make_id(namespace, page)
     title = _parse.parse_title(html) or slug_to_title(page)
     description, _related = _parse.parse_description(html)

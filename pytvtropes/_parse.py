@@ -72,10 +72,26 @@ def _article_node(html: str):
         raise TVTropesError(f"the site refused the request: {text[:200]}")
     if node is None:
         raise TVTropesError("the page has no article")
-    if (_NO_ARTICLE.match(text) and not node.find(["ul", "ol", "h1", "h2"]) and not node.find(_is_folder)
-            and sum(bool(p.get_text(strip=True)) for p in node.find_all("p")) <= 1):
-        raise PageNotFound("the site has no such article")
     return node
+
+
+def _names(text: str, title: str) -> bool:
+    """Whether the first words of *text* are *title*, without spaces and marks."""
+    found, title = "", re.sub(r"\W", "", title).lower()
+    for word in text.split():
+        found += re.sub(r"\W", "", word).lower()
+        if found == title or not title.startswith(found):
+            break
+    return found == title
+
+
+def require_article(html: str, namespace: str, page: str) -> None:
+    """Raise :class:`PageNotFound` when the article opens with "no article" and
+    the requested title. The same sentence anywhere else is normal text."""
+    text = " ".join(_article_node(html).get_text(" ").split())
+    found = _NO_ARTICLE.match(text)
+    if found and any(_names(text[found.end():], title) for title in (page, f"{namespace}/{page}")):
+        raise PageNotFound(f"the site has no article {namespace}/{page}")
 
 
 def _is_folder(tag) -> bool:

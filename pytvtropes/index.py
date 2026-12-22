@@ -35,6 +35,7 @@ def list_index(page: str = "Tropes", namespace: str = "Main") -> List[Tuple[str,
     if "/" in page:
         namespace, page = page.split("/", 1)
     html = get_html(index_path(page, namespace))
+    _parse.require_article(html, namespace, page)
     links = _parse.parse_index_links(html, namespace="Main")
     if not links:
         raise TVTropesError(f"{namespace}/{page}: no trope link in the index")

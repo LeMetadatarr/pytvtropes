@@ -141,14 +141,38 @@ QUOTE = "We don't have an article named Gun"
 
 
 @pytest.mark.parametrize("body", [
-    f"<p>{QUOTE}, says the screen in the first act.</p><p>If there is a rifle on the wall, it must go off.</p>",
     f"<p>If there is a rifle on the wall, it must go off. {QUOTE}.</p>",
-    f"<p>{QUOTE}.</p><div class='folderlabel'>Film</div><div class='folder'><ul><li>Jaws.</li></ul></div>",
-], ids=["opens a longer article", "inside the lead", "before folders"])
+    f"<p>The screen says: {QUOTE}.</p><ul><li>x</li></ul>",
+], ids=["inside the lead", "after other words"])
 def test_an_article_can_quote_the_no_article_text(serve, body):
     serve(REAL.format(body))
     assert QUOTE in pytvtropes.get_laconic("Gun")
     assert QUOTE in pytvtropes.get_trope("Gun").description
+
+
+def test_a_sentence_that_names_another_title_is_normal_text(serve):
+    serve(REAL.format(f"<p>{QUOTE}, says the screen in the first act.</p><p>More.</p>"))
+    assert QUOTE in pytvtropes.get_trope("RedHerring").description
+    assert QUOTE in pytvtropes.get_trope("GunsAkimbo").description
+
+
+@pytest.mark.parametrize("rest", ["<p><a href='/create'>Start a new page.</a></p>", "<ul><li>Similar titles</li></ul>",
+                                  "<h2>Examples:</h2><ul><li>x</li></ul>"], ids=["paragraph", "list", "heading"])
+@pytest.mark.parametrize("call", CALLS)
+def test_a_no_article_page_with_more_text_is_a_missing_page(serve, call, rest):
+    title = {"trope": "Gun", "work": "Film/Inception", "laconic": "Laconic/Gun", "index": "Main/Tropes"}[call]
+    serve(REAL.format(f"<p>We don't have an article named {title}.</p>{rest}"))
+    if call == "laconic":
+        assert CALLS[call]() == ""
+    else:
+        with pytest.raises(pytvtropes.PageNotFound):
+            CALLS[call]()
+
+
+def test_the_title_can_be_spaced_and_quoted(serve):
+    serve(REAL.format("<p>We don't have an article named \"Chekhov's Gun\". Create it?</p><p>More.</p>"))
+    with pytest.raises(pytvtropes.PageNotFound):
+        pytvtropes.get_trope("ChekhovsGun")
 
 
 def test_a_real_page_can_say_access_denied(serve):
