@@ -20,11 +20,11 @@ uv pip install --prerelease=allow .
 
 | Call | Returns |
 | :--- | :--- |
-| `get_laconic(page)` | A one-sentence summary. An empty string can mean an error |
+| `get_laconic(page)` | A one-sentence summary. Pass the page name, not `Main/Page`. An empty string can mean an error |
 | `get_trope(page)` | A trope with its examples |
 | `get_work("Namespace/Page")` | A work with its tropes |
 | `list_index(page)` | The links of an index page |
-| `search(query)` | Search hits. It needs a FlareSolverr server |
+| `search(query)` | `SearchResult` hits. It needs a FlareSolverr server |
 
 The pages [Read pages](docs/client.md) and [Connection and errors](docs/connection.md) give the fields and the limits.
 
