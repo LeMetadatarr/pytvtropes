@@ -1,0 +1,62 @@
+# Connection and errors
+<!-- agent-hint
+covers: the request delay, session, proxy, timeout, search and errors
+source: pytvtropes/transport.py, pytvtropes/search.py
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: index.md
+-->
+
+This page sets how pytvtropes reaches tvtropes.org and shows the errors. The example uses [synthetic pages](fixtures/README.md).
+
+## Example
+
+```python
+import requests
+import pytvtropes
+
+pytvtropes.set_delay(5)
+try:
+    pytvtropes.get_trope("RefusedPage")
+except requests.HTTPError as error:
+    print(error.response.status_code)
+```
+
+```text
+403
+```
+
+## Delay
+
+The default time between requests is 1 second. `set_delay(seconds)` changes it for the whole process. pytvtropes does not retry.
+
+## Session
+
+All page requests use one session: an `unblock_requests.CloudflareSession`, which can pass bot checks of a site. Check that the site permits your use. The client sends a Firefox `User-Agent` and a `Referer` of the site.
+
+| Task | Code |
+| :--- | :--- |
+| Set a proxy | `pytvtropes.transport.get_session().proxies.update({"https": "http://127.0.0.1:3128"})` |
+| Set a time limit for one page | `pytvtropes.get_html("/pmwiki/pmwiki.php/Main/ExampleTrope", timeout=30)` |
+| Use plain `requests` | `pytvtropes.use_requests(True)` |
+| Start a new session | `pytvtropes.reset_session()` |
+
+`get_trope`, `get_work` and `list_index` set no time limit ([issue 12](https://github.com/LeMetadatarr/pytvtropes/issues/12)).
+
+## Search
+
+`pytvtropes.search(query)` asks for `/pmwiki/search_result.php`. The `robots.txt` of the site disallows this path for all robots ([issue 10](https://github.com/LeMetadatarr/pytvtropes/issues/10)). Do not use `search` without permission from TV Tropes. The results are made by JavaScript, so without a FlareSolverr server the call returns an empty list.
+
+## Errors
+
+| Error | Cause |
+| :--- | :--- |
+| `requests.HTTPError` | HTTP status 400 or higher |
+| `RuntimeError` | The server sent a challenge page or a block page |
+| `requests.ConnectionError` | Network failure without `curl-cffi` |
+| `ValueError` | A work name without a namespace, or an unknown dataset config |
+
+A page whose HTML has no `main-article` element gives an object with empty lists, not an error.
+
+---
+[← Datasets](dataset.md) · [Home](index.md)
