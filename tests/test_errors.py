@@ -97,12 +97,64 @@ def test_each_request_has_a_timeout(serve):
     assert [kwargs["timeout"] for _, kwargs in session.asked] == [30, 5, 2]
 
 
-@pytest.mark.parametrize("after", ["<ul><li>x</li></ul><p>After.</p>",
-                                   "<div class='folderlabel'>Film</div><div class='folder'></div><p>After.</p>",
-                                   "<div><ul><li>x</li></ul></div><p>After.</p>", "<p><ul></ul></p><p>After.</p>"],
-                         ids=["list", "folders", "nested list", "list in a paragraph"])
-def test_description_ends_at_the_first_list(after):
-    assert _parse.parse_description(ARTICLE.format("<p>Lead.</p>" + after))[0] == "Lead."
+TAIL = ["<h2>Examples:</h2><ul><li>x</li></ul><p>After.</p>",
+        "<p><h2>Other Examples:</h2></p><ul><li>x</li></ul>",
+        "<div class='folderlabel'>Film</div><div class='folder'><ul><li>x</li></ul></div><p>After.</p>"]
+
+
+@pytest.mark.parametrize("tail", TAIL, ids=["heading", "heading in a paragraph", "folders"])
+def test_description_ends_at_the_examples(tail):
+    assert _parse.parse_description(ARTICLE.format("<p>Lead.</p>" + tail))[0] == "Lead."
+
+
+@pytest.mark.parametrize("lead, text", [
+    ("<p>Lead:</p><ul><li>one</li><li>two</li></ul><p>More.</p>", "Lead:\n\none\ntwo\n\nMore."),
+    ("<p>Lead: <ul><li>one</li></ul></p><p>More.</p>", "Lead: one\n\nMore."),
+    ("<p><div class='quoteright'><ul><li>quote</li></ul></div></p><p>More.</p>", "quote\n\nMore."),
+], ids=["list", "list in a paragraph", "list in a quote box"])
+def test_a_list_in_the_lead_is_part_of_the_description(lead, text):
+    got = _parse.parse_description(ARTICLE.format(lead + TAIL[2]))[0]
+    assert " ".join(got.split()) == " ".join(text.split())
+
+
+NO_ARTICLE = ARTICLE.format("<p>We don't have an article named Gun. You can create one.</p>")
+BLOCK = ARTICLE.format("<p>You have been temporarily blocked. Too many requests.</p>")
+
+
+def test_a_no_article_page_is_a_missing_page(serve):
+    serve(NO_ARTICLE)
+    assert pytvtropes.get_laconic("Gun") == ""
+    with pytest.raises(pytvtropes.PageNotFound):
+        pytvtropes.get_trope("Gun")
+
+
+@pytest.mark.parametrize("call", CALLS)
+def test_a_block_text_in_the_article_raises(serve, call):
+    serve(BLOCK)
+    with pytest.raises(TVTropesError, match="refused"):
+        CALLS[call]()
+
+
+def test_a_long_article_can_quote_a_block_text():
+    html = ARTICLE.format("<p>Too many requests. " + "word " * 300 + "</p>")
+    assert _parse.parse_description(html)[0].startswith("Too many requests.")
+
+
+CHANGED = ["<p>Lead.</p><h2>Examples:</h2><ul><li><a class='newlink' href='/pmwiki/pmwiki.php/Film/X'>X</a></li></ul>",
+           "<p>Lead.</p><div class='folderlabel'>Film</div><div class='folder'><section>X</section></div>"]
+
+
+@pytest.mark.parametrize("body", CHANGED, ids=["link class", "folder content"])
+@pytest.mark.parametrize("call", ["trope", "work"])
+def test_examples_that_cannot_be_read_raise(serve, call, body):
+    serve(ARTICLE.format(body))
+    with pytest.raises(TVTropesError, match="examples"):
+        CALLS[call]()
+
+
+def test_a_redirect_gives_the_final_title(serve):
+    serve("<title>Other Name - TV Tropes</title><div id='main-article'><p>Lead.</p></div>")
+    assert pytvtropes.get_trope("OldName").name == "Other Name"
 
 
 def test_search_without_a_rendered_result_raises(serve):

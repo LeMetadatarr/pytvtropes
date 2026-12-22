@@ -23,9 +23,18 @@ import re
 from typing import List, Optional, Tuple
 
 from pytvtropes._clean import clean
-from pytvtropes.transport import TVTropesError
+from pytvtropes.transport import PageNotFound, TVTropesError
 
 _LINK_RE = re.compile(r"/pmwiki/pmwiki\.php/([^/]+)/([^/?#]+)")
+
+# Text that the site can serve with status 200 in place of an article. The
+# wording is not verified against the live site.
+_NO_ARTICLE = re.compile(r"we (don['’]t|do not) have an article (named|by that name)|there is no article (named|with this)",
+                         re.I)
+_BLOCKED = re.compile(r"you (have been|are) (temporarily )?(blocked|banned)|access (to this (page|site) )?(is |has been )?denied"
+                      r"|too many requests|unusual traffic|verify (that )?you are (a )?human", re.I)
+_BLOCKED_LENGTH = 1000  # a longer article can quote such text
+_EXAMPLES_HEADING = re.compile(r"\bexamples?\b|\btropes\b", re.I)
 
 
 def _soup(html: str):
@@ -59,37 +68,57 @@ def _article_node(html: str):
     node = soup.find(id="main-article")
     if node is None:
         raise TVTropesError("the page has no article")
+    text = " ".join(node.get_text(" ").split())
+    if _NO_ARTICLE.search(text):
+        raise PageNotFound("the site has no such article")
+    if len(text) < _BLOCKED_LENGTH and _BLOCKED.search(text):
+        raise TVTropesError(f"the site refused the request: {text[:200]}")
     return node
+
+
+def _is_folder(tag) -> bool:
+    return bool({"folder", "folderlabel"} & set(tag.get("class", [])))
+
+
+def _has_examples_part(node) -> bool:
+    return bool(node.find(_is_folder)) or any(
+        _EXAMPLES_HEADING.search(h.get_text()) for h in node.find_all(["h1", "h2"]))
 
 
 def parse_description(html: str) -> Tuple[str, List[str]]:
     """Return ``(description_text, related_main_trope_ids)``.
 
-    The description is the lead paragraphs before the first folder/example
-    list; related tropes are the distinct ``Main/...`` links within them.
+    The description is the paragraphs and lists before the first folder or
+    section heading; related tropes are the distinct ``Main/...`` links in them.
     """
     node = _article_node(html)
+
+    # cut the article at the first folder or heading
+    stop = node.find(lambda t: t.name in ("h1", "h2") or _is_folder(t))
+    while stop is not None and stop is not node:
+        for later in list(stop.next_siblings):
+            later.extract()
+        parent = stop.parent
+        if stop.name in ("h1", "h2") or _is_folder(stop):
+            stop.extract()
+        stop = parent
 
     paras: List[str] = []
     related: List[str] = []
     seen = set()
 
-    for p in node.find_all(["p", "ul", "div"]):
-        # Stop at the first example list or folder.
-        if p.name == "ul" or {"folder", "folderlabel"} & set(p.get("class", [])):
-            break
-        if p.name != "p":
+    for block in node.find_all(["p", "ul", "ol"]):
+        if block.find_parent(["p", "ul", "ol"]):
             continue
-        if p.find("div", class_="folderlabel") or p.find("ul"):
-            break
-        for a in p.find_all("a", class_="twikilink"):
+        for a in block.find_all("a", class_="twikilink"):
             parsed = link_to_id(a.get("href", ""))
             if parsed and parsed[0] == "Main":
                 rid = f"{parsed[0]}/{parsed[1]}"
                 if rid not in seen:
                     seen.add(rid)
                     related.append(rid)
-        txt = clean(p.decode_contents())
+        items = [block] if block.name == "p" else block.find_all("li", recursive=False)
+        txt = "\n".join(filter(None, (clean(item.decode_contents()) for item in items)))
         if txt:
             paras.append(txt)
 
@@ -161,6 +190,8 @@ def parse_examples(html: str, trope_id: str) -> Tuple[List[dict], List[str]]:
             for li in ul.find_all("li", recursive=False):
                 emit(li, "")
 
+    if not examples and _has_examples_part(node):
+        raise TVTropesError(f"{trope_id}: no example can be read from the examples of the page")
     return examples, media_types
 
 
@@ -176,6 +207,10 @@ def parse_work_tropes(html: str) -> List[str]:
             if tid not in s:
                 s.add(tid)
                 seen.append(tid)
+    if _has_examples_part(node) and not any(
+            (link_to_id(a.get("href", "")) or ("",))[0] == "Main"
+            for a in node.select("div.folder a.twikilink, li a.twikilink")):
+        raise TVTropesError("no trope can be read from the examples of the page")
     return seen
 
 

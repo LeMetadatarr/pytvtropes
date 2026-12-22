@@ -7,7 +7,7 @@ from typing import Optional
 from pytvtropes import _parse
 from pytvtropes._clean import slug_to_title
 from pytvtropes.models import Example, Trope
-from pytvtropes.transport import BASE_URL, TVTropesError, get_html
+from pytvtropes.transport import BASE_URL, PageNotFound, TVTropesError, get_html
 
 _WIKIWORD = re.compile(r"^[A-Za-z0-9]+$")
 
@@ -63,7 +63,7 @@ def get_laconic(page: str, namespace: str = "Main") -> str:
 
     TVTropes maintains a ``Laconic`` namespace where each trope has a one-
     sentence summary, e.g. ``Laconic/ChekhovsGun``.  Returns the summary
-    string, or an empty string if the page does not exist (HTTP 404).
+    string, or an empty string if the page does not exist (HTTP 404, or the "no article" text).
 
     Args:
         page:      WikiWord trope slug (e.g. ``"ChekhovsGun"``), or its
@@ -81,7 +81,10 @@ def get_laconic(page: str, namespace: str = "Main") -> str:
         if response is None or response.status_code != 404:
             raise
         return ""
-    return _parse.parse_laconic(html)
+    try:
+        return _parse.parse_laconic(html)
+    except PageNotFound:
+        return ""
 
 
 def get_trope(page: str, namespace: str = "Main") -> Trope:
