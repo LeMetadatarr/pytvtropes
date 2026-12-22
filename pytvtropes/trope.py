@@ -7,7 +7,7 @@ from typing import Optional
 from pytvtropes import _parse
 from pytvtropes._clean import slug_to_title
 from pytvtropes.models import Example, Trope
-from pytvtropes.transport import BASE_URL, get_html
+from pytvtropes.transport import BASE_URL, TVTropesError, get_html
 
 _WIKIWORD = re.compile(r"^[A-Za-z0-9]+$")
 
@@ -31,6 +31,8 @@ def parse_trope(html: str, page: str, namespace: str = "Main") -> Trope:
     name = _parse.parse_title(html) or slug_to_title(page)
     description, related = _parse.parse_description(html)
     raw_examples, media_types = _parse.parse_examples(html, tid)
+    if not description and not raw_examples:
+        raise TVTropesError(f"{tid}: no description and no examples in the page")
 
     examples = [
         Example(
@@ -61,18 +63,25 @@ def get_laconic(page: str, namespace: str = "Main") -> str:
 
     TVTropes maintains a ``Laconic`` namespace where each trope has a one-
     sentence summary, e.g. ``Laconic/ChekhovsGun``.  Returns the summary
-    string, or an empty string if the page does not exist.
+    string, or an empty string if the page does not exist (HTTP 404).
 
     Args:
-        page:      WikiWord trope slug (e.g. ``"ChekhovsGun"``).
+        page:      WikiWord trope slug (e.g. ``"ChekhovsGun"``), or its
+                   ``Main/`` or ``Laconic/`` id.
         namespace: Ignored — laconic pages live in the ``Laconic`` namespace;
                    the argument exists for API symmetry.
     """
+    prefix, _, page = page.rpartition("/")
+    if prefix not in ("", "Main", "Laconic"):
+        raise ValueError(f"not a trope name: {prefix}/{page}")
     try:
         html = get_html(trope_path(page, "Laconic"))
-        return _parse.parse_laconic(html)
-    except Exception:
+    except Exception as exc:
+        response = getattr(exc, "response", None)
+        if response is None or response.status_code != 404:
+            raise
         return ""
+    return _parse.parse_laconic(html)
 
 
 def get_trope(page: str, namespace: str = "Main") -> Trope:

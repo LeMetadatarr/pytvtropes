@@ -23,6 +23,7 @@ import re
 from typing import List, Optional, Tuple
 
 from pytvtropes._clean import clean
+from pytvtropes.transport import TVTropesError
 
 _LINK_RE = re.compile(r"/pmwiki/pmwiki\.php/([^/]+)/([^/?#]+)")
 
@@ -56,6 +57,8 @@ def link_to_id(href: str) -> Optional[Tuple[str, str]]:
 def _article_node(html: str):
     soup = _soup(html)
     node = soup.find(id="main-article")
+    if node is None:
+        raise TVTropesError("the page has no article")
     return node
 
 
@@ -66,15 +69,17 @@ def parse_description(html: str) -> Tuple[str, List[str]]:
     list; related tropes are the distinct ``Main/...`` links within them.
     """
     node = _article_node(html)
-    if node is None:
-        return "", []
 
     paras: List[str] = []
     related: List[str] = []
     seen = set()
 
-    for p in node.find_all("p", recursive=True):
-        # Stop once we hit the example folders.
+    for p in node.find_all(["p", "ul", "div"]):
+        # Stop at the first example list or folder.
+        if p.name == "ul" or {"folder", "folderlabel"} & set(p.get("class", [])):
+            break
+        if p.name != "p":
+            continue
         if p.find("div", class_="folderlabel") or p.find("ul"):
             break
         for a in p.find_all("a", class_="twikilink"):
@@ -111,8 +116,6 @@ def parse_examples(html: str, trope_id: str) -> Tuple[List[dict], List[str]]:
     node = _article_node(html)
     examples: List[dict] = []
     media_types: List[str] = []
-    if node is None:
-        return examples, media_types
 
     def emit(li: Tag, media: str) -> None:
         a = li.find("a", class_="twikilink")
@@ -164,8 +167,6 @@ def parse_examples(html: str, trope_id: str) -> Tuple[List[dict], List[str]]:
 def parse_work_tropes(html: str) -> List[str]:
     """Trope ids (``Main/...``) referenced on a work page's example lists."""
     node = _article_node(html)
-    if node is None:
-        return []
     seen: List[str] = []
     s = set()
     for a in node.find_all("a", class_="twikilink"):
@@ -186,13 +187,11 @@ def parse_laconic(html: str) -> str:
     structure differs.
     """
     node = _article_node(html)
-    if node is None:
-        return ""
     for p in node.find_all("p", recursive=True):
         txt = clean(p.decode_contents())
         if txt:
             return txt
-    return ""
+    raise TVTropesError("the laconic page has no text")
 
 
 def parse_redirect_target(html: str) -> Optional[Tuple[str, str]]:
@@ -212,7 +211,7 @@ def parse_redirect_target(html: str) -> Optional[Tuple[str, str]]:
         return link_to_id(m.group(1))
 
     # Single-link article (soft redirect)
-    node = _article_node(html)
+    node = _soup(html).find(id="main-article")
     if node:
         links = node.find_all("a", class_="twikilink")
         if len(links) == 1:
@@ -223,8 +222,6 @@ def parse_redirect_target(html: str) -> Optional[Tuple[str, str]]:
 def parse_index_links(html: str, namespace: str = "Main") -> List[Tuple[str, str]]:
     """Return ``(namespace, page)`` pairs linked from an index/category page."""
     node = _article_node(html)
-    if node is None:
-        return []
     out: List[Tuple[str, str]] = []
     seen = set()
     for a in node.find_all("a", class_="twikilink"):

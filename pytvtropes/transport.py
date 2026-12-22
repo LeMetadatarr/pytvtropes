@@ -12,6 +12,12 @@ import time
 from typing import Any, Optional
 
 BASE_URL = "https://tvtropes.org"
+TIMEOUT = 30
+
+
+class TVTropesError(RuntimeError):
+    """The site gave a page that cannot be read."""
+
 
 _HEADERS = {
     "User-Agent": (
@@ -111,6 +117,9 @@ def get_html(path: str, **kwargs: Any) -> str:
     """
     _throttle()
     url = path if path.startswith("http") else f"{BASE_URL}{path}"
-    resp = get_session().get(url, **kwargs)
+    session = get_session()
+    # a CloudflareSession holds a default timeout that a caller can set
+    kwargs.setdefault("timeout", getattr(session, "timeout", None) or TIMEOUT)
+    resp = session.get(url, **kwargs)
     resp.raise_for_status()
     return resp.text

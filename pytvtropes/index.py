@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import Iterator, List, Tuple
 
 from pytvtropes import _parse
-from pytvtropes.transport import get_html
+from pytvtropes.transport import TVTropesError, get_html
 
 #: A few well-known top-level index pages to seed enumeration from.
 SEED_INDEXES = [
@@ -32,8 +32,13 @@ def list_index(page: str = "Tropes", namespace: str = "Main") -> List[Tuple[str,
 
     By default lists ``Main/...`` links (tropes / sub-indexes).
     """
+    if "/" in page:
+        namespace, page = page.split("/", 1)
     html = get_html(index_path(page, namespace))
-    return _parse.parse_index_links(html, namespace="Main")
+    links = _parse.parse_index_links(html, namespace="Main")
+    if not links:
+        raise TVTropesError(f"{namespace}/{page}: no trope link in the index")
+    return links
 
 
 def iter_tropes(seeds: List[str] = None) -> Iterator[Tuple[str, str]]:

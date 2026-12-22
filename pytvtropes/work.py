@@ -5,7 +5,7 @@ from pytvtropes import _parse
 from pytvtropes._clean import slug_to_title
 from pytvtropes._media import media_for_namespace
 from pytvtropes.models import Work
-from pytvtropes.transport import BASE_URL, get_html
+from pytvtropes.transport import BASE_URL, TVTropesError, get_html
 
 
 def work_path(page: str, namespace: str) -> str:
@@ -22,6 +22,8 @@ def parse_work(html: str, page: str, namespace: str) -> Work:
     title = _parse.parse_title(html) or slug_to_title(page)
     description, _related = _parse.parse_description(html)
     tropes = _parse.parse_work_tropes(html)
+    if not description and not tropes:
+        raise TVTropesError(f"{wid}: no description and no tropes in the page")
     return Work(
         id=wid,
         title=title,
