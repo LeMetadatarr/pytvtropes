@@ -1,0 +1,1663 @@
+<html><head lang="en">
+                        <link rel="alternate" type="application/rss+xml" href="https://tvtropes.org/pmwiki/rss-feed.php?filter=newest_pages">
+            <link rel="alternate" type="application/rss+xml" href="https://tvtropes.org/pmwiki/rss-feed.php?filter=most_popular">
+            <link rel="alternate" type="application/rss+xml" href="https://tvtropes.org/pmwiki/rss-feed.php?filter=updated_content">
+
+            <!-- Google tag (gtag.js) -->
+            <script src="https://partner.googleadservices.com/gampad/cookie.js?domain=tvtropes.org&amp;client=google-coop&amp;product=SAS&amp;callback=__sasCookie&amp;cookie_types=v1%2Cv2"></script><script async="" src="//cse.google.com/adsense/search/async-ads.js"></script><script>window.gtl = null;</script>
+            <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-XPPLXMRF6Z" onload="window.gtl = true;" onerror="window.gtl = false;"></script>
+            <script>
+                var pbjs = pbjs || {};
+
+                // Used for Video players on Tropes
+                var tropes_videos_commands = tropes_videos_commands || [];
+
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', 'G-XPPLXMRF6Z');
+
+                window.googletag = window.googletag || {cmd: []};
+            </script>
+
+                        <script>
+                function object(objectId) {
+                    if (document.getElementById && document.getElementById(objectId)) {
+                        return document.getElementById(objectId);
+                    } else if (document.all && document.all(objectId)) {
+                        return document.all(objectId);
+                    } else if (document.layers && document.layers[objectId]) {
+                        return document.layers[objectId];
+                    } else {
+                        return false;
+                    }
+                }
+
+                // JAVASCRIPT COOKIES CODE: for getting and setting user viewing preferences
+                var cookies = {
+                    create: function (name, value, days2expire, path) {
+                        var date = new Date();
+                        date.setTime(date.getTime() + (days2expire * 24 * 60 * 60 * 1000));
+                        var expires = date.toUTCString();
+                        document.cookie = name + '=' + value + ';' + 'expires=' + expires + ';domain=.tvtropes.org;' + 'path=' + path + ';';
+                    },
+										createWithExpire: function(name, value, expires, path) {
+												document.cookie = name + '=' + value + ';' + 'expires=' + expires + ';domain=.tvtropes.org;' + 'path=' + path + ';';
+										},
+                    read: function (name) {
+                        var cookie_value = "",
+                            current_cookie = "",
+                            name_expr = name + "=",
+                            all_cookies = document.cookie.split(';'),
+                            n = all_cookies.length;
+
+                        for (var i = 0; i < n; i++) {
+                            current_cookie = all_cookies[i].trim();
+                            if (current_cookie.indexOf(name_expr) === 0) {
+                                cookie_value = current_cookie.substring(name_expr.length, current_cookie.length);
+                                break;
+                            }
+                        }
+                        return cookie_value;
+                    },
+                    update: function (name, val) {
+                        this.create(name, val, 300, "/");
+                    },
+                    remove: function (name) {
+                        //delete cookie with and without domain setting
+                        document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; domain=.tvtropes.org; path=/;";
+                        document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/;";
+                    }
+                };
+
+                // show app promo banner
+                function show_promo(){
+                    var logged_in = false;
+
+                    // Check for the different possible cookies set by closeBanner()
+                    var banner_cookie_logged_in = cookies.read('app-announcement-banner-logged-in');
+                    var banner_cookie_guest = cookies.read('app-announcement-banner-guest');
+
+                    if(logged_in){
+                        document.body.classList.remove('app-promo');
+                        if(banner_cookie_logged_in){
+                            document.body.classList.add('footer-app-promo');
+                        }else{
+                            document.body.classList.remove('footer-app-promo');
+                        }
+                    }else{
+                        document.body.classList.remove('footer-app-promo');
+                        if(banner_cookie_guest){
+                            document.body.classList.remove('app-promo');
+                        }else{
+                            document.body.classList.add('app-promo');
+                        }
+                    }
+                }
+
+                function updateUserPrefs() {
+                    //GENERAL: detect and set browser, if not cookied (will be treated like a user-preference and added to the #user-pref element)
+                    if( !cookies.read('user-browser') ){
+                        var broswer = '';
+
+                        if(navigator.userAgent.match(/iPhone/i) || navigator.userAgent.match(/iPod/i) ){
+                            browser = 'iOS';
+                        } else if (/Opera[\/\s](\d+\.\d+)/.test(navigator.userAgent)) {
+                            browser = 'opera';
+                        } else if (/MSIE (\d+\.\d+);/.test(navigator.userAgent)) {
+                            browser = 'MSIE';
+                        } else if (/Navigator[\/\s](\d+\.\d+)/.test(navigator.userAgent)) {
+                            browser = 'netscape';
+                        } else if (/Chrome[\/\s](\d+\.\d+)/.test(navigator.userAgent)) {
+                            browser = 'chrome';
+                        } else if (/Safari[\/\s](\d+\.\d+)/.test(navigator.userAgent)) {
+                            browser = 'safari';
+                            /Version[\/\s](\d+\.\d+)/.test(navigator.userAgent);
+                            browserVersion = new Number(RegExp.$1);
+                        } else if (/Firefox[\/\s](\d+\.\d+)/.test(navigator.userAgent)) {
+                            browser = 'firefox';
+                        } else {
+                            browser = 'internet_explorer';
+                        }
+                        cookies.create('user-browser',browser,1,'/');
+                        document.getElementById('user-prefs').classList.add('browser-' + browser);
+                    } else {
+                        document.getElementById('user-prefs').classList.add('browser-' + cookies.read('user-browser'));
+                    }
+
+                    //update user preference settings based on their database settings
+                    var logged_in = false;
+                    
+                    if(logged_in == false) {
+                        if(cookies.read('wide-load') !== '') document.getElementById('user-prefs').classList.add('wide-load');
+                        if(cookies.read('night-vision') !== '') document.getElementById('user-prefs').classList.add('night-vision');
+                        if(cookies.read('sticky-header') !== '') document.getElementById('user-prefs').classList.add('sticky-header');
+                        if(cookies.read('show-spoilers') !== '') document.getElementById('user-prefs').classList.add('show-spoilers');
+                        if(cookies.read('highlight-links') !== '') document.getElementById('user-prefs').classList.add('highlight-links');
+                    } else {
+                        if (false) document.getElementById('user-prefs').classList.add('wide-load');
+                        if (false) document.getElementById('user-prefs').classList.add('mono-font');
+                        if (false) document.getElementById('user-prefs').classList.add('night-vision');
+                        if (false) document.getElementById('user-prefs').classList.add('sticky-header');
+                        if (false) document.getElementById('user-prefs').classList.add('show-spoilers');
+                        if (false) document.getElementById('user-prefs').classList.add('tvtropes-editor-on');
+                        if (false) document.getElementById('user-prefs').classList.add('folders-open');
+                        if (false) document.getElementById('user-prefs').classList.add('lefthand-sidebar');
+                        if (false) document.getElementById('user-prefs').classList.add('highlight-links');
+                        if (false) document.getElementById('user-prefs').classList.add('forum-gingerbread');
+                        if (false) document.getElementById('user-prefs').classList.add('hide-likes-articles');
+                        if (false) document.getElementById('user-prefs').classList.add('hide-likes-posts');
+                        if (false) document.getElementById('user-prefs').classList.add('shared-avatars');
+                        if (false) document.getElementById('user-prefs').classList.add('stop-auto-play-video');
+                        if (false) document.getElementById('user-prefs').classList.add('hide-laconic-hover');
+                        if (false) document.getElementById('user-prefs').classList.add('show-namespaces');
+                    }
+                        
+                    //desktop view on mobile
+                    if (cookies.read('desktop-on-mobile') !== ''){
+                        document.getElementById('user-prefs').classList.add('desktop-on-mobile');
+
+                        var viewport = document.querySelector("meta[name=viewport]");
+                        viewport.setAttribute('content', 'width=1000');
+                    }
+
+                    if (logged_in) {
+                        if (1) cookies.remove('stop-auto-play-video');
+                        else if (0) cookies.create('stop-auto-play-video','true',300,'/');
+                    }
+
+                    //updates element
+                    if(cookies.read('stop-auto-play-video') !== '') document.getElementById('user-prefs').classList.add('stop-auto-play-video');
+                }
+
+                function updateDesktopPrefs() {
+                    var logged_in = false;
+
+                    if(logged_in == false) {
+                        if(cookies.read('wide-load') !== '') document.getElementById('sidebar-toggle-wideload').classList.add('active');
+                        if(cookies.read('night-vision') !== '') document.getElementById('sidebar-toggle-nightvision').classList.add('active');
+                        if(cookies.read('sticky-header') !== '') document.getElementById('sidebar-toggle-stickyheader').classList.add('active');
+                        if(cookies.read('show-spoilers') !== '') document.getElementById('sidebar-toggle-showspoilers').classList.add('active');
+                    } else {
+                        if (false) document.getElementById('sidebar-toggle-wideload').classList.add('active');
+                        if (false) document.getElementById('sidebar-toggle-nightvision').classList.add('active');
+                        if (false) document.getElementById('sidebar-toggle-stickyheader').classList.add('active');
+                        if (false) document.getElementById('sidebar-toggle-showspoilers').classList.add('active');
+                    }
+                }
+
+                function updateMobilePrefs() {
+                    var logged_in = false;
+
+                    if(logged_in == false) {
+                        if(cookies.read('highlight-links') !== '') document.getElementById('mobile-toggle-highlightlinks').classList.add('active');
+                        if(cookies.read('night-vision') !== '') document.getElementById('mobile-toggle-nightvision').classList.add('active');
+                        if(cookies.read('sticky-header') !== '') document.getElementById('mobile-toggle-stickyheader').classList.add('active');
+                        if(cookies.read('show-spoilers') !== '') document.getElementById('mobile-toggle-showspoilers').classList.add('active'); 
+                    } else {
+                        if (false) document.getElementById('mobile-toggle-showspoilers').classList.add('active');
+                        if (false) document.getElementById('mobile-toggle-nightvision').classList.add('active');
+                        if (false) document.getElementById('mobile-toggle-stickyheader').classList.add('active');
+                        if (false) document.getElementById('mobile-toggle-highlightlinks').classList.add('active');
+                    }
+                }
+
+                function is_mobile() {
+	                if(document.body.clientWidth && document.body.clientWidth<=768) return true;
+	                else return false;
+                }
+
+                function sendToSiteSearch(obj, q) {
+
+                    window.location.href = "/pmwiki/search_result.php#gsc.tab=0&gsc.q="+q+"&gsc.sort=";
+                    return false;
+                }
+
+            </script>
+			
+						<script type="text/javascript">
+                var ad_block_detected = cookies.read('ad_block_detected') ? true : false;
+
+                var site_bc_settings = {
+                    "adx"               : "yes",
+                    "groupname"         : "Unknown",
+                    "has_folders"       : "unknown",
+                    "user_type"         : "guest",
+                    "site_name"         : "tvtropes",
+                    "ad_block_detected" : ad_block_detected,
+                };
+
+                if(ad_block_detected) gtag('event', 'adblock', {'event_label': 'whitelist'});
+			</script>
+
+            
+                        <script>
+                window.BCLighthouseTag = window.BCLighthouseTag || {};
+window.BCLighthouseTag.cmd = window.BCLighthouseTag.cmd || [];
+
+BCLighthouseTag.cmd.push(function() {
+    if (site_bc_settings.groupname != "") {
+        BCLighthouseTag.setTargeting("groupname", site_bc_settings.groupname);
+    }
+    BCLighthouseTag.setTargeting("adx",               site_bc_settings.adx);
+    BCLighthouseTag.setTargeting("website",           site_bc_settings.site_name);
+    BCLighthouseTag.setTargeting("user_type",         site_bc_settings.user_type);
+    BCLighthouseTag.setTargeting("has_folders",       site_bc_settings.has_folders);
+    BCLighthouseTag.setTargeting("ad_block_detected", site_bc_settings.ad_block_detected);
+});
+            </script>
+
+                        <script type="text/javascript">
+                var tvtropes_config = {
+                    asteri_stream_enabled : "1",
+                    is_logged_in         : "",
+                    live_server          : "1",
+                    handle               : "",
+                    email_popup          : "0",
+                    troper_email         : "",
+                    get_asteri_stream     : "",
+                    revnum               : "b8ccfbe6cb337a22f701a6570c43d773b6732790",
+                    img_domain           : "https://static.tvtropes.org",
+                    adblock              : "1",
+                    adblock_url          : "propermessage.io",
+                    universal_page_type  : "SearchResults",
+                    pause_editing        : "0",
+                    pause_editing_msg    : "",
+                    pause_site_changes   : "0",
+                    assets_domain        : "https://assets.tvtropes.org",
+                    ranking              : 0,
+                };
+
+                // Video Ad Configuration (for IMA SDK) - only non-logged-in users see video ads
+                // just the base URL is built here, the rest is built in the video_upload.js file per video
+
+                var tvtropes_video_ad_config = {
+                                        vast_tag_base_url_ap:  'https://pubads.g.doubleclick.net/gampad/ads?iu=/1005222/tvtropes_instream_ap&sz=640x360&gdfp_req=1&output=vast&unviewed_position_start=1&env=vp&impl=s',
+                    vast_tag_base_url_ctp: 'https://pubads.g.doubleclick.net/gampad/ads?iu=/1005222/tvtropes_instream_ctp&sz=640x360&gdfp_req=1&output=vast&unviewed_position_start=1&env=vp&impl=s'
+                                    };
+
+                // This will track the total number of ads inserted over time
+                var globalAdInsertionCount = 0;
+
+                // Check to see if this page is isolated, if so, run BCLighthouseTag.disableGoogleAdManager();
+                if(window.site_bc_settings.adx == "no"){
+                    console.log("disabling google");
+
+                    BCLighthouseTag.cmd.push(() => {
+                        BCLighthouseTag.disableGoogleAdManager();
+                    });
+                }
+
+                            </script>
+
+            <!-- Geo -->
+            <link rel="preload" as="fetch" href="https://geo.bigcrunch.com/" crossorigin="anonymous">
+
+            <!-- CMP -->
+            <link rel="preload" as="fetch" href="https://cdn.bigcrunch.com/cmp/config/34a5ddec-697b-424e-81d2-e6bb46a1b83e.json" crossorigin="anonymous">
+            <script async="" src="https://dist.bigcrunch.com/cmp/cmp.js" data-property-id="34a5ddec-697b-424e-81d2-e6bb46a1b83e" crossorigin="anonymous" fetchpriority="high"></script>
+
+            <!-- Core -->
+            <link rel="preload" as="fetch" href="https://cdn.bigcrunch.com/config/34a5ddec-697b-424e-81d2-e6bb46a1b83e.json" crossorigin="anonymous">
+            <link rel="preload" as="script" href="https://cdn.bigcrunch.com/prebid/34a5ddec-697b-424e-81d2-e6bb46a1b83e.js" crossorigin="anonymous">
+            <script>window.bcl = null;</script>
+            <script async="" src="https://dist.bigcrunch.com/lighthouse/main.js" id="bigcrunchtag" data-property-id="34a5ddec-697b-424e-81d2-e6bb46a1b83e" crossorigin="anonymous" fetchpriority="high" onload="window.bcl = true;" onerror="window.bcl = false;"></script>
+			
+			<meta http-equiv="X-UA-Compatible" content="IE=edge">
+			<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+			<title>Search: chekhov gun - TV Tropes</title>
+            <meta name="description" content="">
+            
+
+                        <link rel="shortcut icon" href="https://assets.tvtropes.org/img/icons/favicon.ico" type="image/x-icon">
+
+                        <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:site" content="@tvtropes">
+            <meta name="twitter:owner" content="@tvtropes">
+            <meta name="twitter:title" content="Search:  - TV Tropes">
+            <meta name="twitter:description" content="">
+            <meta name="twitter:image:src" content="https://static.tvtropes.org/pmwiki/pub/images/logo_light.png">
+
+                        <meta property="og:site_name" content="TV Tropes">
+            <meta property="og:locale" content="en_US">
+            <meta property="article:publisher" content="https://www.facebook.com/tvtropes">
+			<meta property="og:title" content="">
+			<meta property="og:type" content="">
+			<meta property="og:url" content="https://tvtropes.org/pmwiki/search_result.php">
+
+			<meta property="og:image" content="https://static.tvtropes.org/pmwiki/pub/images/logo_light.png">
+			<meta property="og:description" content="">
+
+                        <meta name="robots" content="max-image-preview:large">
+
+
+			            <link rel="apple-touch-icon" sizes="57x57" href="https://assets.tvtropes.org/img/icons/apple-icon-57x57.png" type="image/png">
+            <link rel="apple-touch-icon" sizes="60x60" href="https://assets.tvtropes.org/img/icons/apple-icon-60x60.png" type="image/png">
+            <link rel="apple-touch-icon" sizes="72x72" href="https://assets.tvtropes.org/img/icons/apple-icon-72x72.png" type="image/png">
+            <link rel="apple-touch-icon" sizes="76x76" href="https://assets.tvtropes.org/img/icons/apple-icon-76x76.png" type="image/png">
+            <link rel="apple-touch-icon" sizes="114x114" href="https://assets.tvtropes.org/img/icons/apple-icon-114x114.png" type="image/png">
+            <link rel="apple-touch-icon" sizes="120x120" href="https://assets.tvtropes.org/img/icons/apple-icon-120x120.png" type="image/png">
+            <link rel="apple-touch-icon" sizes="144x144" href="https://assets.tvtropes.org/img/icons/apple-icon-144x144.png" type="image/png">
+            <link rel="apple-touch-icon" sizes="152x152" href="https://assets.tvtropes.org/img/icons/apple-icon-152x152.png" type="image/png">
+            <link rel="apple-touch-icon" sizes="180x180" href="https://assets.tvtropes.org/img/icons/apple-icon-180x180.png" type="image/png">
+            <link rel="icon" sizes="16x16" href="https://assets.tvtropes.org/img/icons/favicon-16x16.png" type="image/png">
+            <link rel="icon" sizes="32x32" href="https://assets.tvtropes.org/img/icons/favicon-32x32.png" type="image/png">
+            <link rel="icon" sizes="96x96" href="https://assets.tvtropes.org/img/icons/favicon-96x96.png" type="image/png">
+            <link rel="icon" sizes="192x192" href="https://assets.tvtropes.org/img/icons/favicon-192x192.png" type="image/png">
+
+                                        <meta name="robots" content="NOINDEX, NOFOLLOW">
+            
+                                        <script type="text/javascript" charset="utf-8">
+                    var search_ads_loaded = false;
+
+                    // Load this on 2% of traffic
+                    if(Math.random() < 0.02){
+                        search_ads_loaded = true;
+                        console.log('Loading search ads');
+
+                        // Load the script
+                        var script = document.createElement('script');
+                        script.src = 'https://www.google.com/adsense/search/ads.js';
+                        script.async = true;
+                        document.head.appendChild(script);
+
+                        (function(g,o){g[o]=g[o]||function(){(g[o]['q']=g[o]['q']||[]).push(
+                        arguments)},g[o]['t']=1*new Date})(window,'_googCsa');
+                    }
+                </script>
+            
+						<meta id="viewport" name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+                        <link rel="stylesheet" href="https://assets.tvtropes.org/design/assets/bundle.css?rev=b8ccfbe6cb337a22f701a6570c43d773b6732790">
+
+            <!-- Smart App Banner for iOS -->
+            <meta name="apple-itunes-app" content="app-id=6738365737, app-argument=tvtropes://pmwiki/search_result.php">
+
+                                                
+                                        <link rel="stylesheet" href="/design/assets/searchresults.css?rev=b8ccfbe6cb337a22f701a6570c43d773b6732790" type="text/css">
+            
+                        
+                        
+                        
+        <script async="" src="https://assets.tvtropes.org/design/assets/bundle.js?rev=b8ccfbe6cb337a22f701a6570c43d773b6732790"></script><script src="https://www.google.com/cse/static/element/2e704d61e1b5a4d1/cse_element__en.js?usqp=CAM%3D" type="text/javascript"></script><link type="text/css" href="https://www.google.com/cse/static/element/2e704d61e1b5a4d1/default_v6+en.css" rel="stylesheet"><link type="text/css" href="https://www.google.com/cse/static/style/look/v6/default.css" rel="stylesheet"><style>.bigcrunch-unit.bigcrunch-outer-sticky{position:fixed;bottom:0;left:0;width:100%;height:auto;min-height:50px;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.3);transform:translateY(0);transition:transform 200ms ease-out,opacity 150ms ease-out}.bigcrunch-unit.bigcrunch-outer-sticky[data-bc-hidden=true]{transform:translateY(100%);opacity:0;pointer-events:none}@media(prefers-reduced-motion: reduce){.bigcrunch-unit.bigcrunch-outer-sticky{transition:none}}.bigcrunch-unit.bigcrunch-outer-sticky .bigcrunch-sticky-ad-container{position:relative;display:flex;margin:0 auto;align-items:center;justify-content:center;min-width:0;min-height:inherit;z-index:2}.bigcrunch-unit.bigcrunch-outer-sticky .bigcrunch-close-sticky{position:absolute;top:-13px;right:0;width:20px;height:13px;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:4px 0 0 0;cursor:pointer;padding:0;z-index:3}.bigcrunch-unit.bigcrunch-outer-sticky .bigcrunch-close-sticky svg{width:12px;height:12px}.bigcrunch-unit.bigcrunch-outer-sticky .bigcrunch-close-sticky:focus-visible{outline:2px solid #4a90e2;outline-offset:2px}.bigcrunch-unit.bigcrunch-outer-sticky.bigcrunch-show-close .bigcrunch-close-sticky{display:inline-flex}.bigcrunch-unit.bigcrunch-outer-sticky div[id*=google_ads_iframe_]{max-width:100%}:root{--bc-debug-color-accent: #c586c0;--bc-debug-color-surface-alt: #252526;--bc-debug-color-border: #3c3c3c;--bc-debug-color-text: #d4d4d4;--bc-debug-radius: 6px;--bc-debug-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4)}.bigcrunch-unit::before,.bigcrunch-unit::after{display:none}body.bc-debug-console-active .bigcrunch-unit:not(.bigcrunch-outer-sticky){position:relative}body.bc-debug-console-active .bigcrunch-unit::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;border:4px dashed var(--bc-debug-color-accent);pointer-events:none;z-index:10;display:block}body.bc-debug-console-active .bigcrunch-unit::after{content:attr(data-meta);position:absolute;top:-0.5em;left:.5em;white-space:pre;background:var(--bc-debug-color-surface-alt);border:1px solid var(--bc-debug-color-border);border-radius:calc(var(--bc-debug-radius)/2);padding:.5em .75em;font-size:.75em;color:var(--bc-debug-color-text);box-shadow:var(--bc-debug-shadow-md);pointer-events:none;z-index:20;display:block;text-align:left}.bigcrunch-unit{text-align:center}.bigcrunch-unit.bigcrunch-unit-vcenter{display:flex;align-items:center;justify-content:center}</style><link rel="preconnect" href="https://adserver.bigcrunch.com" crossorigin="anonymous"><link rel="preconnect" href="https://securepubads.g.doubleclick.net" crossorigin="anonymous"><script src="https://securepubads.g.doubleclick.net/tag/js/gpt.js" async=""></script><script crossorigin="anonymous" async="" src="https://cdn.bigcrunch.com/prebid/34a5ddec-697b-424e-81d2-e6bb46a1b83e.js"></script><meta http-equiv="origin-trial" content="AlK2UR5SkAlj8jjdEc9p3F3xuFYlF6LYjAML3EOqw1g26eCwWPjdmecULvBH5MVPoqKYrOfPhYVL71xAXI1IBQoAAAB8eyJvcmlnaW4iOiJodHRwczovL2RvdWJsZWNsaWNrLm5ldDo0NDMiLCJmZWF0dXJlIjoiV2ViVmlld1hSZXF1ZXN0ZWRXaXRoRGVwcmVjYXRpb24iLCJleHBpcnkiOjE3NTgwNjcxOTksImlzU3ViZG9tYWluIjp0cnVlfQ=="><meta http-equiv="origin-trial" content="Amm8/NmvvQfhwCib6I7ZsmUxiSCfOxWxHayJwyU1r3gRIItzr7bNQid6O8ZYaE1GSQTa69WwhPC9flq/oYkRBwsAAACCeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXN5bmRpY2F0aW9uLmNvbTo0NDMiLCJmZWF0dXJlIjoiV2ViVmlld1hSZXF1ZXN0ZWRXaXRoRGVwcmVjYXRpb24iLCJleHBpcnkiOjE3NTgwNjcxOTksImlzU3ViZG9tYWluIjp0cnVlfQ=="><meta http-equiv="origin-trial" content="A9nrunKdU5m96PSN1XsSGr3qOP0lvPFUB2AiAylCDlN5DTl17uDFkpQuHj1AFtgWLxpLaiBZuhrtb2WOu7ofHwEAAACKeyJvcmlnaW4iOiJodHRwczovL2RvdWJsZWNsaWNrLm5ldDo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><meta http-equiv="origin-trial" content="A93bovR+QVXNx2/38qDbmeYYf1wdte9EO37K9eMq3r+541qo0byhYU899BhPB7Cv9QqD7wIbR1B6OAc9kEfYCA4AAACQeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXN5bmRpY2F0aW9uLmNvbTo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><meta http-equiv="origin-trial" content="A1S5fojrAunSDrFbD8OfGmFHdRFZymSM/1ss3G+NEttCLfHkXvlcF6LGLH8Mo5PakLO1sCASXU1/gQf6XGuTBgwAAACQeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXRhZ3NlcnZpY2VzLmNvbTo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><script src="https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202605200101/pubads_impl.js" async=""></script><link href="https://securepubads.g.doubleclick.net/pagead/managed/dict/m202605280101/gpt" rel="compression-dictionary"><style type="text/css">.gsc-control-cse{font-family:arial, sans-serif}.gsc-control-cse .gsc-table-result{font-family:arial, sans-serif}.gsc-refinementsGradient{background:linear-gradient(to left,rgba(255,255,255,1),rgba(255,255,255,0))}.gsc-control-cse{border-color:#FFFFFF;background-color:#FFFFFF}.gsc-results-wrapper-overlay{background-color:#FFFFFF}input.gsc-input,.gsc-input-box,.gsc-input-box-hover,.gsc-input-box-focus{border-color:#D9D9D9}.gsc-search-button-v2,.gsc-search-button-v2:hover,.gsc-search-button-v2:focus{border-color:#666666;background-color:#CECECE;background-image:none;filter:none}.gsc-search-button-v2 svg{fill:#FFFFFF}.gsc-tabHeader.gsc-tabhActive,.gsc-refinementHeader.gsc-refinementhActive{color:#CCCCCC;border-color:#CCCCCC;background-color:#FFFFFF}.gsc-tabHeader.gsc-tabhInactive,.gsc-refinementHeader.gsc-refinementhInactive{color:#CCCCCC;border-color:#CCCCCC;background-color:#FFFFFF}.gsc-webResult.gsc-result,.gsc-results .gsc-imageResult{border-color:#FFFFFF;background-color:#FFFFFF}.gsc-webResult.gsc-result:hover{border-color:#FFFFFF;background-color:#FFFFFF}.gs-webResult.gs-result a.gs-title:link,.gs-webResult.gs-result a.gs-title:link b,.gs-imageResult a.gs-title:link,.gs-imageResult a.gs-title:link b{color:#0000CC}.gs-webResult.gs-result a.gs-title:visited,.gs-webResult.gs-result a.gs-title:visited b,.gs-imageResult a.gs-title:visited,.gs-imageResult a.gs-title:visited b{color:#0000CC}.gs-webResult.gs-result a.gs-title:hover,.gs-webResult.gs-result a.gs-title:hover b,.gs-imageResult a.gs-title:hover,.gs-imageResult a.gs-title:hover b{color:#0000CC}.gs-webResult.gs-result a.gs-title:active,.gs-webResult.gs-result a.gs-title:active b,.gs-imageResult a.gs-title:active,.gs-imageResult a.gs-title:active b{color:#0000CC}.gsc-cursor-page{color:#0000CC}a.gsc-trailing-more-results:link{color:#0000CC}.gs-webResult:not(.gs-no-results-result):not(.gs-error-result) .gs-snippet,.gs-fileFormatType{color:#000000}.gs-webResult div.gs-visibleUrl{color:#008000}.gs-webResult div.gs-visibleUrl-short{color:#008000}.gs-webResult div.gs-visibleUrl-short{display:none}.gs-webResult div.gs-visibleUrl-long{display:none}.gs-webResult div.gs-visibleUrl-breadcrumb{display:block}.gs-promotion div.gs-visibleUrl-short{display:none}.gs-promotion div.gs-visibleUrl-long{display:block}.gs-promotion div.gs-visibleUrl-breadcrumb{display:none}.gsc-cursor-box{border-color:#FFFFFF}.gsc-results .gsc-cursor-box .gsc-cursor-page{border-color:#CCCCCC;background-color:#FFFFFF;color:#CCCCCC}.gsc-results .gsc-cursor-box .gsc-cursor-current-page{border-color:#CCCCCC;background-color:#FFFFFF;color:#CCCCCC}.gsc-webResult.gsc-result.gsc-promotion{border-color:#336699;background-color:#FFFFFF}.gsc-completion-container{border-color:#D9D9D9}.gsc-completion-title{color:#0000CC}.gsc-completion-snippet{color:#000000}.gs-promotion a.gs-title:link,.gs-promotion a.gs-title:link *,.gs-promotion .gs-snippet a:link{color:#0000CC}.gs-promotion a.gs-title:visited,.gs-promotion a.gs-title:visited *,.gs-promotion .gs-snippet a:visited{color:#0000CC}.gs-promotion a.gs-title:hover,.gs-promotion a.gs-title:hover *,.gs-promotion .gs-snippet a:hover{color:#0000CC}.gs-promotion a.gs-title:active,.gs-promotion a.gs-title:active *,.gs-promotion .gs-snippet a:active{color:#0000CC}.gs-promotion .gs-snippet,.gs-promotion .gs-title .gs-promotion-title-right,.gs-promotion .gs-title .gs-promotion-title-right *{color:#000000}.gs-promotion .gs-visibleUrl,.gs-promotion .gs-visibleUrl-short{color:#008000}.gcsc-find-more-on-google{color:#0000CC}.gcsc-find-more-on-google-magnifier{fill:#0000CC}</style><style type="text/css">.gscb_a{display:inline-block;font:27px/13px arial,sans-serif}.gsst_a .gscb_a{color:#a1b9ed;cursor:pointer}.gsst_a:hover .gscb_a,.gsst_a:focus .gscb_a{color:#36c}.gsst_a{display:inline-block}.gsst_a{cursor:pointer;padding:0 4px}.gsst_a:hover{text-decoration:none!important}.gsst_b{font-size:16px;padding:0 2px;position:relative;user-select:none;-webkit-user-select:none;white-space:nowrap}.gsst_e{vertical-align:middle;opacity:0.55;}.gsst_a:hover .gsst_e,.gsst_a:focus .gsst_e{opacity:0.72;}.gsst_a:active .gsst_e{opacity:1;}.gsst_f{background:white;text-align:left}.gsst_g{background-color:white;border:1px solid #ccc;border-top-color:#d9d9d9;box-shadow:0 2px 4px rgba(0,0,0,0.2);-webkit-box-shadow:0 2px 4px rgba(0,0,0,0.2);margin:-1px -3px;padding:0 6px}.gsst_h{background-color:white;height:1px;margin-bottom:-1px;position:relative;top:-1px}.gsib_a{width:100%;padding:4px 6px 0}.gsib_a,.gsib_b{vertical-align:top}.gssb_c{border:0;position:absolute;z-index:989}.gssb_e{border:1px solid #ccc;border-top-color:#d9d9d9;box-shadow:0 2px 4px rgba(0,0,0,0.2);-webkit-box-shadow:0 2px 4px rgba(0,0,0,0.2);cursor:default}.gssb_f{visibility:hidden;white-space:nowrap}.gssb_k{border:0;display:block;position:absolute;top:0;z-index:988}.gsdd_a{border:none!important}.gsq_a{padding:0}.gssb_a{padding:0 7px}.gssb_a,.gssb_a td{white-space:nowrap;overflow:hidden;line-height:22px}#gssb_b{font-size:11px;color:#36c;text-decoration:none}#gssb_b:hover{font-size:11px;color:#36c;text-decoration:underline}.gssb_g{text-align:center;padding:8px 0 7px;position:relative}.gssb_h{font-size:15px;height:28px;margin:0.2em;-webkit-appearance:button}.gssb_i{background:#eee}.gss_ifl{visibility:hidden;padding-left:5px}.gssb_i .gss_ifl{visibility:visible}a.gssb_j{font-size:13px;color:#36c;text-decoration:none;line-height:100%}a.gssb_j:hover{text-decoration:underline}.gssb_l{height:1px;background-color:#e5e5e5}.gssb_m{color:#000;background:#fff}.gssb_a{padding:8px 16px}.gsib_a{padding:4px 10px 4px 56px}.gscb_a{line-height:27px}.gssb_e{border:0}.gssb_l{margin:5px 0}input.gsc-input::-webkit-input-placeholder{font-size:14px}input.gsc-input:-moz-placeholder{font-size:14px}input.gsc-input::-moz-placeholder{font-size:14px}input.gsc-input:-ms-input-placeholder{font-size:14px}input.gsc-input:focus::-webkit-input-placeholder{color:transparent}input.gsc-input:focus:-moz-placeholder{color:transparent}input.gsc-input:focus::-moz-placeholder{color:transparent}input.gsc-input:focus:-ms-input-placeholder{color:transparent}.gssb_c .gsc-completion-container{position:static}.gssb_c{z-index:5000}.gsc-completion-container table{background:transparent;font-size:inherit;font-family:inherit}.gssb_c > tbody > tr,.gssb_c > tbody > tr > td,.gssb_d,.gssb_d > tbody > tr,.gssb_d > tbody > tr > td,.gssb_e,.gssb_e > tbody > tr,.gssb_e > tbody > tr > td{padding:0;margin:0;border:0}.gssb_a table,.gssb_a table tr,.gssb_a table tr td{padding:0;margin:0;border:0}.gssb_a,.gssb_a td{line-height:24px}</style></head>
+ <body class="app-promo">
+
+        <i id="user-prefs" class="browser-chrome"></i>
+    <script>updateUserPrefs(); 
+    show_promo();
+    const af = 0;
+    </script>
+
+    <div id="modal-box">
+        <div class="modal-loading-graphic"></div>
+    </div>
+    <style>
+        @keyframes rotate-forever {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #modal-box > .modal-loading-graphic {
+            display: none; /* Hidden by default */
+
+            width: 80px;
+            height: 80px;
+
+            border: 8px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            box-sizing: border-box;
+
+            position: absolute;
+            top: calc(30% - 40px);
+            left: calc(50% - 40px);
+            z-index: 2;
+
+            animation: rotate-forever 0.34s linear infinite;
+
+        }
+        #modal-box.active > .modal-loading-graphic {
+            display: block; /* Show only when modal is active */
+        }
+    </style>
+
+    <!-- if user is logged in, show header banner otherwise show footer banner -->
+    
+<div class="outer-promo-banner" id="outer-promo-banner">
+    <div class="promo-banner">
+        <img src="/images/tvtropes_logo_180x180.png" alt="TVTropes Logo" class="promo-logo">
+        <div class="promo-text-container">
+            <span class="promo-text-top">TVTropes</span>
+            <span class="promo-text">Now available in the app store!</span>
+        </div>
+        <a href="#" class="promo-button" id="promo-app-link">Open</a>
+
+        <a href="#" id="promo-close-button"><i class="fa fa-close"></i></a>
+    </div>
+</div>
+
+<script>
+    // Detect if browser is Safari
+    function is_ios_safari(){
+        var ua = navigator.userAgent;
+        return /iP(hone|ad|od)/.test(ua) && /Safari/.test(ua) && !/CriOS|FxiOS|OPiOS|EdgiOS/.test(ua);
+    }
+
+    // Detect OS only
+    function get_mobile_type(){
+        var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+        if(/iPhone|iPad|iPod/i.test(userAgent)){
+            return "iOS";
+        } else if(/Android/i.test(userAgent)){
+            return "Android";
+        } else {
+            return "Other";
+        }
+    }
+
+    // Get current page path for deep linking (use tvtropes:// custom scheme)
+    var deepLink = "tvtropes://" + window.location.pathname.replace(/^\//, '');
+
+    // App store URLs
+    var appStoreUrls = {
+        iOS: "https://apps.apple.com/app/6738365737",
+        Android: "https://play.google.com/store/apps/details?id=org.tvtropes.app"
+    };
+
+    var promo_link = document.getElementById("promo-app-link");
+    var os = get_mobile_type();
+
+    if(os === "iOS" && is_ios_safari()){
+        // Safari iOS — rely on native Smart App Banner, hide custom one
+        document.body.classList.remove("app-promo");
+    }
+    else{
+        // Handle click with smart fallback for all other browsers
+        promo_link.addEventListener("click", function(e){
+            e.preventDefault();
+
+            var fallbackUrl = appStoreUrls[os] || appStoreUrls.iOS;
+            var appOpened = false;
+
+            // Set up fallback to app store
+            var fallbackTimeout = setTimeout(function(){
+                // If we're still here after 1.5s, app probably isn't installed
+                if(!appOpened && document.visibilityState !== "hidden"){
+                    window.location.href = fallbackUrl;
+                }
+            }, 1500);
+
+            // Listen for page visibility change (app opened successfully)
+            var handleVisibilityChange = function(){
+                if(document.visibilityState === "hidden"){
+                    appOpened = true;
+                    clearTimeout(fallbackTimeout);
+                }
+            };
+            document.addEventListener("visibilitychange", handleVisibilityChange);
+
+            // Clean up listener after attempt
+            setTimeout(function(){
+                document.removeEventListener("visibilitychange", handleVisibilityChange);
+            }, 2000);
+
+            // Attempt to open the app
+            window.location.href = deepLink;
+        });
+    }
+</script>
+
+    <header id="main-header-bar" class="headroom-element ">
+        <div id="main-header-bar-inner">
+
+            <span id="header-spacer-left" class="header-spacer"></span>
+
+            <a href="#mobile-menu" id="main-mobile-toggle" class="mobile-menu-toggle-button tablet-on"><span></span><span></span><span></span></a>
+
+            <a href="/" id="main-header-logoButton" class="no-dev"></a>
+
+            <span id="header-spacer-right" class="header-spacer"></span>
+
+            <nav id="main-header-nav" class="tablet-off">
+                <a href="/pmwiki/pmwiki.php/Main/Tropes">Tropes</a>
+                <a href="/pmwiki/pmwiki.php/Main/Media">Media</a>
+                <a href="/pmwiki/review_activity.php" class="nav-browse">Reviews</a>
+                <a href="/pmwiki/popular-pages.php">Popular</a>
+                <a href="/pmwiki/topics.php">Forums</a>
+                <a href="/pmwiki/recent_videos.php">Videos</a>
+            </nav>
+
+            <div id="main-header-bar-right">
+                                <div id="signup-login-box" class="font-xs mobile-off">
+                    <a href="#" class="hover-underline bold" data-modal-target="signup">Join</a>
+                    <a href="#" class="hover-underline bold" data-modal-target="login">Login</a>
+                </div>
+                
+                                <div id="signup-login-mobileToggle" class="mobile-on inline">
+                    <a href="#" data-modal-target="login"><i class="fa fa-user"></i></a>
+                </div>
+                
+                <div id="search-box">
+                    <form class="search" action="/pmwiki/search_result.php" onsubmit="return sendToSiteSearch(this, this.q.value);">
+                        <input type="text" name="q" class="search-box" placeholder="Search" value="" required="">
+                        <input id="main_search_submit" type="submit" class="submit-button" value="">
+                    </form>
+                    <a href="#close-search" class="mobile-on mobile-search-toggle close-x"><i class="fa fa-close"></i></a>
+                </div>
+
+                <div id="random-box">
+                    <a href="/pmwiki/randomitem.php?p=1" class="button-random-trope" rel="nofollow" onclick="gtag('event', 'trope_random_button_click', {'is_user': 0});"></a>
+                    <a href="/pmwiki/randomitem.php?p=2" class="button-random-media" rel="nofollow" onclick="gtag('event', 'media_random_button_click', {'is_user': 0});"></a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="mobile-menu" class="tablet-on"><div class="mobile-menu-options">
+
+    <div class="nav-wrapper">
+        <a href="/pmwiki/pmwiki.php/Main/Tropes" class="xl">Tropes</a>
+        <a href="/pmwiki/pmwiki.php/Main/Media" class="xl">Media</a>
+        <a href="/pmwiki/review_activity.php" class="xl">Reviews</a>
+        <a href="/pmwiki/popular-pages.php" class="xl">Popular</a>
+        <a href="/pmwiki/index_report.php" class="xl">Indexes</a>
+        <a href="/pmwiki/topics.php" class="xl">Forums</a>
+        <a href="/pmwiki/recent_videos.php" class="xl">Videos</a>
+
+        <a href="/pmwiki/query.php?type=att">Ask The Tropers</a>
+        <a href="/pmwiki/query.php?type=tf">Trope Finder</a>
+        <a href="/pmwiki/query.php?type=ykts">Media Finder</a>
+        <a href="/pmwiki/tlp_activity.php">Trope Launch Pad</a>
+        <a href="/pmwiki/query.php?type=wl">Tech Wishlist</a>
+        <a href="/pmwiki/browse.php">Browse</a> 
+        
+                <a href="#tools" data-click-toggle="active">Tools <i class="fa fa-chevron-down"></i></a>
+        <div class="tools-dropdown mobile-dropdown-linkList">
+            <a href="/pmwiki/cutlist.php" data-modal-target="login" rel="nofollow">Cut List</a>
+            <a href="/pmwiki/image-fixer.php" data-modal-target="login" rel="nofollow">Image Fixer</a>
+            <a href="/pmwiki/changes.php">New Edits</a>
+            <a href="/pmwiki/articles_new.php">New Articles</a>
+            <a href="/pmwiki/recent_edit_reasons.php">Edit Reasons</a>
+            <a href="/pmwiki/launches.php" data-modal-target="login" rel="nofollow">Launches</a>
+            <a href="/pmwiki/img_list.php" data-modal-target="login" rel="nofollow">Images List</a>
+            <a href="/pmwiki/crown_activity.php">Crowner Activity</a>
+            <a href="/pmwiki/no_types.php">Un-typed Pages</a>
+            <a href="/pmwiki/page_type_audit.php">Recent Page Type Changes</a>
+            <a href="/pmwiki/changelog.php">Changelog</a>
+        </div>
+
+        <a href="#tips" data-click-toggle="active">Tips <i class="fa fa-chevron-down"></i></a>
+        <div class="tips-dropdown mobile-dropdown-linkList">
+                <a href="/pmwiki/pmwiki.php/Administrivia/CreatingNewRedirects">Creating New Redirects</a>
+                <a href="/pmwiki/pmwiki.php/Administrivia/Crosswicking">Cross Wicking</a>
+                <a href="/pmwiki/pmwiki.php/Administrivia/TipsForEditing">Tips for Editing</a>
+                <a href="/pmwiki/pmwiki.php/Administrivia/TextFormattingRules">Text Formatting Rules</a>
+                <a href="/pmwiki/pmwiki.php/Administrivia/TVTropesGlossary?from=Main.TVTropesGlossary">Glossary</a>
+                <a href="/pmwiki/pmwiki.php/Administrivia/EditReasonsAndWhyYouShouldUseThem">Edit Reasons</a>
+                <a href="/pmwiki/pmwiki.php/Administrivia/HandlingSpoilers">Handling Spoilers</a>
+                <a href="/pmwiki/pmwiki.php/Administrivia/WordCruft">Word Cruft</a>
+                <a href="/pmwiki/pmwiki.php/Main/Administrivia">Administrivia</a>
+                <a href="/pmwiki/pmwiki.php/Main/FAQ">FAQ</a>
+        </div>
+        
+        <a href="#hq" data-click-toggle="active">Tropes HQ <i class="fa fa-chevron-down"></i></a>
+
+        <div class="tools-dropdown mobile-dropdown-linkList">
+            <a href="/pmwiki/about.php">About Us</a>
+            <a href="/pmwiki/contact.php">Contact Us</a>
+            <a href="/pmwiki/dmca.php">DMCA Notice</a>
+            <a href="/pmwiki/privacypolicy.php">Privacy Policy</a>
+            <a href="/pmwiki/query.php?type=bug">Report Bug</a>
+            <a href="/pmwiki/termsofservice.php">Terms Of Service</a>
+        </div>
+
+        <a href="/pmwiki/ad-free-subscribe.php">Go Ad-Free</a>
+        <a href="/pmwiki/changelog.php">Changelog</a>
+
+        <div class="toggle-switches">
+            <ul class="mobile-menu display-toggles">
+                <li>Show Spoilers <div id="mobile-toggle-showspoilers" class="display-toggle show-spoilers"></div></li>
+                <li>Night Vision <div id="mobile-toggle-nightvision" class="display-toggle night-vision"></div></li>
+                <li>Sticky Header <div id="mobile-toggle-stickyheader" class="display-toggle sticky-header"></div></li>
+                <li>Highlight Links <div id="mobile-toggle-highlightlinks" class="display-toggle highlight-links"></div></li>
+            </ul>
+            <script>updateMobilePrefs();</script>
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+    </header>
+
+    <div id="homepage-introBox-mobile" class="mobile-on">
+                  <a href="/"><img src="/images/logo-white-big.png" class="logo-small"></a>
+        
+        <form class="search" action="/pmwiki/search_result.php" style="margin:10px -5px -6px -5px;" onsubmit="return sendToSiteSearch(this, this.q.value);">
+            <input type="text" name="q" class="search-box" placeholder="Search" value="" required="">
+            <input type="submit" class="submit-button" value="">
+        </form>
+
+            </div>
+        
+        <script type="text/javascript" name="tvtropes-js">function get_device_type(){var ua=navigator.userAgent.toLowerCase();var device_type="";if(/(ipad|tablet|(android(?!.*mobile))|(windows(?!.*phone)(.*touch))|kindle|playbook|silk|(puffin(?!.*(IP|AP|WP))))/.test(ua)){device_type="mobile";}else if(/(mobi|ipod|phone|blackberry|opera mini|fennec|minimo|symbian|psp|nintendo ds|archos|skyfire|puffin|blazer|bolt|gobrowser|iris|maemo|semc|teashark|uzard)/.test(ua)){device_type="mobile";}else{device_type="desktop";}return device_type;}var device_type=get_device_type();var show_modal_loaded=false;function show_modal(type,message,confirmation_url,call_back,oauth_finalize,groupname,title,video_id,author,time,replytext){console.log("showing modal "+type);const modalBox=document.getElementById('modal-box');const childDivs=modalBox.querySelectorAll(':scope > div');if(childDivs.length>1){kill_modal();}modalBox.classList.add('active');let alert='';if(typeof message==='object'&&message!==null){Object.keys(message).forEach(function(key){alert+='&'+key+'='+encodeURIComponent(message[key]);});}else{alert='&message='+encodeURIComponent(message);}const url='/design/parts/component-modalBox.php?window='+type+alert+(confirmation_url?'&curl='+encodeURIComponent(confirmation_url):"")+(oauth_finalize?'&oauth_finalize='+encodeURIComponent(oauth_finalize):"")+(groupname?'&groupname='+groupname:"")+(video_id?'&video_id='+encodeURIComponent(video_id):"")+(author?'&author='+encodeURIComponent(author):"")+(time?'&time='+encodeURIComponent(time):"");const body_data=new URLSearchParams();if(replytext)body_data.append('replytext',replytext);fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body_data.toString()}).then(response=>response.text()).then(html=>{modalBox.innerHTML=html;const scripts=modalBox.querySelectorAll('script');scripts.forEach(script=>{const newScript=document.createElement('script');newScript.type='text/javascript';if(script.src){newScript.src=script.src;if(newScript.src.includes('/design/js/dropzone.js')){newScript.onload=function(){const img_uploader_script=document.createElement('script');img_uploader_script.type='text/javascript';img_uploader_script.src="/design/js/imguploader.js";img_uploader_script.onload=function(){myAwesomeDropzone=new Dropzone("#myAwesomeDropzone",{url:"/ajax/uploadImg.php"});};document.body.appendChild(img_uploader_script);}}}else{newScript.textContent=script.textContent;}script.parentNode.removeChild(script);modalBox.appendChild(newScript);});if(call_back){call_back();}});if(show_modal_loaded==false){modalBox.addEventListener('click',function(e){if(e.target===e.currentTarget){kill_modal();}});}show_modal_loaded=true;}function kill_modal(){console.log("killing modal");const modalBox=document.getElementById('modal-box');modalBox.classList.remove('active');modalBox.innerHTML='<div class="modal-loading-graphic"></div>';}function pause_modal(){var modal=document.querySelector('#modal-box > div.modal');if(!modal)modal=document.querySelector('#modal-box');modal.classList.add('hidden');const modalBox=document.getElementById('modal-box');modalBox.classList.add('paused');const loadingGraphic=document.createElement('div');loadingGraphic.className='modal-loading-graphic';modalBox.appendChild(loadingGraphic);}function unpause_modal(){const modalBox=document.getElementById('modal-box');modalBox.classList.remove('paused');var modal=document.querySelector('#modal-box > div.modal');if(!modal)modal=document.querySelector('#modal-box');modal.classList.remove('hidden');const loadingGraphic=document.querySelector('#modal-box > div.modal-loading-graphic');if(loadingGraphic){modalBox.removeChild(loadingGraphic);}}function show_loader(){console.log("Displaying loading graphic");kill_modal();const modalBox=document.getElementById('modal-box');modalBox.classList.add('active');const loadingGraphic=document.createElement('div');loadingGraphic.className='modal-loading-graphic';modalBox.appendChild(loadingGraphic);}function togglenote(id){var ele=object(id);var state=ele.style.display;if(state=='none')ele.style.display='inline';if(state=='inline')ele.style.display='none';}function toggle_more_menu(position){var more_menu=document.getElementById(position+"_more_list");more_menu.classList.toggle("hidden_more_list");more_menu.classList.toggle("display");var menu_button=document.getElementById(position+"_more_button");menu_button.classList.toggle("is-open");}function scroll_to_top(duration){var start=window.pageYOffset;var start_time=performance.now();if('requestAnimationFrame'in window===false){window.scrollTo(0,0);return;}function scroll(){var current_time=performance.now();var elapsed_time=current_time-start_time;var progress=elapsed_time/duration;var ease_in_out_quad=progress<0.5?2*progress*progress:-1+(4-2*progress)*progress;window.scrollTo(0,start*(1-ease_in_out_quad));if(elapsed_time<duration){requestAnimationFrame(scroll);}else{window.scrollTo(0,0);}}scroll();}function toggleAllFolders(){}function togglefolder(id){}const mobile_menu_button=document.querySelector('.mobile-menu-toggle-button');if(mobile_menu_button){mobile_menu_button.addEventListener('click',function(e){e.preventDefault();const header=document.querySelector('header#main-header-bar');if(header.classList.contains('mobile-menu-active')){header.classList.remove('mobile-menu-active');}else{header.classList.add('mobile-menu-active');}});}var global_pHeight=0;var search_form=document.querySelector("form.search");var search_button=document.querySelector("#main_search_submit");var hardcoded_loaded=true;if(search_form&&search_button){search_button.addEventListener("click",function(e){var query=search_form.q.value.trim();var search_url="/pmwiki/search_result.php#gsc.tab=0&gsc.q="+encodeURIComponent(query)+"&gsc.sort=";if(e.metaKey||e.ctrlKey||e.shiftKey){e.preventDefault();e.stopImmediatePropagation();window.open(search_url,'_blank');return false;}if(query.trim()===""){return false;}e.preventDefault();window.location.href=search_url;});}var floodParam=new URLSearchParams(window.location.search).get('flood');if(floodParam){var floodMsg=floodParam==='spam'?'Too many posts in a row, please wait for someone else to post first. You can also edit your comment to add more details you forgot.':'Too many posts in a short period of time. Please try again later.';show_modal('alert',floodMsg);var params=new URLSearchParams(window.location.search);params.delete('flood');history.replaceState(null,'',window.location.pathname+(params.toString()?'?'+params.toString():''));}var suspendedParam=new URLSearchParams(window.location.search).get('suspended');if(suspendedParam){show_modal('alert',"Your permissions for this area have been suspended. Please visit <a href='/pmwiki/pmwiki.php/Administrivia/WhatToDoIfYouAreSuspended'>this page</a> for more details.");var params=new URLSearchParams(window.location.search);params.delete('suspended');history.replaceState(null,'',window.location.pathname+(params.toString()?'?'+params.toString():''));}document.addEventListener('DOMContentLoaded',function(){if(device_type=='mobile')return;var user_prefs=document.getElementById('user-prefs');var hide_laconic_hover=user_prefs.classList.contains('hide-laconic-hover');var currentUrl=window.location.pathname;var urlMatch=currentUrl.match(/\/pmwiki\.php\/([^\/]+)\/([^\/?#]+)/);var currentGroupname=urlMatch?urlMatch[1]:'';var currentTitle=urlMatch?urlMatch[2]:'';var test_pages=['TechnologyMarchesOn','EnhanceButton','RetroUpgrade','TechnologyPorn','PowerFloats','EquipmentUpgrade'];var sub_test_page=currentGroupname==='Main'&&test_pages.includes(currentTitle);if((af==0&&!sub_test_page)||hide_laconic_hover)return;var popup=document.createElement('div');popup.id='hover_popup';popup.style.position='absolute';popup.style.background='#636f7e';popup.style.color='#fff';popup.style.border='1px solid #515151';popup.style.padding='10px';popup.style.maxWidth='300px';popup.style.zIndex='9999999';popup.style.display='none';popup.style.borderRadius='5px';popup.style.boxShadow='#2525259e 2px 2px 6px';popup.style.lineHeight='1.2';popup.classList.add('laconic-hover-popup');document.body.appendChild(popup);var hover_timer=null;var laconic_cache={};document.body.addEventListener('mouseover',function(e){var target=e.target;if(target.tagName==='A'&&target.href.includes('tvtropes.org')&&target.href.includes('pmwiki.php')){if(target.classList.contains('article-edit-button')||target.id==='WikiWordModalLink'||target.classList.contains('watch-button')){return;}if(target.hasAttribute('title')){target.setAttribute('data-original-title',target.getAttribute('title'));target.removeAttribute('title');}var parent=target.parentElement;while(parent&&parent!==document.body){if(parent.hasAttribute('title')){parent.setAttribute('data-laconic-suppressed-title',parent.getAttribute('title'));parent.removeAttribute('title');}parent=parent.parentElement;}hover_timer=setTimeout(function(){if(laconic_cache[target.href]){popup.innerHTML=laconic_cache[target.href];popup.style.top=(e.pageY+10)+'px';popup.style.left=(e.pageX+10)+'px';popup.style.display='block';}else{var post_data=new URLSearchParams();post_data.append('url',target.href);post_data.append('sub_test_page',sub_test_page);fetch('/ajax/laconic_hover.php',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:post_data}).then(response=>response.json()).then(data=>{if(data.success){popup.innerHTML='';var laconicLabel=document.createElement('span');laconicLabel.className='laconic-label';if(data.has_laconic){laconicLabel.textContent=data.title;}else{laconicLabel.textContent=data.groupname+' / '+data.title;}popup.appendChild(laconicLabel);var laconicText=document.createElement('div');laconicText.className='laconic-text';laconicText.innerHTML=data.preview_html;popup.appendChild(laconicText);if(live_ads==1){var subscriberMessage=document.createElement('div');subscriberMessage.className='subscriber-only-message';subscriberMessage.style.marginTop='8px';subscriberMessage.style.fontSize='13px';subscriberMessage.style.fontStyle='italic';subscriberMessage.style.opacity='0.8';subscriberMessage.style.color='#ffffff';subscriberMessage.style.textAlign='center';subscriberMessage.textContent='*** subscriber-only feature ***';popup.appendChild(subscriberMessage);}laconic_cache[target.href]=popup.innerHTML;popup.style.top=(e.pageY+10)+'px';popup.style.left=(e.pageX+10)+'px';popup.style.display='block';}});}},500);function moveHandler(ev){popup.style.top=(ev.pageY+10)+'px';popup.style.left=(ev.pageX+10)+'px';}target.addEventListener('mousemove',moveHandler);function outHandler(){clearTimeout(hover_timer);popup.style.display='none';if(target.hasAttribute('data-original-title')){target.setAttribute('title',target.getAttribute('data-original-title'));target.removeAttribute('data-original-title');}var parent=target.parentElement;while(parent&&parent!==document.body){if(parent.hasAttribute('data-laconic-suppressed-title')){parent.setAttribute('title',parent.getAttribute('data-laconic-suppressed-title'));parent.removeAttribute('data-laconic-suppressed-title');}parent=parent.parentElement;}target.removeEventListener('mousemove',moveHandler);target.removeEventListener('mouseout',outHandler);}target.addEventListener('mouseout',outHandler);}});});document.body.addEventListener('click',function(e){const target=e.target.closest('.watch-button');const loggedInElement=document.getElementById('logged_in');const loggedIn=loggedInElement?loggedInElement.value:null;const checkbox=e.target.closest('.toggle_hide_likes_checkbox');if(checkbox){e.preventDefault();const groupname=checkbox.dataset.groupname;const title=checkbox.dataset.title;fetch('/ajax/hide_likes.php?groupname='+encodeURIComponent(groupname)+'&title='+encodeURIComponent(title)).then(function(response){if(!response.ok)throw new Error('Network response was not ok');return response.json();}).then(function(data){if(data.success){checkbox.checked=data.likes_hidden==1;const thumbVoteArea=document.querySelector('.thumb-vote-area');if(thumbVoteArea&&data.likes_hidden==1){thumbVoteArea.style.display='none';}else if(thumbVoteArea){thumbVoteArea.style.display='';}}}).catch(function(error){console.error('Fetch error:',error);});}if(e.target.closest('#desktop-on-mobile-toggle > a')){e.preventDefault();var body_class="desktop-on-mobile";var userPrefs=document.getElementById('user-prefs');if(userPrefs.classList.contains(body_class)){cookies.remove(body_class);}else{cookies.create(body_class,'true',300,'/');}location.reload();}if(e.target.closest('.display-toggles > li')){e.preventDefault();var li=e.target.closest('.display-toggles > li');var toggle=li.querySelector('.display-toggle');var setting_map={'profile-toggle-show-namespaces':'show-namespaces','profile-toggle-nightvision':'night-vision','profile-toggle-stickyheader':'sticky-header','profile-toggle-wideload':'wide-load','profile-toggle-showspoilers':'show-spoilers','sidebar-toggle-nightvision':'night-vision','sidebar-toggle-stickyheader':'sticky-header','sidebar-toggle-wideload':'wide-load','sidebar-toggle-showspoilers':'show-spoilers','mobile-toggle-nightvision':'night-vision','mobile-toggle-stickyheader':'sticky-header','mobile-toggle-highlightlinks':'highlight-links','mobile-toggle-showspoilers':'show-spoilers','profile-toggle-wysiwyg-toggle':'wysiwyg-toggle','profile-toggle-monofont':'mono-font','editor-toggle-monofont':'mono-font','profile-toggle-foldersopen':'folders-open','profile-toggle-lefthandsidebar':'lefthand-sidebar','profile-toggle-highlightlinks':'highlight-links','profile-toggle-forumgingerbread':'forum-gingerbread','profile-toggle-acceptshare':'accept-share','profile-toggle-stopautoplayvideo':'stop-auto-play-video','video-toggle-stopautoplayvideo':'stop-auto-play-video','profile-toggle-hide-likes-posts':'hide-likes-posts','profile-toggle-hide-likes-articles':'hide-likes-articles','profile-toggle-hide-laconic-hover':'hide-laconic-hover','profile-toggle-hide-justwatch-widget':'hide-justwatch-widget'};if(toggle.id==='toggle_notification_query'||toggle.id==='toggle_notification_pm'||toggle.id==='toggle_notification_video'){fetch('/ajax/toggle_user_prefs.php',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded',},body:'pref='+encodeURIComponent(toggle.id)}).then(response=>response.json()).then(json=>{if(json.success){toggle.classList.toggle('active');}else{toggle.classList.toggle('active');}}).catch(error=>{console.error('Error:',error);});}var setting=setting_map[toggle.id];if(setting&&(loggedIn=='true'||tvtropes_config.is_logged_in==1)){toggle.classList.toggle('active');var user_prefs=document.querySelector('#user-prefs');if(user_prefs){user_prefs.classList.toggle(setting);}if(setting==="show-spoilers"){document.querySelectorAll('.spoiler').forEach(spoiler=>{spoiler.classList.remove('off');});}var form_data=new FormData();form_data.append('setting',setting);fetch('/ajax/update_profile_settings.php',{method:'POST',body:form_data}).then(response=>response.json()).then(data=>{if(!data.success){toggle.classList.toggle('active');var user_prefs_check=document.querySelector('#user-prefs');if(user_prefs_check&&user_prefs_check.classList.contains(setting)){user_prefs_check.classList.toggle(setting);}}}).catch(error=>{toggle.classList.toggle('active');var user_prefs_check=document.querySelector('#user-prefs');if(user_prefs_check&&user_prefs_check.classList.contains(setting)){user_prefs_check.classList.toggle(setting);}});}else if(tvtropes_config.is_logged_in!=1){var userPrefs=document.getElementById('user-prefs');userPrefs.classList.toggle(setting);if(userPrefs.classList.contains(setting)){cookies.create(setting,'true',300,'/');toggle.classList.toggle('active');}else{cookies.remove(setting);toggle.classList.toggle('active');if(setting==="show-spoilers"){document.querySelectorAll('.spoiler').forEach(spoiler=>{spoiler.classList.remove('off');});}}}}if(target&&loggedIn!==null){e.preventDefault();if(loggedIn==='true'){target.classList.add('processing');}if(target.getAttribute('data-watch-info')){var data=target.dataset.watchInfo.split(',');if(!data.length)return;var addOrDrop=target.classList.contains('watching')||target.parentElement.classList.contains('watching')?'drop':'add';handleWatchItem(addOrDrop,data[0],data[1],target);}else if(target.getAttribute('data-watch-discussion-info')){var data=target.dataset.watchDiscussionInfo.split(',');if(!data.length)return;var addOrDrop=target.classList.contains('watching')||target.parentElement.classList.contains('watching')?'drop':'add';var pageType='Discussion';handleWatchItem(addOrDrop,data[0],data[1],target,pageType);}else if(target.getAttribute('data-watch-thread-id')){var threadId=target.getAttribute('data-watch-thread-id');var url=target.classList.contains('watching')||target.parentElement.classList.contains('watching')?'/pmwiki/thread_watch_drop.php?thread=':'/pmwiki/setthreadwatch.php?d_id=';url+=threadId;handleWatchThread(url,target);}}if(e.target.classList.contains('kill-modal-button')){e.preventDefault();kill_modal();}const targetWithoutToggleTarget=e.target.closest('*[data-click-toggle]:not([data-click-toggle-target])');if(targetWithoutToggleTarget){e.preventDefault();const toggleClass=targetWithoutToggleTarget.getAttribute('data-click-toggle');targetWithoutToggleTarget.classList.toggle(toggleClass);}const targetWithToggleTarget=e.target.closest('*[data-click-toggle][data-click-toggle-target]:not(#signup-form-toggles a)');if(targetWithToggleTarget){e.preventDefault();const hasFetchArticles=targetWithToggleTarget.getAttribute('onclick')&&targetWithToggleTarget.getAttribute('onclick').includes('fetch_articles');if(!hasFetchArticles){e.stopPropagation();}const toggleTargetId=targetWithToggleTarget.getAttribute('data-click-toggle-target');const toggleClass=targetWithToggleTarget.getAttribute('data-click-toggle');const isExclusive=targetWithToggleTarget.getAttribute('data-click-toggle-exclusive')==='true';if(isExclusive){const toggleTarget=document.getElementById(toggleTargetId);if(toggleTarget){const siblings=Array.from(toggleTarget.parentNode.children);for(let sibling of siblings){if(sibling!==toggleTarget){sibling.classList.remove(toggleClass);}}toggleTarget.classList.add(toggleClass);}}else{if(toggleTargetId.indexOf(',')>-1){const targets=toggleTargetId.split(",");targets.forEach(t=>{document.querySelectorAll('#'+t).forEach(el=>{el.classList.toggle(toggleClass);});});}else{document.querySelectorAll('#'+toggleTargetId).forEach(el=>{el.classList.toggle(toggleClass);});}}}const modalTarget=e.target.closest('*[data-modal-target]');if(modalTarget){if(!modalTarget){return;}let modal=modalTarget.getAttribute('data-modal-target');let msg=modalTarget.getAttribute('data-modal-vars')?modalTarget.getAttribute('data-modal-vars'):modalTarget.getAttribute('data-modal-confirmation-message');let url=modalTarget.getAttribute('data-modal-confirmation-url');try{var obj=JSON.parse(msg);if(obj&&typeof obj==="object"){msg=obj;}}catch(e){}if(modal==="allow")return;e.preventDefault();if(modal.substring(0,6)==="alert-"){const msgArr={"alert-banned":"Your permissions for this area have been suspended. Please visit <a href='/pmwiki/pmwiki.php/Administrivia/WhatToDoIfYouAreSuspended'>this page</a> for more details.","alert-bounced":"This account has committed severe or repeated violations of our rules and is permanently denied access to many of the account features of the site. If you feel that this may be an error, please <a href=\"/pmwiki/contact.php\">contact the mods</a>.","alert-denied":"Your account was denied by a moderator. If you believe this was done in error please <a href=\"/pmwiki/contact.php\">contact the mods</a>.","alert-verify":"You must verify your email address before doing this. Check your email for a link.","alert-approval":"Your account must be approved by a moderator before you can do this. If you still have this problem in a couple hours try <a href=\"/pmwiki/contact.php\">contacting the mods</a>.","alert-age":"Your account is not old enough. Give it a little more time.","alert-mod":"This page is only for moderators. Try something else.","alert-db":"We are currently updating our servers. Please check back later."};if(modal in msgArr){msg=msgArr[modal];}else{msg="Unknown error. Please <a href=\"/pmwiki/contact.php\">Contact us</a> if the problem persists.";}modal="alert";}show_modal(modal,msg,url);}const spoilers=e.target.closest('.spoiler');if(spoilers){spoilers.classList.toggle('off');}const folders=e.target.closest('.folderlabel');if(folders&&e.target.getAttribute('onclick')!=="toggleAllFolders();"){e.preventDefault();folders.classList.toggle('is-open');let folder=folders.nextElementSibling;if(folders.classList.contains('is-open')){gtag('event','folder_click',{'device_type':device_type});}if(folder&&folders.classList.contains('is-open')&&live_ads==1&&(document.body.clientWidth&&document.body.clientWidth<=993)&&tvtropes_config.universal_page_type=='Article'){if(folder.querySelectorAll('.tvtropes-ad-unit').length===0){global_pHeight=insert_ads_in_content(folder,globalAdInsertionCount,global_pHeight);}}}const allFolders=e.target.closest('div[onclick*="toggleAllFolders()"]');if(allFolders){let parentElement=allFolders.parentNode;if(parentElement.tagName==='H2')parentElement=parentElement.parentNode;let isCurrentlyOpen=e.target.classList.contains('is-open');let foldersAndButtons=parentElement.querySelectorAll('.folderlabel, .toggle-all-folders-button');foldersAndButtons.forEach(function(element){if(isCurrentlyOpen){element.classList.remove('is-open');}else{element.classList.add('is-open');}});if(!isCurrentlyOpen){gtag('event','all_folders_click',{'device_type':device_type});parentElement.querySelectorAll('.folder').forEach(function(folder){if(!folder.querySelector('.tvtropes-ad-unit')&&live_ads==1&&(document.body.clientWidth&&document.body.clientWidth<=993)&&tvtropes_config.universal_page_type=='Article'){global_pHeight=insert_ads_in_content(folder,globalAdInsertionCount,global_pHeight);}});}}},true);var handleWatchItem=function(addOrDrop,groupname,title,obj,pageType=''){fetch("/ajax/watchlist.php",{method:"POST",headers:{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8'},body:`groupname=${encodeURIComponent(groupname)}&title=${encodeURIComponent(title)}&type=${encodeURIComponent(addOrDrop)}&json=1&pageType=${encodeURIComponent(pageType)}`}).then(response=>response.json()).then(data=>{obj.classList.remove('processing');if(obj.classList.contains('tile-watch-button')){obj.parentNode.classList.toggle('watching');}else{obj.classList.toggle('watching');}}).catch(error=>{obj.classList.remove('processing');show_modal('alert-red','Whoops, something went wrong. Please try adding again.');});};var handleWatchThread=function(url,obj){fetch(url).then(response=>response.text()).then(data=>{obj.classList.remove('processing');if(obj.classList.contains('tile-watch-button')){obj.parentNode.classList.toggle('watching');}else{obj.classList.toggle('watching');}}).catch(error=>{obj.classList.remove('processing');show_modal('alert-red','Whoops, something went wrong. Please try adding again.');});};function copyVideoLinkToClipboard(video_id,element){var playerElement=document.getElementById('tvtropes_overlay_player');if(playerElement&&element.closest('._pmvv-vidbox-desc')){var currentVideoId=playerElement.getAttribute('data-video-id');if(currentVideoId){video_id=currentVideoId;}}if(!video_id){alert('Unable to get video information');return;}if(video_id.startsWith('tvtropes-videos-')){video_id=video_id.replace('tvtropes-videos-','');}var url='https://tvtropes.org/pmwiki/video_example.php?video_id='+video_id;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){showCopyFeedback(element);}).catch(function(err){console.error('Failed to copy link: ',err);});}else{console.error('Clipboard API not supported');}}function showCopyFeedback(element){var feedback=element.parentElement.querySelector('.copy-feedback');if(feedback){feedback.style.display='inline';setTimeout(function(){feedback.style.display='none';},1500);}}</script>
+    
+                    <script>
+                if(is_mobile()) {
+                    document.write("<div id=\"tvtropes_m_sticky\" class=\"htlad-tvtropes_m_sticky\"></div>");
+                }
+                else {
+                    document.write("<div id=\"tvtropes_dt_sticky\" class=\"htlad-tvtropes_dt_sticky\"></div>");
+                }
+            </script><div id="tvtropes_dt_sticky" class="htlad-tvtropes_dt_sticky tvtropes_dt_sticky-ntgitj-unit-injected"><div class="bigcrunch-unit bigcrunch-outer-sticky" data-bc-hidden="true" style="width: 1905px; max-width: 1905px; left: 0px;"><button type="button" aria-label="Close advertisement" class="bigcrunch-close-sticky">
+                    <svg class="x_close_logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512">
+                        <path fill="currentColor" d="M310.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L160 210.7 54.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L114.7 256 9.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 301.3 265.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L205.3 256 310.6 150.6z"></path>
+                    </svg></button><div class="bigcrunch-sticky-ad-container" id="bigcrunch-unit-tvtropes_dt_sticky-0"></div></div></div>
+
+                <div id="tvtropes_oop_ad_slot" style="display: none;"></div>
+    
+    <script>
+        if (typeof hardcoded_loaded === 'undefined') {
+            document.addEventListener('DOMContentLoaded', function() {
+                var mainEntry = document.querySelector('#main-content > #main-entry');
+                if (mainEntry) {
+                    mainEntry.innerHTML = '<div class="error-code" style="background: red; color: white; padding: 10px; margin-bottom: 10px;">ERROR_CODE: 1001</div>' +
+                                         '<div class="error-message" style="background: red; color: white; padding: 10px; margin-bottom: 10px;">folder functions error, disabling extensions in your browser should fix this</div>' +
+                                         mainEntry.innerHTML;
+                }
+            });
+        }
+    </script>
+<div id="top_container_spacing"></div>
+
+<div id="main-container">
+
+    
+        <div id="action-bar-top" class="action-bar mobile-off">
+
+        <div class="action-bar-right">
+            <p>Follow TV Tropes</p>
+            <a href="https://www.facebook.com/TVTropes" class="button-fb">
+                <i class="fa fa-facebook"></i></a>
+            <a href="https://www.twitter.com/TVTropes" class="button-tw">
+                <i class="fa fa-twitter"></i></a>
+        </div>
+
+                <nav class="actions-wrapper" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
+            <ul id="top_main_list" class="page-actions">
+            <li><a href="/pmwiki/pmwiki.php/SugarWiki/SweetExists">
+                <i class="homepage_action_bar io icon-sugar"></i> SugarWiki</a></li><li><a href="/pmwiki/pmwiki.php/DarthWiki/ThisExists">
+                <i class="homepage_action_bar io icon-darth"></i> DarthWiki</a></li><li><a href="/pmwiki/pmwiki.php/YMMV/HomePage">
+                <i class="homepage_action_bar io icon-icon-gaspump"></i> YMMV</a></li><li><a href="/pmwiki/pmwiki.php/Main/WildMassGuessing">
+                <i class="homepage_action_bar io icon-icon-bigfoot"></i> WMG</a></li><li><a href="/pmwiki/pmwiki.php/Main/Trivia">
+                <i class="homepage_action_bar io icon-icon-triviaB"></i> Trivia</a></li>                </ul>
+                            <ul id="top_more_list" class="more_menu hidden_more_list">
+                            </ul>
+        </nav> 
+
+        <div class="WikiWordModalStub"></div>
+        <div class="ImgUploadModalStub" data-page-type="SearchResults"></div>
+
+        <div class="login-alert" style="display: none;">
+            You need to <a href="/pmwiki/login.php" style="color:#21A0E8">login</a> to do this. <a href="/pmwiki/login.php?tab=register_account" style="color:#21A0E8">Get Known</a> if you don't have an account
+        </div>
+
+    </div>
+    
+    <div id="main-content" class="page-SearchResults class-search-results">
+
+        
+        
+        <div id="main-entry" class="with-sidebar">
+
+        <a href="#mobile-actions-toggle" id="mobile-actionbar-toggle" class="mobile-actionbar-toggle mobile-on" data-click-toggle="active">
+<p class="tiny-off">Go To</p><span></span><span></span><span></span><i class="fa fa-pencil"></i></a>
+<nav id="mobile-actions-bar" class="mobile-actions-wrapper mobile-on"><ul id="top_main_list" class="page-actions">
+            <li><a href="/pmwiki/pmwiki.php/SugarWiki/SweetExists">
+                <i class="homepage_action_bar io icon-sugar"></i> SugarWiki</a></li><li><a href="/pmwiki/pmwiki.php/DarthWiki/ThisExists">
+                <i class="homepage_action_bar io icon-darth"></i> DarthWiki</a></li><li><a href="/pmwiki/pmwiki.php/YMMV/HomePage">
+                <i class="homepage_action_bar io icon-icon-gaspump"></i> YMMV</a></li><li><a href="/pmwiki/pmwiki.php/Main/WildMassGuessing">
+                <i class="homepage_action_bar io icon-icon-bigfoot"></i> WMG</a></li><li><a href="/pmwiki/pmwiki.php/Main/Trivia">
+                <i class="homepage_action_bar io icon-icon-triviaB"></i> Trivia</a></li>                </ul></nav>
+<script>
+    //duplicate action bar to the mobile-action-bar holder
+    if (document.getElementById("mobile-actions-bar")) {
+        // Clone the main list
+        var top_main_list = document.getElementById('top_main_list');
+        var top_main_list_cln = top_main_list.cloneNode(true);
+        // Clone the more list
+        var top_more_list = document.getElementById('top_more_list');
+        var top_more_list_cln = top_more_list.cloneNode(true);
+
+        top_more_list_cln.querySelectorAll("li").forEach(function(child){
+            top_main_list_cln.appendChild(child);
+        });
+
+        document.getElementById("mobile-actions-bar").appendChild(top_main_list_cln);
+    }
+</script><script>
+    var trending_searches = [{"search_query":"the boys","total_search_count":1105},{"search_query":"backrooms","total_search_count":672},{"search_query":"obsession","total_search_count":584},{"search_query":"007 first light","total_search_count":541},{"search_query":"gameoverse","total_search_count":365},{"search_query":"rick and morty","total_search_count":320},{"search_query":"spider noir","total_search_count":300},{"search_query":"spider-noir","total_search_count":277},{"search_query":"first light","total_search_count":276},{"search_query":"invincible","total_search_count":263},{"search_query":"one piece","total_search_count":235},{"search_query":"euphoria","total_search_count":217},{"search_query":"limbus company","total_search_count":195},{"search_query":"street fighter","total_search_count":193},{"search_query":"007","total_search_count":181},{"search_query":"star wars","total_search_count":172},{"search_query":"street fighter 6","total_search_count":169},{"search_query":"limbus","total_search_count":165},{"search_query":"pokemon","total_search_count":164},{"search_query":"project hail mary","total_search_count":161}];
+</script>
+
+<script type="text/javascript" charset="utf-8">
+    function load_js_for_search_ads(current_query){
+        if(!search_ads_loaded) return;
+        var pageOptions = {
+            'pubId': 'pub-6608306193529351', // Enter your own client-ID here
+            'relatedSearchTargeting': 'query', // Must use 'query' for Related Search on Search pages
+            'query': current_query, // User query for this page
+            'styleId': '4650758945', // Enter your own style ID here
+            'resultsPageBaseUrl': 'https://tvtropes.org/pmwiki/search_result.php', // Enter your own base URL here
+            'resultsPageQueryParam': 'q' // Enter your own query parameter here
+        };
+
+        var rsblock = {
+            'container': 'afscontainer1',
+            'relatedSearches': 3,
+            'width': 800
+        };
+
+        var adblock = {
+            'container': 'afscontainer2',
+            'number': 3,
+            'width': 800
+        };
+
+        _googCsa('ads', pageOptions, adblock, rsblock);
+    }
+</script>
+
+<div id="main-article" class="article-content">
+    <div class="font-s text-light" style="margin-bottom: 5px;margin-top: -15px;">
+        <strong>tip:</strong> to search by namespace put “inurl:namespace” before your search (e.g., inurl:characters superman). 
+    </div>
+        <style>
+  .gcsc-more-maybe-branding-box { display: none !important }
+</style>
+
+<div id="searchResults"><div class="gsc-control-cse gsc-control-cse-en"><div class="gsc-control-wrapper-cse" dir="ltr"><form class="gsc-search-box gsc-search-box-tools" accept-charset="utf-8"><table cellspacing="0" cellpadding="0" role="presentation" class="gsc-search-box"><tbody><tr><td class="gsc-input"><div class="gsc-input-box" id="gsc-iw-id1"><table cellspacing="0" cellpadding="0" role="presentation" id="gs_id50" class="gstl_50 gsc-input" style="width: 100%; padding: 0px;"><tbody><tr><td id="gs_tti50" class="gsib_a"><input autocomplete="off" type="text" size="10" class="gsc-input" name="search" title="search" aria-label="search" id="gsc-i-id1" dir="ltr" spellcheck="false" style="width: 100%; padding: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; margin: 0px; height: auto; outline: none;" placeholder="Search TV Tropes..."></td><td class="gsib_b"><div class="gsst_b" id="gs_st50" dir="ltr"><a class="gsst_a" href="javascript:void(0)" title="Clear search box" role="button" style=""><span class="gscb_a" id="gs_cb50" aria-hidden="true">×</span></a></div></td></tr></tbody></table></div></td><td class="gsc-search-button"><button class="gsc-search-button gsc-search-button-v2"><svg width="13" height="13" viewBox="0 0 13 13"><title>search</title><path d="m4.8495 7.8226c0.82666 0 1.5262-0.29146 2.0985-0.87438 0.57232-0.58292 0.86378-1.2877 0.87438-2.1144 0.010599-0.82666-0.28086-1.5262-0.87438-2.0985-0.59352-0.57232-1.293-0.86378-2.0985-0.87438-0.8055-0.010599-1.5103 0.28086-2.1144 0.87438-0.60414 0.59352-0.8956 1.293-0.87438 2.0985 0.021197 0.8055 0.31266 1.5103 0.87438 2.1144 0.56172 0.60414 1.2665 0.8956 2.1144 0.87438zm4.4695 0.2115 3.681 3.6819-1.259 1.284-3.6817-3.7 0.0019784-0.69479-0.090043-0.098846c-0.87973 0.76087-1.92 1.1413-3.1207 1.1413-1.3553 0-2.5025-0.46363-3.4417-1.3909s-1.4088-2.0686-1.4088-3.4239c0-1.3553 0.4696-2.4966 1.4088-3.4239 0.9392-0.92727 2.0864-1.3969 3.4417-1.4088 1.3553-0.011889 2.4906 0.45771 3.406 1.4088 0.9154 0.95107 1.379 2.0924 1.3909 3.4239 0 1.2126-0.38043 2.2588-1.1413 3.1385l0.098834 0.090049z"></path></svg></button></td><td class="gsc-clear-button"><div class="gsc-clear-button" title="clear results">&nbsp;</div></td></tr></tbody></table></form><div class="gsc-results-wrapper-nooverlay gsc-results-wrapper-visible"><div class="gsc-positioningWrapper"><div class="gsc-tabsAreaInvisible"><div aria-label="refinement" role="tab" class="gsc-tabHeader gsc-inline-block gsc-tabhActive">Custom Search</div><span class="gs-spacer"> </span></div></div><div class="gsc-positioningWrapper"><div class="gsc-refinementsAreaInvisible"></div></div><div class="gsc-above-wrapper-area"><div class="gsc-above-wrapper-area-backfill-container"></div><table cellspacing="0" cellpadding="0" role="presentation" class="gsc-above-wrapper-area-container"><tbody><tr><td class="gsc-result-info-container"><div class="gsc-result-info" id="resInfo-0">About 23,800 results (0.15 seconds)</div></td><td class="gsc-orderby-container"><div class="gsc-orderby"><div class="gsc-option-menu-container gsc-inline-block"><div class="gsc-orderby-label gsc-inline-block">Sort by</div><div class="gsc-selected-option-container gsc-inline-block"><div class="gsc-option-selector"></div></div><div class="gsc-option-menu-invisible"><div class="gsc-option-menu-item"><div class="gsc-option-checkbox gsc-inline-block gsc-option-checkbox-checked"></div><div class="gsc-option gsc-inline-block">Relevance</div></div><div class="gsc-option-menu-item"><div class="gsc-option-checkbox gsc-inline-block"></div><div class="gsc-option gsc-inline-block">Date</div></div></div></div></div></td></tr></tbody></table></div><div class="gsc-adBlockNoHeight" style="height: 0px;"></div><div class="gsc-wrapper"><div class="gsc-adBlockNoHeight" style="height: 0px;"><iframe frameborder="0" marginwidth="0" marginheight="0" allowtransparency="true" scrolling="no" width="100%" name="master-a-1|{&quot;name&quot;:&quot;master-1&quot;,&quot;master-a-1&quot;:{&quot;fexp&quot;:&quot;21404,17301437,17301440,17301441,17301266,72717107&quot;,&quot;masterNumber&quot;:1,&quot;number&quot;:0,&quot;pubId&quot;:&quot;google-coop&quot;,&quot;query&quot;:&quot;chekhov gun&quot;,&quot;role&quot;:&quot;s&quot;,&quot;adLoadedCallback&quot;:null,&quot;resultsPageQueryParam&quot;:&quot;query&quot;,&quot;ie&quot;:&quot;UTF-8&quot;,&quot;maxTop&quot;:0,&quot;minTop&quot;:0,&quot;oe&quot;:&quot;UTF-8&quot;,&quot;type&quot;:&quot;ads&quot;,&quot;linkTarget&quot;:&quot;_top&quot;},&quot;master-1&quot;:{&quot;adPage&quot;:1,&quot;cx&quot;:&quot;006443654034974345143:qip-ogb9ejc&quot;,&quot;fexp&quot;:&quot;121691578,121691579,20606,17301437,17301440,17301441,17301266,72717107&quot;,&quot;gcsc&quot;:true,&quot;masterNumber&quot;:1,&quot;number&quot;:null,&quot;pubId&quot;:&quot;google-coop&quot;,&quot;query&quot;:&quot;chekhov gun&quot;,&quot;role&quot;:&quot;m&quot;,&quot;source&quot;:&quot;gcsc&quot;,&quot;hl&quot;:&quot;en&quot;,&quot;ivt&quot;:false,&quot;position&quot;:&quot;top&quot;,&quot;resultsPageQueryParam&quot;:&quot;query&quot;,&quot;ie&quot;:&quot;UTF-8&quot;,&quot;maxTop&quot;:4,&quot;minTop&quot;:0,&quot;oe&quot;:&quot;UTF-8&quot;,&quot;type&quot;:&quot;ads&quot;,&quot;linkTarget&quot;:&quot;_top&quot;}}" id="master-a-1" src="https://syndicatedsearch.goog/afs/ads/i/iframe.html" allow="attribution-reporting" style="visibility: hidden; height: 0px; display: block;"></iframe><iframe frameborder="0" marginwidth="0" marginheight="0" allowtransparency="true" scrolling="no" width="100%" name="{&quot;name&quot;:&quot;master-1&quot;,&quot;master-a-1&quot;:{&quot;fexp&quot;:&quot;21404,17301437,17301440,17301441,17301266,72717107&quot;,&quot;masterNumber&quot;:1,&quot;number&quot;:0,&quot;pubId&quot;:&quot;google-coop&quot;,&quot;query&quot;:&quot;chekhov gun&quot;,&quot;role&quot;:&quot;s&quot;,&quot;adLoadedCallback&quot;:null,&quot;resultsPageQueryParam&quot;:&quot;query&quot;,&quot;ie&quot;:&quot;UTF-8&quot;,&quot;maxTop&quot;:0,&quot;minTop&quot;:0,&quot;oe&quot;:&quot;UTF-8&quot;,&quot;type&quot;:&quot;ads&quot;,&quot;linkTarget&quot;:&quot;_top&quot;},&quot;master-1&quot;:{&quot;adPage&quot;:1,&quot;cx&quot;:&quot;006443654034974345143:qip-ogb9ejc&quot;,&quot;fexp&quot;:&quot;121691578,121691579,20606,17301437,17301440,17301441,17301266,72717107&quot;,&quot;gcsc&quot;:true,&quot;masterNumber&quot;:1,&quot;number&quot;:null,&quot;pubId&quot;:&quot;google-coop&quot;,&quot;query&quot;:&quot;chekhov gun&quot;,&quot;role&quot;:&quot;m&quot;,&quot;source&quot;:&quot;gcsc&quot;,&quot;hl&quot;:&quot;en&quot;,&quot;ivt&quot;:false,&quot;position&quot;:&quot;top&quot;,&quot;resultsPageQueryParam&quot;:&quot;query&quot;,&quot;ie&quot;:&quot;UTF-8&quot;,&quot;maxTop&quot;:4,&quot;minTop&quot;:0,&quot;oe&quot;:&quot;UTF-8&quot;,&quot;type&quot;:&quot;ads&quot;,&quot;linkTarget&quot;:&quot;_top&quot;}}" id="master-1" src="https://syndicatedsearch.goog/cse_v2/ads?sjk=dh3g%2FPK1Ri2f%2BMaLT7nF4Q%3D%3D&amp;adsafe=low&amp;adpage=1&amp;cx=006443654034974345143%3Aqip-ogb9ejc&amp;fexp=121691578%2C121691579%2C20606%2C17301437%2C17301440%2C17301441%2C17301266%2C72717107&amp;client=google-coop&amp;q=chekhov%20gun&amp;r=m&amp;hl=en&amp;ivt=0&amp;type=0&amp;oe=UTF-8&amp;ie=UTF-8&amp;format=p4&amp;ad=p4&amp;nocache=7471780150317907&amp;num=0&amp;output=uds_ads_only&amp;source=gcsc&amp;v=3&amp;bsl=10&amp;pac=0&amp;u_his=2&amp;u_tz=60&amp;dt=1780150317907&amp;u_w=800&amp;u_h=600&amp;biw=1905&amp;bih=993&amp;psw=1905&amp;psh=886&amp;frm=0&amp;uio=-&amp;drt=0&amp;jsid=csa&amp;nfp=1&amp;jsv=913690580&amp;rurl=https%3A%2F%2Ftvtropes.org%2Fpmwiki%2Fsearch_result.php%23gsc.tab%3D0%26gsc.q%3Dchekhov%2520gun%26gsc.sort%3D" allow="attribution-reporting" style="visibility: hidden; height: 0px; display: block;" title="Ads by Google"></iframe></div><div class="gsc-resultsbox-visible"><div class="gsc-resultsRoot gsc-tabData gsc-tabdActive"><div class="gsc-results gsc-webResult"><div class="gsc-expansionArea"><div class="gsc-webResult gsc-result"><div class="gs-webResult gs-result"><div class="gsc-table-cell-thumbnail gsc-thumbnail"><div class="gs-image-box gs-web-image-box gs-web-image-box-landscape"><a class="gs-image" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGun" target="_self" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGun&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAMQAQ&amp;usg=AOvVaw2NMJ_9OiQDIZeoYoziCG1X&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGun"><img class="gs-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS07ZR4XuT6qDYsHlFSJD4fGBDTGNsyiCQte7mbmydoIEF9I55AwdHaVbrO&amp;s" alt="Thumbnail image"></a></div></div><div class="gsc-thumbnail-inside"><div class="gs-title"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGun" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGun&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAMQAQ&amp;usg=AOvVaw2NMJ_9OiQDIZeoYoziCG1X&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGun">Chekhov's Gun</a></div></div><div class="gsc-url-top"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/Main/<b>ChekhovsGun</b></div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-breadcrumb"><span>TV Tropes</span><span> › Tropes</span></div></div><div class="gsc-table-result" role="main"><div class="gsc-table-cell-snippet-close"><div class="gs-title gsc-table-cell-thumbnail gsc-thumbnail-left"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGun" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGun&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAMQAQ&amp;usg=AOvVaw2NMJ_9OiQDIZeoYoziCG1X&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGun">Chekhov's Gun</a></div><div><span></span></div><div class="gs-bidi-start-align gs-snippet" dir="ltr">When a character finds a mysterious necklace in the woods and gives it to their partner, the audience will remember that they have the necklace but&nbsp;...</div><div class="gsc-url-bottom"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/Main/<b>ChekhovsGun</b></div></div><div class="gs-richsnippet-box" style="display: none;"></div><div class="gs-per-result-labels" url="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGun"></div></div></div></div></div><div class="gsc-webResult-divider"></div><div class="gsc-webResult gsc-result"><div class="gs-webResult gs-result"><div class="gsc-table-cell-thumbnail gsc-thumbnail"><div class="gs-image-box gs-web-image-box gs-web-image-box-landscape"><a class="gs-image" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGunman" target="_self" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGunman&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAkQAQ&amp;usg=AOvVaw2rXyHqLa99BP69B7eFMOkh&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGunman"><img class="gs-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiihqS6ouu1vLrPPHbw-ZaIg-ou827FReQYgi3uAyCFeopJ7vdc7xpkSo&amp;s" alt="Thumbnail image"></a></div></div><div class="gsc-thumbnail-inside"><div class="gs-title"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGunman" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGunman&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAkQAQ&amp;usg=AOvVaw2rXyHqLa99BP69B7eFMOkh&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGunman">Chekhov's Gunman</a></div></div><div class="gsc-url-top"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/Main/<b>ChekhovsGun</b>man</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-breadcrumb"><span>TV Tropes</span><span> › Tropes</span></div></div><div class="gsc-table-result" role="main"><div class="gsc-table-cell-snippet-close"><div class="gs-title gsc-table-cell-thumbnail gsc-thumbnail-left"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGunman" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGunman&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAkQAQ&amp;usg=AOvVaw2rXyHqLa99BP69B7eFMOkh&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGunman">Chekhov's Gunman</a></div><div><span></span></div><div class="gs-bidi-start-align gs-snippet" dir="ltr">The <b>Chekhov's</b> Gunman trope as used in popular culture. Any character who is innocuously and unimportantly introduced to the viewer, but who later proves to&nbsp;...</div><div class="gsc-url-bottom"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/Main/<b>ChekhovsGun</b>man</div></div><div class="gs-richsnippet-box" style="display: none;"></div><div class="gs-per-result-labels" url="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsGunman"></div></div></div></div></div><div class="gsc-webResult-divider"></div><div class="gsc-webResult gsc-result"><div class="gs-webResult gs-result"><div class="gsc-table-cell-thumbnail gsc-thumbnail"><div class="gs-image-box gs-web-image-box gs-web-image-box-landscape"><a class="gs-image" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsArmoury" target="_self" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsArmoury&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAwQAQ&amp;usg=AOvVaw3Gtz_s3dZRfy7kvSaZnsCh&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsArmoury"><img class="gs-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQavU47m-ck9U9hHh6_JZznDr232GVrfI2MwsINyum8MwlwqeZ8nW-NeD0&amp;s" alt="Thumbnail image"></a></div></div><div class="gsc-thumbnail-inside"><div class="gs-title"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsArmoury" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsArmoury&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAwQAQ&amp;usg=AOvVaw3Gtz_s3dZRfy7kvSaZnsCh&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsArmoury">Chekhov's Armoury</a></div></div><div class="gsc-url-top"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/Main/<b>Chekhovs</b>Armoury</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-breadcrumb"><span>TV Tropes</span><span> › Tropes</span></div></div><div class="gsc-table-result" role="main"><div class="gsc-table-cell-snippet-close"><div class="gs-title gsc-table-cell-thumbnail gsc-thumbnail-left"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsArmoury" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsArmoury&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAwQAQ&amp;usg=AOvVaw3Gtz_s3dZRfy7kvSaZnsCh&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsArmoury">Chekhov's Armoury</a></div><div><span></span></div><div class="gs-bidi-start-align gs-snippet" dir="ltr">A <b>Chekhov's Gun</b> is an item introduced before its use, and it is usually quite inconspicuous. In a movie, if you see a brief shot focusing on a single object&nbsp;...</div><div class="gsc-url-bottom"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/Main/<b>Chekhovs</b>Armoury</div></div><div class="gs-richsnippet-box" style="display: none;"></div><div class="gs-per-result-labels" url="https://tvtropes.org/pmwiki/pmwiki.php/Main/ChekhovsArmoury"></div></div></div></div></div><div class="gsc-webResult-divider"></div><div class="gsc-webResult gsc-result"><div class="gs-webResult gs-result"><div class="gsc-table-cell-thumbnail gsc-thumbnail"><div class="gs-image-box gs-web-image-box gs-web-image-box-portrait"><a class="gs-image" href="https://tvtropes.org/pmwiki/pmwiki.php/JustForFun/ChekovsGun" target="_self" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/JustForFun/ChekovsGun&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAgQAQ&amp;usg=AOvVaw0YSt1pbV-LDWVVeHkfmx3s&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/JustForFun/ChekovsGun"><img class="gs-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSctuJ6D-r1c_6azFmnIcT55FUfTjieRnH6RF_p0JR0yJ6bLVlWcedJc8gH&amp;s" alt="Thumbnail image"></a></div></div><div class="gsc-thumbnail-inside"><div class="gs-title"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/JustForFun/ChekovsGun" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/JustForFun/ChekovsGun&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAgQAQ&amp;usg=AOvVaw0YSt1pbV-LDWVVeHkfmx3s&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/JustForFun/ChekovsGun">JustForFun / Chekov's Gun</a></div></div><div class="gsc-url-top"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/JustForFun/<b>Chekov</b>s<b>Gun</b></div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-breadcrumb"><span>TV Tropes</span><span> › pmwiki</span><span> › pmwiki.php</span><span> › JustForFun</span><span> › ChekovsGun</span></div></div><div class="gsc-table-result" role="main"><div class="gsc-table-cell-snippet-close"><div class="gs-title gsc-table-cell-thumbnail gsc-thumbnail-left"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/JustForFun/ChekovsGun" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/JustForFun/ChekovsGun&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAgQAQ&amp;usg=AOvVaw0YSt1pbV-LDWVVeHkfmx3s&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/JustForFun/ChekovsGun">JustForFun / Chekov's Gun</a></div><div><span></span></div><div class="gs-bidi-start-align gs-snippet" dir="ltr">Just For Fun / <b>Chekov's Gun</b>. 3 Following ... "I varn you, if you don't lie on the floor... I vill have to stun you." ... The phaser carried by Ensign Pavel Chekov&nbsp;...</div><div class="gsc-url-bottom"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/JustForFun/<b>Chekov</b>s<b>Gun</b></div></div><div class="gs-richsnippet-box" style="display: none;"></div><div class="gs-per-result-labels" url="https://tvtropes.org/pmwiki/pmwiki.php/JustForFun/ChekovsGun"></div></div></div></div></div><div class="gsc-webResult-divider"></div><div class="gsc-webResult gsc-result"><div class="gs-webResult gs-result"><div class="gsc-table-cell-thumbnail gsc-thumbnail"><div class="gs-image-box gs-web-image-box gs-web-image-box-landscape"><a class="gs-image" href="https://tvtropes.org/pmwiki/pmwiki.php/PlayingWith/ChekhovsGun" target="_self" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/PlayingWith/ChekhovsGun&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAcQAQ&amp;usg=AOvVaw2WyKe1Xi0bZfIZ-R2dNcvt&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/PlayingWith/ChekhovsGun"><img class="gs-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQavU47m-ck9U9hHh6_JZznDr232GVrfI2MwsINyum8MwlwqeZ8nW-NeD0&amp;s" alt="Thumbnail image"></a></div></div><div class="gsc-thumbnail-inside"><div class="gs-title"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/PlayingWith/ChekhovsGun" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/PlayingWith/ChekhovsGun&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAcQAQ&amp;usg=AOvVaw2WyKe1Xi0bZfIZ-R2dNcvt&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/PlayingWith/ChekhovsGun">PlayingWith / Chekhov's Gun</a></div></div><div class="gsc-url-top"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/PlayingWith/<b>ChekhovsGun</b></div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-breadcrumb"><span>TV Tropes</span><span> › pmwiki</span><span> › pmwiki.php</span><span> › PlayingWith</span><span> › ChekhovsGun</span></div></div><div class="gsc-table-result" role="main"><div class="gsc-table-cell-snippet-close"><div class="gs-title gsc-table-cell-thumbnail gsc-thumbnail-left"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/PlayingWith/ChekhovsGun" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/PlayingWith/ChekhovsGun&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAcQAQ&amp;usg=AOvVaw2WyKe1Xi0bZfIZ-R2dNcvt&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/PlayingWith/ChekhovsGun">PlayingWith / Chekhov's Gun</a></div><div><span></span></div><div class="gs-bidi-start-align gs-snippet" dir="ltr">Playing With / <b>Chekhov's Gun</b>. 3 Following · The hero sees the gun in the middle of the climatic fight scene thirteen minutes into the episode, but ignores it&nbsp;...</div><div class="gsc-url-bottom"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/PlayingWith/<b>ChekhovsGun</b></div></div><div class="gs-richsnippet-box" style="display: none;"></div><div class="gs-per-result-labels" url="https://tvtropes.org/pmwiki/pmwiki.php/PlayingWith/ChekhovsGun"></div></div></div></div></div><div class="gsc-webResult-divider"></div><div class="gsc-webResult gsc-result"><div class="gs-webResult gs-result"><div class="gsc-table-cell-thumbnail gsc-thumbnail"><div class="gs-image-box gs-web-image-box gs-web-image-box-landscape"><a class="gs-image" href="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/Literature" target="_self" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/Literature&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAsQAQ&amp;usg=AOvVaw1ww3KwpObREMy9AX1ScSNe&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/Literature"><img class="gs-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiihqS6ouu1vLrPPHbw-ZaIg-ou827FReQYgi3uAyCFeopJ7vdc7xpkSo&amp;s" alt="Thumbnail image"></a></div></div><div class="gsc-thumbnail-inside"><div class="gs-title"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/Literature" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/Literature&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAsQAQ&amp;usg=AOvVaw1ww3KwpObREMy9AX1ScSNe&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/Literature">ChekhovsGun / Literature</a></div></div><div class="gsc-url-top"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/<b>ChekhovsGun</b>/Literature</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-breadcrumb"><span>TV Tropes</span><span> › pmwiki</span><span> › pmwiki.php</span><span> › ChekhovsGun</span><span> › Literature</span></div></div><div class="gsc-table-result" role="main"><div class="gsc-table-cell-snippet-close"><div class="gs-title gsc-table-cell-thumbnail gsc-thumbnail-left"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/Literature" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/Literature&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAsQAQ&amp;usg=AOvVaw1ww3KwpObREMy9AX1ScSNe&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/Literature">ChekhovsGun / Literature</a></div><div><span></span></div><div class="gs-bidi-start-align gs-snippet" dir="ltr"><b>Chekhov's Gun</b> in Literature. Works with their own pages: Harry Potter 1Q84: Aomame is planning to use a gun to either fend off Sakigake's goons or kill …</div><div class="gsc-url-bottom"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/<b>ChekhovsGun</b>/Literature</div></div><div class="gs-richsnippet-box" style="display: none;"></div><div class="gs-per-result-labels" url="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/Literature"></div></div></div></div></div><div class="gsc-webResult-divider"></div><div class="gsc-webResult gsc-result"><div class="gs-webResult gs-result"><div class="gsc-table-cell-thumbnail gsc-thumbnail"><div class="gs-image-box gs-web-image-box gs-web-image-box-landscape"><a class="gs-image" href="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/HarryPotter" target="_self" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/HarryPotter&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAUQAQ&amp;usg=AOvVaw3ZU6HZi1SaBWbWP3ui_1xG&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/HarryPotter"><img class="gs-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQavU47m-ck9U9hHh6_JZznDr232GVrfI2MwsINyum8MwlwqeZ8nW-NeD0&amp;s" alt="Thumbnail image"></a></div></div><div class="gsc-thumbnail-inside"><div class="gs-title"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/HarryPotter" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/HarryPotter&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAUQAQ&amp;usg=AOvVaw3ZU6HZi1SaBWbWP3ui_1xG&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/HarryPotter">ChekhovsGun / Harry Potter</a></div></div><div class="gsc-url-top"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/<b>ChekhovsGun</b>/HarryPotter</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-breadcrumb"><span>TV Tropes</span><span> › pmwiki</span><span> › pmwiki.php</span><span> › ChekhovsGun</span><span> › HarryPotter</span></div></div><div class="gsc-table-result" role="main"><div class="gsc-table-cell-snippet-close"><div class="gs-title gsc-table-cell-thumbnail gsc-thumbnail-left"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/HarryPotter" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/HarryPotter&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAUQAQ&amp;usg=AOvVaw3ZU6HZi1SaBWbWP3ui_1xG&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/HarryPotter">ChekhovsGun / Harry Potter</a></div><div><span></span></div><div class="gs-bidi-start-align gs-snippet" dir="ltr">If the Chekhov's Armoury in Harry Potter were an army, it would curbstomp ... <b>Chekhov's Gun</b> · Live-Action TV · ChekhovsGun/Literature. Show Spoilers. Night&nbsp;...</div><div class="gsc-url-bottom"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/<b>ChekhovsGun</b>/HarryPotter</div></div><div class="gs-richsnippet-box" style="display: none;"></div><div class="gs-per-result-labels" url="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/HarryPotter"></div></div></div></div></div><div class="gsc-webResult-divider"></div><div class="gsc-webResult gsc-result"><div class="gs-webResult gs-result"><div class="gsc-table-cell-thumbnail gsc-thumbnail"><div class="gs-image-box gs-web-image-box gs-web-image-box-landscape"><a class="gs-image" href="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/OnePiece" target="_self" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/OnePiece&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAYQAQ&amp;usg=AOvVaw3ZDgQW4ckUaWv9XhuqZUYS&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/OnePiece"><img class="gs-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiihqS6ouu1vLrPPHbw-ZaIg-ou827FReQYgi3uAyCFeopJ7vdc7xpkSo&amp;s" alt="Thumbnail image"></a></div></div><div class="gsc-thumbnail-inside"><div class="gs-title"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/OnePiece" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/OnePiece&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAYQAQ&amp;usg=AOvVaw3ZDgQW4ckUaWv9XhuqZUYS&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/OnePiece">ChekhovsGun / One Piece</a></div></div><div class="gsc-url-top"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/<b>ChekhovsGun</b>/OnePiece</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-breadcrumb"><span>TV Tropes</span><span> › pmwiki</span><span> › pmwiki.php</span><span> › ChekhovsGun</span><span> › OnePiece</span></div></div><div class="gsc-table-result" role="main"><div class="gsc-table-cell-snippet-close"><div class="gs-title gsc-table-cell-thumbnail gsc-thumbnail-left"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/OnePiece" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/OnePiece&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAYQAQ&amp;usg=AOvVaw3ZDgQW4ckUaWv9XhuqZUYS&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/OnePiece">ChekhovsGun / One Piece</a></div><div><span></span></div><div class="gs-bidi-start-align gs-snippet" dir="ltr">Sanji's horribly drawn wanted poster does double duty as a <b>Chekhov's Gun</b> and a Brick Joke. In the Sabaody Archipelago Arc, we are introduced to Duval, who&nbsp;...</div><div class="gsc-url-bottom"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/<b>ChekhovsGun</b>/OnePiece</div></div><div class="gs-richsnippet-box" style="display: none;"></div><div class="gs-per-result-labels" url="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/OnePiece"></div></div></div></div></div><div class="gsc-webResult-divider"></div><div class="gsc-webResult gsc-result"><div class="gs-webResult gs-result"><div class="gsc-table-cell-thumbnail gsc-thumbnail"><div class="gs-image-box gs-web-image-box gs-web-image-box-landscape"><a class="gs-image" href="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/AnimatedFilms" target="_self" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/AnimatedFilms&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAQQAQ&amp;usg=AOvVaw054pFKzo754QG3OS32HFWU&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/AnimatedFilms"><img class="gs-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQavU47m-ck9U9hHh6_JZznDr232GVrfI2MwsINyum8MwlwqeZ8nW-NeD0&amp;s" alt="Thumbnail image"></a></div></div><div class="gsc-thumbnail-inside"><div class="gs-title"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/AnimatedFilms" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/AnimatedFilms&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAQQAQ&amp;usg=AOvVaw054pFKzo754QG3OS32HFWU&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/AnimatedFilms">ChekhovsGun / Animated Films</a></div></div><div class="gsc-url-top"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/<b>ChekhovsGun</b>/AnimatedFilms</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-breadcrumb"><span>TV Tropes</span><span> › pmwiki</span><span> › pmwiki.php</span><span> › ChekhovsGun</span><span> › AnimatedFilms</span></div></div><div class="gsc-table-result" role="main"><div class="gsc-table-cell-snippet-close"><div class="gs-title gsc-table-cell-thumbnail gsc-thumbnail-left"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/AnimatedFilms" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/AnimatedFilms&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAQQAQ&amp;usg=AOvVaw054pFKzo754QG3OS32HFWU&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/AnimatedFilms">ChekhovsGun / Animated Films</a></div><div><span></span></div><div class="gs-bidi-start-align gs-snippet" dir="ltr">Considering that jet engines sometimes do fail when birds hit them, this implication effectively turns this into a nested <b>Chekhov's gun</b> once you see that&nbsp;...</div><div class="gsc-url-bottom"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/<b>ChekhovsGun</b>/AnimatedFilms</div></div><div class="gs-richsnippet-box" style="display: none;"></div><div class="gs-per-result-labels" url="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/AnimatedFilms"></div></div></div></div></div><div class="gsc-webResult-divider"></div><div class="gsc-webResult gsc-result"><div class="gs-webResult gs-result"><div class="gsc-table-cell-thumbnail gsc-thumbnail"><div class="gs-image-box gs-web-image-box gs-web-image-box-landscape"><a class="gs-image" href="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/DoctorWho" target="_self" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/DoctorWho&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAoQAQ&amp;usg=AOvVaw3CVjOLZo6LINWbHtBzlTn-&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/DoctorWho"><img class="gs-image" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQavU47m-ck9U9hHh6_JZznDr232GVrfI2MwsINyum8MwlwqeZ8nW-NeD0&amp;s" alt="Thumbnail image"></a></div></div><div class="gsc-thumbnail-inside"><div class="gs-title"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/DoctorWho" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/DoctorWho&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAoQAQ&amp;usg=AOvVaw3CVjOLZo6LINWbHtBzlTn-&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/DoctorWho">ChekhovsGun / Doctor Who</a></div></div><div class="gsc-url-top"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/<b>ChekhovsGun</b>/DoctorWho</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-breadcrumb"><span>TV Tropes</span><span> › pmwiki</span><span> › pmwiki.php</span><span> › ChekhovsGun</span><span> › DoctorWho</span></div></div><div class="gsc-table-result" role="main"><div class="gsc-table-cell-snippet-close"><div class="gs-title gsc-table-cell-thumbnail gsc-thumbnail-left"><a class="gs-title" href="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/DoctorWho" target="_self" dir="ltr" data-cturl="https://www.google.com/url?client=internal-element-cse&amp;cx=006443654034974345143:qip-ogb9ejc&amp;q=https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/DoctorWho&amp;sa=U&amp;ved=2ahUKEwj-09vamOGUAxXEQ6QEHcsQIHgQFnoECAoQAQ&amp;usg=AOvVaw3CVjOLZo6LINWbHtBzlTn-&amp;fexp=121691578,121691579" data-ctorig="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/DoctorWho">ChekhovsGun / Doctor Who</a></div><div><span></span></div><div class="gs-bidi-start-align gs-snippet" dir="ltr">All seems lost until the real <b>Chekhov's Gun</b> goes off when Donna's Time Lord consciousness is awakened from the human-Time Lord metacrisis. And let's not&nbsp;...</div><div class="gsc-url-bottom"><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" dir="ltr">tvtropes.org</div><div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" dir="ltr" style="word-break:break-all;">https://tvtropes.org/pmwiki/pmwiki.php/<b>ChekhovsGun</b>/DoctorWho</div></div><div class="gs-richsnippet-box" style="display: none;"></div><div class="gs-per-result-labels" url="https://tvtropes.org/pmwiki/pmwiki.php/ChekhovsGun/DoctorWho"></div></div></div></div></div><div class="gsc-webResult-divider"></div><div class="gsc-adBlockNoHeight" style="height: 0px;"></div></div><div class="gsc-cursor-box gs-bidi-start-align" dir="ltr"><div class="gsc-cursor"><div class="gsc-cursor-page gsc-cursor-current-page" tabindex="0">1</div><div class="gsc-cursor-page" aria-label="Page 2" role="link" tabindex="0">2</div><div class="gsc-cursor-page" aria-label="Page 3" role="link" tabindex="0">3</div><div class="gsc-cursor-page" aria-label="Page 4" role="link" tabindex="0">4</div><div class="gsc-cursor-page" aria-label="Page 5" role="link" tabindex="0">5</div><div class="gsc-cursor-page" aria-label="Page 6" role="link" tabindex="0">6</div><div class="gsc-cursor-page" aria-label="Page 7" role="link" tabindex="0">7</div><div class="gsc-cursor-page" aria-label="Page 8" role="link" tabindex="0">8</div><div class="gsc-cursor-page" aria-label="Page 9" role="link" tabindex="0">9</div><div class="gsc-cursor-page" aria-label="Page 10" role="link" tabindex="0">10</div></div></div><div class="gcsc-more-maybe-branding-root"><a href="https://www.google.com/search?client=ms-google-coop&amp;q=chekhov+gun&amp;cx=006443654034974345143:qip-ogb9ejc" target="_self"><div class="gcsc-find-more-on-google"><svg width="12" height="12" viewBox="0 0 13 13" class="gcsc-find-more-on-google-magnifier"><title>search</title><path d="m4.8495 7.8226c0.82666 0 1.5262-0.29146 2.0985-0.87438 0.57232-0.58292 0.86378-1.2877 0.87438-2.1144 0.010599-0.82666-0.28086-1.5262-0.87438-2.0985-0.59352-0.57232-1.293-0.86378-2.0985-0.87438-0.8055-0.010599-1.5103 0.28086-2.1144 0.87438-0.60414 0.59352-0.8956 1.293-0.87438 2.0985 0.021197 0.8055 0.31266 1.5103 0.87438 2.1144 0.56172 0.60414 1.2665 0.8956 2.1144 0.87438zm4.4695 0.2115 3.681 3.6819-1.259 1.284-3.6817-3.7 0.0019784-0.69479-0.090043-0.098846c-0.87973 0.76087-1.92 1.1413-3.1207 1.1413-1.3553 0-2.5025-0.46363-3.4417-1.3909s-1.4088-2.0686-1.4088-3.4239c0-1.3553 0.4696-2.4966 1.4088-3.4239 0.9392-0.92727 2.0864-1.3969 3.4417-1.4088 1.3553-0.011889 2.4906 0.45771 3.406 1.4088 0.9154 0.95107 1.379 2.0924 1.3909 3.4239 0 1.2126-0.38043 2.2588-1.1413 3.1385l0.098834 0.090049z"></path></svg><span class="gcsc-find-more-on-google-text">Search "</span><span class="gcsc-find-more-on-google-query">chekhov gun</span><span class="gcsc-find-more-on-google-text">" on Google</span></div></a></div></div></div></div></div></div></div></div></div>
+
+<div id="trending_searches_container" style="display: none;padding-left: 6px;">
+    <h3 style="font-family: sans-serif; margin-bottom: 10px;background: none;font-size: 16px;margin-top: 0;">Trending Searches</h3>
+    <div id="trending_items" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+</div>
+
+
+<script type="text/javascript">
+    // JAVASCRIPT COOKIES CODE: for getting and setting user viewing preferences
+    var cookies = {
+        create: function (name, value, days2expire, path) {
+            var date = new Date();
+            date.setTime(date.getTime() + (days2expire * 24 * 60 * 60 * 1000));
+            var expires = date.toUTCString();
+            document.cookie = name + '=' + value + ';' + 'expires=' + expires + ';domain=.tvtropes.org;' + 'path=' + path + ';';
+        },
+        createWithExpire: function(name, value, expires, path) {
+                document.cookie = name + '=' + value + ';' + 'expires=' + expires + ';domain=.tvtropes.org;' + 'path=' + path + ';';
+        },
+        read: function (name) {
+            var cookie_value = "",
+                current_cookie = "",
+                name_expr = name + "=",
+                all_cookies = document.cookie.split(';'),
+                n = all_cookies.length;
+
+            for (var i = 0; i < n; i++) {
+                current_cookie = all_cookies[i].trim();
+                if (current_cookie.indexOf(name_expr) === 0) {
+                    cookie_value = current_cookie.substring(name_expr.length, current_cookie.length);
+                    break;
+                }
+            }
+            return cookie_value;
+        },
+        update: function (name, val) {
+            this.create(name, val, 300, "/");
+        },
+        remove: function (name) {
+            //delete cookie with and without domain setting
+            document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; domain=.tvtropes.org; path=/;";
+            document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/;";
+        }
+    };
+
+    var current_query = null;
+    window.autocomplete_disabled = false;
+
+    // if from_app is not defined, set it to 0
+    var from_app = (typeof from_app === "undefined") ? 0 : from_app;
+
+    // modify links to include logging of search results
+    function modifyLinks() {
+        var links = document.querySelectorAll("#searchResults a.gs-title");
+
+        // Remove "- TV Tropes" from the title
+        links.forEach(function(link) {
+            var title = link.innerText;
+            link.innerText = title.replace(/- TV Tropes.*$/, '').trim();
+
+            // Attach click event for logging
+            link.addEventListener('click', function(e) {
+                var article_url = link.href;
+                var matches = article_url.match(/pmwiki\.php\/([^\/]+)\/(.+)$/);
+                var groupname = matches ? matches[1] : '';
+                var page_title = matches ? matches[2] : '';
+
+                var post_data = new FormData();
+                post_data.append('action', 'log_click');
+                post_data.append('article_url', article_url);
+                post_data.append('groupname', groupname);
+                post_data.append('title', page_title);
+                post_data.append('search_query', current_query.trim());
+                post_data.append('showing_results_for', showing_results_for);
+                post_data.append('user_id', cookies.read("user_id"));
+                post_data.append('from_app', from_app);
+
+                // Use beacon instead of AJAX as page redirects
+                navigator.sendBeacon("/ajax/log_search.php", post_data);
+            });
+        });
+    }
+
+    // Generates a random UUID
+    function generate_uuid(){
+        var d = new Date().getTime();
+
+        // Use high-precision timer if available (time on page)
+        if(window.performance && typeof window.performance.now === "function"){
+            d += performance.now();
+        }
+
+        var uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+            var r = (d + Math.random()*16)%16 | 0;
+            d = Math.floor(d/16);
+
+            return (c == 'x' ? r : (r&0x3|0x8)).toString(16);
+        });
+
+        return uuid;
+    }
+
+    function showTrending() {
+        const trending_container = document.getElementById("trending_searches_container");
+        const trending_items = document.getElementById("trending_items");
+        const input = document.querySelector('#searchResults input.gsc-input');
+
+        trending_container.style.display = "block";
+        trending_items.innerHTML = "";
+
+        trending_searches.forEach(item => {
+            const tag = document.createElement("div");
+            tag.innerText = item.search_query;
+            tag.style.cssText = `
+                padding: 6px 10px;
+                background-color: ${document.body.classList.contains("night") ? "#556" : "#eee"};
+                color: ${document.body.classList.contains("night") ? "#fff" : "#000"};
+                border-radius: 14px;
+                font-size: 14px;
+                cursor: pointer;
+            `;
+
+            tag.onclick = function() {
+                input.value = item.search_query;
+                trending_container.style.display = "none";
+
+                // disable autocomplete for now
+                window.autocomplete_disabled = true;
+
+                // log the trending search
+                var post_data = new FormData();
+                post_data.append('action', 'log_trending');
+                post_data.append('trending_search', item.search_query);
+                post_data.append('user_id', cookies.read("user_id"));
+                post_data.append('from_app', from_app);
+
+                // Use beacon instead of AJAX as page redirects
+                navigator.sendBeacon("/ajax/log_search.php", post_data);
+
+                // Google CSE needs a real event and submit trigger
+                setTimeout(() => {
+                    input.focus();
+                    input.dispatchEvent(new Event('input', { bubbles: true }));
+                    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13, which: 13, bubbles: true }));
+                }, 50);
+            };
+
+            trending_items.appendChild(tag);
+        });
+    }
+
+    function attachCustomAutocomplete() {
+        const input = document.querySelector('#searchResults input.gsc-input');
+        if (!input) return;
+
+        let suggestion_box = document.createElement('div');
+        suggestion_box.id = 'custom_autocomplete';
+        suggestion_box.style.position = 'absolute';
+        suggestion_box.style.background = '#fff';
+        suggestion_box.style.border = '1px solid #ccc';
+        suggestion_box.style.borderTop = 'none';
+        suggestion_box.style.zIndex = 9999;
+        suggestion_box.style.maxHeight = '300px';
+        suggestion_box.style.overflowY = 'auto';
+        suggestion_box.style.display = 'none';
+        document.body.appendChild(suggestion_box);
+
+        input.addEventListener('input', async function () {
+            if(window.autocomplete_disabled) return;
+
+            const text = input.value.trim();
+            if (text.length < 2) {
+                suggestion_box.style.display = 'none';
+                return;
+            }
+
+            try {
+                const encodedQuery = encodeURIComponent(text);
+                const url = `https://storygen.tvtropes.org/api/search/autocomplete/${encodedQuery}`;
+
+                const response = await fetch(url);
+                const json = await response.json();
+
+                const suggestions = json.suggestions || [];
+
+                // Merge recent history at top
+                const lowercase_input = text.toLowerCase();
+                const seen = new Set();
+                const recent_matches = [];
+
+                if (window.__global_history && Array.isArray(window.__global_history)) {
+                    for (let i = window.__global_history.length - 1; i >= 0; i--) {
+                        const entry = window.__global_history[i];
+                        const value = entry?.params?.initialQuery?.trim();
+
+                        if (
+                            entry?.route_name === 'SiteSearch' &&
+                            value &&
+                            value.toLowerCase().startsWith(lowercase_input) &&
+                            !seen.has(value.toLowerCase())
+                        ) {
+                            seen.add(value.toLowerCase());
+                            recent_matches.push({
+                                title: value,
+                                suggestion: value,
+                                is_recent: true
+                            });
+                        }
+                    }
+                }
+
+                // combine recent matches and api suggestions
+                const all_suggestions = [
+                    ...recent_matches,
+                    ...suggestions
+                ];
+
+                if (all_suggestions.length === 0) {
+                    suggestion_box.style.display = 'none';
+                    return;
+                }
+
+                suggestion_box.innerHTML = '';
+
+                all_suggestions.forEach(suggestion => {
+                    const item = document.createElement('div');
+                    item.style.padding = '10px 12px';
+                    item.style.cursor = 'pointer';
+                    item.style.borderBottom = nightvision === 1 ? '1px solid rgba(255,255,255,0.2)' : '1px solid #ccc';
+                    item.style.background = nightvision === 1 ? '#3c4b5e' : '#fff';
+                    item.style.color = nightvision === 1 ? '#fff' : '#000';
+                    item.style.fontFamily = 'sans-serif';
+                    item.style.fontSize = '15px';
+
+                    // Add icon for recent entries
+                    if (suggestion.is_recent) {
+                        const wrapper = document.createElement('div');
+                        wrapper.style.display = "flex";
+                        wrapper.style.alignItems = "center";
+
+                        const icon = document.createElement('img');
+                        icon.src = "https://tvtropes.org/images/history-icon.png";
+                        icon.style.width = "14px";
+                        icon.style.height = "14px";
+                        icon.style.marginRight = "6px";
+                        icon.style.verticalAlign = "middle";
+                        icon.style.filter = nightvision === 1 ? "invert(1)" : "";
+
+                        const text_node = document.createElement('span');
+                        text_node.textContent = suggestion.suggestion;
+
+                        wrapper.appendChild(icon);
+                        wrapper.appendChild(text_node);
+                        item.appendChild(wrapper);
+                    } else {
+                        item.textContent = suggestion.suggestion;
+                    }
+
+                    item.addEventListener('mouseover', () => {
+                        item.style.background = '#f0f0f0';
+                    });
+                    item.addEventListener('mouseout', () => {
+                        item.style.background = '#fff';
+                    });
+
+                    item.addEventListener('click', function () {
+                        input.value = suggestion.suggestion;
+
+                        suggestion_box.style.display = 'none';
+                        window.autocomplete_disabled = true;
+
+                        // hide the autocomplete box
+                        var autocomplete_box = document.getElementById('custom_autocomplete');
+                        if (autocomplete_box) {
+                            autocomplete_box.style.display = 'none';
+                        }
+
+                        // hide trending_searches_container
+                        var trending_searches_container = document.getElementById('trending_searches_container');
+                        if (trending_searches_container) {
+                            trending_searches_container.style.display = 'none';
+                        }
+
+                        // Trigger Google's search manually
+                        input.focus();
+                        input.dispatchEvent(new Event('input', { bubbles: true }));
+                        input.dispatchEvent(new KeyboardEvent('keydown', {
+                            key: 'Enter',
+                            keyCode: 13,
+                            which: 13,
+                            bubbles: true
+                        }));
+                    });
+
+                    suggestion_box.appendChild(item);
+                });
+
+                // const rect = input.getBoundingClientRect();
+                const input_box = document.querySelector('#searchResults .gsc-input-box');
+                const rect = input_box.getBoundingClientRect();
+
+                suggestion_box.style.top = '55px';
+                suggestion_box.style.width = rect.width + 'px';
+                suggestion_box.style.display = 'block';
+            } catch (err) {
+                console.error('Autocomplete fetch error:', err);
+                suggestion_box.style.display = 'none';
+            }
+        });
+
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                window.autocomplete_disabled = true;
+                suggestion_box.style.display = 'none';
+            }
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!suggestion_box.contains(e.target) && e.target !== input) {
+                suggestion_box.style.display = 'none';
+            }
+        });
+    }
+
+    //callback functions
+    var last_query_logged = null;
+    var showing_results_for = null;
+
+    window.__gcse || (window.__gcse = {});
+    window.__gcse.searchCallbacks = {
+        web: {
+            rendered: function(name, q, promos, results) {
+                // Try to capture "showing results for" if it exists
+                var results_for_el = document.querySelector('.gs-spelling a i');
+                var results_for = results_for_el ? results_for_el.innerText.trim() : '';
+
+                // disable autocomplete for now
+                window.autocomplete_disabled = true;
+
+                // re-enable autocomplete after a short delay
+                setTimeout(() => {
+                    window.autocomplete_disabled = false;
+                }, 1000);
+
+                showing_results_for = results_for;
+
+                modifyLinks();
+                document.title = 'Search: ' + q + ' - TV Tropes';
+
+                load_js_for_search_ads(q);
+
+                // add event listener to gscb_a and when its clicked, call show trending
+                document.querySelector('.gscb_a').addEventListener('click', showTrending);
+            },
+            starting: function(name, q) {
+                current_query = q; 
+
+                // disable autocomplete for now
+                window.autocomplete_disabled = true; // disable suggestions for now
+
+
+                // Generate user_id cookie if not set
+                var user_id = cookies.read("user_id");
+                if(!user_id) user_id = generate_uuid();
+
+                cookies.create("user_id", user_id, 365, "/");
+
+                if (q !== last_query_logged) {
+                    last_query_logged = q;
+
+                    var post_data = new URLSearchParams();
+                    post_data.append('action', 'log_search');
+                    post_data.append('search_query', q.trim());
+                    post_data.append('user_id', user_id);
+                    post_data.append('from_app', from_app);
+
+                    fetch("/ajax/log_search.php", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded"
+                        },
+                        body: post_data.toString()
+                    });
+
+                }
+            },
+            error: function(name, q, error) {
+                console.error('Google CSE Error:', error);
+                
+                // Show user-friendly error message
+                const results_container = document.querySelector('#searchResults');
+                if (results_container) {
+                    const error_div = document.createElement('div');
+                    error_div.style.padding = '20px';
+                    error_div.style.textAlign = 'center';
+                    error_div.style.color = '#666';
+                    error_div.innerHTML = `
+                        <p>Google's API is having some issues. Please try again.</p>
+                        <button onclick="location.reload()" style="padding: 8px 16px; margin-top: 10px;">Retry</button>
+                    `;
+                    results_container.appendChild(error_div);
+                }
+            }
+        }
+    };
+
+
+    window.__gcse.initializationCallback = function(){
+        document.querySelector('#searchResults input[type="text"]').focus();
+
+        function setupTrendingUI() {
+            const input = document.querySelector('#searchResults input.gsc-input');
+            const search_form = document.querySelector('#searchResults form.gsc-search-box');
+            const trending_container = document.getElementById("trending_searches_container");
+            const trending_items = document.getElementById("trending_items");
+
+            if (!input || !search_form || !trending_container || !trending_items) return;
+
+            input.setAttribute('placeholder', 'Search TV Tropes...');
+
+            function checkIfNoResults() {
+                const results_container = document.querySelector('.gsc-resultsbox-visible');
+                const has_results = results_container && results_container.querySelector('.gsc-webResult');
+                if (!has_results) {
+                    console.log('show Trending');
+                    trending_container.style.display = "block";
+                    showTrending();
+                } else {
+                    console.log('hide Trending');
+                    trending_container.style.display = "none";
+                }
+            }
+
+            // Initial check on load
+            checkIfNoResults();
+        }
+
+        // Wait a bit for Google to fully load its input
+        setTimeout(() => {
+            // only enable if its for the app
+            if(from_app == 1) {
+                attachCustomAutocomplete();
+            }
+            setupTrendingUI();
+        }, 300);
+
+        if(from_app == 0) {
+            // Enable Cmd/Ctrl/Shift+Click to open results in new tab/window
+            setTimeout(function () {
+                var button = document.querySelector('.gsc-search-button');
+                if (!button) return;
+
+                button.addEventListener('click', function(e) {
+                    var input = document.querySelector('input.gsc-input');
+                    if (!input) return;
+
+                    var query = input.value.trim();
+
+                    var search_url = 'https://tvtropes.org/pmwiki/search_result.php#gsc.tab=0&gsc.q=' + encodeURIComponent(query) + '&gsc.sort=';
+
+                    if (e.metaKey || e.ctrlKey || e.shiftKey) {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+
+                        window.open(search_url, '_blank');
+                    }
+                }, true);
+            }, 300);
+        }
+    }
+</script>
+<script async="" src="https://cse.google.com/cse.js?cx=006443654034974345143:qip-ogb9ejc"></script>
+    <div id="search-ads-container" style="min-width: 300px; max-width: 65%; margin-top: 50px;">
+        <div id="afscontainer1"></div>
+        <div id="afscontainer2"></div>
+    </div>
+</div>
+
+
+                
+
+                
+            </div>
+
+                
+                        <div id="main-content-sidebar"><div class="sidebar-item display-options">
+  <ul class="sidebar display-toggles">
+    <li>Show Spoilers <div id="sidebar-toggle-showspoilers" class="display-toggle show-spoilers"></div></li>
+    <li>Night Vision <div id="sidebar-toggle-nightvision" class="display-toggle night-vision"></div></li>
+    <li>Sticky Header <div id="sidebar-toggle-stickyheader" class="display-toggle sticky-header"></div></li>
+    <li>Wide Load <div id="sidebar-toggle-wideload" class="display-toggle wide-load"></div></li>
+  </ul>
+  <script>updateDesktopPrefs();</script>
+</div>
+
+        <div class="sidebar-item quick-links" itemtype="http://schema.org/SiteNavigationElement">
+
+        <p class="sidebar-item-title" data-title="Important Links">Important Links</p>
+
+        <div class="padded">
+            <a href="/pmwiki/query.php?type=att">Ask The Tropers</a>
+            <a href="/pmwiki/query.php?type=tf">Trope Finder</a>
+            <a href="/pmwiki/query.php?type=ykts">Media Finder</a>
+            <a href="/pmwiki/tlp_activity.php">Trope Launch Pad</a>
+            <a href="/pmwiki/query.php?type=wl">Tech Wishlist</a>
+            <a href="/pmwiki/browse.php">Browse</a>
+            <a href="/pmwiki/ad-free-subscribe.php">Go Ad Free!</a>
+            <div class="crucial_browsing_dropdown">
+                <a href="javascript:void(0);" onclick="double_dropdown(); return false;" id="crucial_browsing_dropdown"><span class="new_blue">Crucial Browsing</span><i class="fa fa-angle-down"></i></a>
+                <ul id="main_dropdown">
+                    <li class="first_dropdown"><a href="/pmwiki/index_report.php">Indexes</a>
+
+                    </li><li class="first_dropdown"><a href="javascript:void(0);" data-click-toggle="active">Genre</a>
+                        <ul>
+                            <li><a href="/pmwiki/pmwiki.php/Main/ActionAdventureTropes" title="Main/ActionAdventureTropes">Action Adventure</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/ComedyTropes" title="Main/ComedyTropes">Comedy</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/CommercialsTropes" title="Main/CommercialsTropes">Commercials</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/CrimeAndPunishmentTropes" title="Main/CrimeAndPunishmentTropes">Crime &amp; Punishment</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/DramaTropes" title="Main/DramaTropes">Drama</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/HorrorTropes" title="Main/HorrorTropes">Horror</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/LoveTropes" title="Main/LoveTropes">Love</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/NewsTropes" title="Main/NewsTropes">News</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/ProfessionalWrestling" title="Main/ProfessionalWrestling">Professional Wrestling</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/SpeculativeFictionTropes" title="Main/SpeculativeFictionTropes">Speculative Fiction</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/SportsStoryTropes" title="Main/SportsStoryTropes">Sports Story</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/WarTropes" title="Main/WarTropes">War</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="first_dropdown"><a href="javascript:void(0);" data-click-toggle="active">Media</a>
+                        <ul>
+                            <li><a href="/pmwiki/pmwiki.php/Main/Media" title="Main/Media">All Media</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/AnimationTropes" title="Main/AnimationTropes">Animation (Western)</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/Anime" title="Main/Anime">Anime</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/ComicBookTropes" title="Main/ComicBookTropes">Comic Book</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/FanFic" title="FanFic/FanFics">Fan Fics</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/Film" title="Main/Film">Film</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/GameTropes" title="Main/GameTropes">Game</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/Literature" title="Main/Literature">Literature</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/MusicAndSoundEffects" title="Main/MusicAndSoundEffects">Music And Sound Effects</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/NewMediaTropes" title="Main/NewMediaTropes">New Media</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/PrintMediaTropes" title="Main/PrintMediaTropes">Print Media</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/Radio" title="Main/Radio">Radio</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/SequentialArt" title="Main/SequentialArt">Sequential Art</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/TabletopGames" title="Main/TabletopGames">Tabletop Games</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/MediaNotes/Television" title="MediaNotes/Television">Television</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/Theater" title="Main/Theater">Theater</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/VideogameTropes" title="Main/VideogameTropes">Videogame</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/Webcomics" title="Main/Webcomics">Webcomics</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="first_dropdown"><a href="javascript:void(0);" data-click-toggle="active">Narrative</a>
+                        <ul>
+                            <li><a href="/pmwiki/pmwiki.php/Main/UniversalTropes" title="Main/UniversalTropes">Universal</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/AppliedPhlebotinum" title="Main/AppliedPhlebotinum">Applied Phlebotinum</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/CharacterizationTropes" title="Main/CharacterizationTropes">Characterization</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/Characters" title="Main/Characters">Characters</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/CharactersAsDevice" title="Main/CharactersAsDevice">Characters As Device</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/Dialogue" title="Main/Dialogue">Dialogue</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/Motifs" title="Main/Motifs">Motifs</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/NarrativeDevices" title="Main/NarrativeDevices">Narrative Devices</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/Paratext" title="Main/Paratext">Paratext</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/Plots" title="Main/Plots">Plots</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/Settings" title="Main/Settings">Settings</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/Spectacle" title="Main/Spectacle">Spectacle</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="first_dropdown"><a href="javascript:void(0);" data-click-toggle="active">Other Categories</a>
+                        <ul>
+                            <li><a href="/pmwiki/pmwiki.php/Main/BritishTellyTropes" title="Main/BritishTellyTropes">British Telly</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/TheContributors" title="Main/TheContributors">The Contributors</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/CreatorSpeak" title="Main/CreatorSpeak">Creator Speak</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/Creators" title="Main/Creators">Creators</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/DerivativeWorks" title="Main/DerivativeWorks">Derivative Works</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/LanguageTropes" title="Main/LanguageTropes">Language</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/LawsAndFormulas" title="Main/LawsAndFormulas">Laws And Formulas</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/ShowBusiness" title="Main/ShowBusiness">Show Business</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/SplitPersonalityTropes" title="Main/SplitPersonalityTropes">Split Personality</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/StockRoom" title="Main/StockRoom">Stock Room</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/TropeTropes" title="Main/TropeTropes">Trope</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/Tropes" title="Main/Tropes">Tropes</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/TruthAndLies" title="Main/TruthAndLies">Truth And Lies</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/TruthInTelevision" title="Main/TruthInTelevision">Truth In Television</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="first_dropdown"><a href="javascript:void(0);" data-click-toggle="active">Topical Tropes</a>
+                        <ul>
+                            <li><a href="/pmwiki/pmwiki.php/Main/BetrayalTropes" title="Main/BetrayalTropes">Betrayal</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/CensorshipTropes" title="Main/CensorshipTropes">Censorship</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/CombatTropes" title="Main/CombatTropes">Combat</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/DeathTropes" title="Main/DeathTropes">Death</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/FamilyTropes" title="Main/FamilyTropes">Family</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/FateAndProphecyTropes" title="Main/FateAndProphecyTropes">Fate And Prophecy</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/FoodTropes" title="Main/FoodTropes">Food</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/HolidayTropes" title="Main/HolidayTropes">Holiday</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/MemoryTropes" title="Main/MemoryTropes">Memory</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/MoneyTropes" title="Main/MoneyTropes">Money</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/MoralityTropes" title="Main/MoralityTropes">Morality</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/PoliticsTropes" title="Main/PoliticsTropes">Politics</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/ReligionTropes" title="Main/ReligionTropes">Religion</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/SchoolTropes" title="Main/SchoolTropes">School</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="resources_dropdown">
+                <a href="javascript:void(0);" onclick="second_double_dropdown(); return false;" id="resources_dropdown"><span class="new_blue blue">Resources</span><i class="fa fa-angle-down"></i></a>
+
+                <ul id="second_main_dropdown" class="padded font-s" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
+                                        <li class="second_dropdown"><a href="#test" data-click-toggle="active">Tools</a>
+                        <ul>
+                            <li><a href="/pmwiki/pmwiki.php/Administrivia/IttyBittyWikiTools">Wiki Tools</a></li>
+                            <li><a href="/pmwiki/cutlist.php" data-modal-target="login" rel="nofollow">Cut List</a></li>
+                            <li><a href="/pmwiki/image-fixer.php" data-modal-target="login" rel="nofollow">Image Fixer</a></li>
+                            <li><a href="/pmwiki/changes.php">New Edits</a></li>
+                            <li><a href="/pmwiki/articles_new.php">New Articles</a></li>
+                            <li><a href="/pmwiki/recent_edit_reasons.php">Edit Reasons</a></li>
+                            <li><a href="/pmwiki/isolated_pages.php">Isolated Pages</a></li> 
+                            <li><a href="/pmwiki/launches.php" data-modal-target="login" rel="nofollow">Launches</a></li>
+                            <li><a href="/pmwiki/img_list.php" data-modal-target="login" rel="nofollow">Images List</a></li>
+                            <li><a href="/pmwiki/recent_videos.php">Recent Videos</a></li>
+                            <li><a href="/pmwiki/crown_activity.php">Crowner Activity</a></li>
+                            <li><a href="/pmwiki/no_types.php">Un-typed Pages</a></li>
+                            <li><a href="/pmwiki/page_type_audit.php">Recent Page Type Changes</a></li>
+                        </ul>
+                    </li>
+                    <li class="second_dropdown"><a href="javascript:void(0);" data-click-toggle="active">Templates</a>
+                        <ul>
+                            <li><a href="/pmwiki/pmwiki.php/Main/TropeEntryTemplate">Trope Entry</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/ProgramEntryTemplate">Works</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Administrivia/CharacterSheetTemplate">Character Sheet</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Administrivia/PlayingWithWikiTemplate">Playing With</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/FanficRecs/TemplatePageForNewFandomRecommendations">Fandom</a></li>
+                        </ul>
+                    </li>
+                    <li class="second_dropdown"><a href="javascript:void(0);" data-click-toggle="active">Tips</a>
+                        <ul>
+                            <li><a href="/pmwiki/pmwiki.php/Administrivia/CreatingNewRedirects">Creating New Redirects</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Administrivia/Crosswicking">Cross Wicking</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Administrivia/TipsForEditing">Tips for Editing</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Administrivia/TextFormattingRules">Text Formatting Rules</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Administrivia/TVTropesGlossary">Glossary</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Administrivia/EditReasonsAndWhyYouShouldUseThem">Edit Reasons</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Administrivia/HandlingSpoilers">Handling Spoilers</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Administrivia/WordCruft">Word Cruft</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/Administrivia">Administrivia</a></li>
+                            <li><a href="/pmwiki/pmwiki.php/Main/FAQ">FAQ</a></li>
+                        </ul>
+                    </li>
+                    <li class="second_dropdown"><a href="/pmwiki/changelog.php">Changelog</a></li>
+                    <li class="second_dropdown"><a href="/pmwiki/query.php?type=bug">Report Bug</a></li>
+                    <li class="second_dropdown"><a href="/pmwiki/conversations.php?topic=renames">Trope Repair Shop</a></li>
+                    <li class="second_dropdown"><a href="/pmwiki/conversations.php?topic=images">Image Pickin'</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="asteri-sidebar" style="display:none">
+            <p style="margin-top: 20px;" class="sidebar-item-title" data-title="Advertisement">Advertisement:</p>
+            <div id="asteri_cont"></div>
+        </div>
+        <script>
+            //asteri enabled
+            if((tvtropes_config.asteri_stream_enabled || tvtropes_config.get_asteri_stream == 'live')) {
+                //aster stream currently live and not a logged-in troper
+                if(!tvtropes_config.is_logged_in && cookies.read('asteri_event_active') != '') {
+                    document.getElementById('asteri-sidebar').style.display="";
+                }
+            }
+        </script>
+
+    </div>
+
+        
+            
+
+    
+        
+            <script>
+    if(!is_mobile()) {
+
+        //don't insert if content is too small on page
+        var tropes_insert_side_ad=true;
+        if(document.getElementById("main-article") && document.getElementById("main-article").clientHeight) {
+            var sidebar_height=document.getElementById("main-article").clientHeight;
+            if(sidebar_height>0 && sidebar_height<500) {
+                tropes_insert_side_ad=false;
+                console.log('ad parser: content too small for sidebar ad');
+            }
+        }
+
+        if(tropes_insert_side_ad) {
+
+       document.write(`
+        <div id="stick-cont"  class="sidebar-item sb-fad-unit">
+            <p class="sidebar-item-title" data-title="Advertisement">Advertisement:</p>
+            <div id="stick-bar" class="sidebar-section">
+                <div class="square_fad fad-size-300x600 fad-section text-center">
+                    <div class='tvtropes-ad-unit '>
+                      <div id='tvtropes_dt_inview' class='htlad-tvtropes_dt_inview'></div>
+                    </div>
+                </div>
+            </div>
+            <div class="ad-caption-subscribe-sidebar">
+                <a href="/pmwiki/ad-free-subscribe.php" class="ad-caption-subscribe">
+                    <span class="ad-caption-text">Tired of seeing ads? </span><span class="ad-caption-link">Subscribe!</span>
+                </a>
+            </div>
+        </div>
+        `);
+        }
+
+    }
+    </script>
+    
+
+</div>
+        
+    </div>
+
+        <div id="action-bar-bottom" class="action-bar tablet-off">
+        <a href="#top-of-page" class="scroll-to-top dead-button" onclick="scroll_to_top(500);">Top</a>
+    <nav class="actions-wrapper" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
+            <ul id="bottom_main_list" class="page-actions">
+            <li><a href="/pmwiki/pmwiki.php/SugarWiki/SweetExists">
+                <i class="homepage_action_bar io icon-sugar"></i> SugarWiki</a></li><li><a href="/pmwiki/pmwiki.php/DarthWiki/ThisExists">
+                <i class="homepage_action_bar io icon-darth"></i> DarthWiki</a></li><li><a href="/pmwiki/pmwiki.php/YMMV/HomePage">
+                <i class="homepage_action_bar io icon-icon-gaspump"></i> YMMV</a></li><li><a href="/pmwiki/pmwiki.php/Main/WildMassGuessing">
+                <i class="homepage_action_bar io icon-icon-bigfoot"></i> WMG</a></li><li><a href="/pmwiki/pmwiki.php/Main/Trivia">
+                <i class="homepage_action_bar io icon-icon-triviaB"></i> Trivia</a></li>                </ul>
+                            <ul id="bottom_more_list" class="more_menu hidden_more_list">
+                            </ul>
+        </nav></div>
+    
+</div>    <footer id="main-footer">
+        <div id="main-footer-inner">
+
+
+            <div class="footer-left">
+
+                <a href="/" class="img-link"><img data-src="/img/tvtropes-footer-logo.png" alt="TV Tropes" class="logo_image lazy-image loaded" title="TV Tropes" src="/img/tvtropes-footer-logo.png"></a>
+
+
+                <ul class="social-buttons">
+                   <li><a class="btn fb" target="_blank" href="https://www.facebook.com/tvtropes"><i class="fa fa-facebook"></i></a></li>
+                   <li><a class="btn tw" target="_blank" href="https://www.twitter.com/tvtropes"><i class="fa fa-twitter"></i></a> </li>
+                </ul>
+
+            </div>
+
+            <hr>
+
+            <ul class="footer-menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
+                <li><h4 class="footer-menu-header">TVTropes</h4></li>
+                <li><a href="/pmwiki/pmwiki.php/Main/Administrivia">About TVTropes</a></li>
+                <li><a href="/pmwiki/pmwiki.php/Administrivia/TheGoalsOfTVTropes">TVTropes Goals</a></li>
+                <li><a href="/pmwiki/pmwiki.php/Administrivia/TheTropingCode">Troping Code</a></li>
+                <li><a href="/pmwiki/pmwiki.php/Administrivia/TVTropesCustoms">TVTropes Customs</a></li>
+                <li><a href="/pmwiki/pmwiki.php/JustForFun/TropesOfLegend">Tropes of Legend</a></li>
+                <li><a href="/pmwiki/ad-free-subscribe.php">Go Ad-Free</a></li>
+                            </ul>
+
+            <hr>
+
+            <ul class="footer-menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
+                <li><h4 class="footer-menu-header">Community</h4></li>
+                <li><a href="/pmwiki/query.php?type=att">Ask The Tropers</a></li>
+                <li><a href="/pmwiki/tlp_activity.php">Trope Launch Pad</a></li>
+                <li><a href="/pmwiki/query.php?type=tf">Trope Finder</a></li>
+                <li><a href="/pmwiki/query.php?type=ykts">Media Finder</a></li>
+                <li><a href="/pmwiki/query.php?type=wl">Tech Wishlist</a></li>
+                <li><a href="/pmwiki/review_activity.php">Reviews</a></li>
+                <li><a href="/pmwiki/topics.php">Forum</a></li>
+            </ul>
+
+            <hr>
+
+            <ul class="footer-menu" itemscope="" itemtype="http://schema.org/SiteNavigationElement">
+                <li><h4 class="footer-menu-header">Tropes HQ</h4></li>
+                <li><a href="/pmwiki/about.php">About Us</a></li>
+                                <li><a href="/pmwiki/contact.php">Contact Us</a></li>
+                <li><a href="/pmwiki/query.php?type=bug">Report Bug</a></li>
+                <li><a href="/pmwiki/changelog.php">Changelog</a></li>
+                <li><a href="/pmwiki/dmca.php">DMCA Notice</a></li>
+                <li><a href="/pmwiki/privacypolicy.php">Privacy Policy</a></li>
+                <li><a href="/pmwiki/termsofservice.php">Terms Of Service</a></li>
+
+            </ul>
+
+        </div>
+
+        <div id="desktop-on-mobile-toggle" class="text-center gutter-top gutter-bottom tablet-on">
+          <a href="/pmwiki/switchDeviceCss.php?mobileVersion=1" rel="nofollow">Switch to <span class="txt-desktop">Desktop</span><span class="txt-mobile">Mobile</span> Version</a>
+        </div>
+
+        <div class="legal">
+            <p>TVTropes is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License. <br>Permissions beyond the scope of this license may be available from <a xmlns:cc="http://creativecommons.org/ns#" href="mailto:thestaff@tvtropes.org" rel="cc:morePermissions"> thestaff@tvtropes.org</a>.</p>
+            <br>
+            <div class="privacy_wrapper">
+            <div class="bc-consent-trigger-wrapper" data-bc-cmp-trigger=".privacy_wrapper" style="--bc-cmp-primary-color: #3c4b5e; --bc-cmp-bg-color: #ffffff; --bc-cmp-heading-color: #111111; --bc-cmp-text-color: #3f3f3f; --bc-cmp-link-color: #1565c0; --bc-cmp-border-radius: 10px; --bc-cmp-font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif; --bc-cmp-overlay-color: rgba(14, 11, 8, 0.48);"><style data-bc-cmp-trigger-style="">.bc-consent-trigger-wrapper,.bc-consent-trigger-wrapper *,.bc-consent-trigger-wrapper *::before,.bc-consent-trigger-wrapper *::after,[id^=bc-show-consent-modal],[id^=bc-show-consent-modal] *,[id^=bc-show-consent-modal] *::before,[id^=bc-show-consent-modal] *::after{box-sizing:border-box}[id^=bc-show-consent-modal]{--paper-bg-raised: var(--bc-cmp-bg-color, #ffffff);--ink-900: var(--bc-cmp-heading-color, #111111);--ink-700: var(--bc-cmp-text-color, #3f3f3f);--brand-primary: var(--bc-cmp-primary-color, #1565c0);--brand-primary-hover: color-mix(in srgb, var(--bc-cmp-primary-color, #1565c0) 85%, black);--font-body: var(--bc-cmp-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);--paper-300: #d9d9d9;--paper-400: #bfbfbf;--ink-500: #767676;--radius-lg: var(--bc-cmp-border-radius, 10px);--ring: 0 0 0 3px color-mix(in srgb, var(--bc-cmp-primary-color, #1565c0) 28%, transparent);--dur-tight: 160ms;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;font-family:var(--font-body);font-size:13px;font-weight:500;line-height:1.4;color:var(--ink-700);background:var(--paper-bg-raised);border:1px solid var(--paper-300);border-radius:var(--radius-lg);cursor:pointer;user-select:none;text-align:left;text-transform:none;letter-spacing:0;text-decoration:none;transition:border-color var(--dur-tight) ease,background var(--dur-tight) ease,color var(--dur-tight) ease}[id^=bc-show-consent-modal]:hover,[id^=bc-show-consent-modal]:focus-visible{color:var(--ink-900);border-color:var(--ink-500);background:color-mix(in srgb, var(--paper-bg-raised) 98%, var(--ink-900))}[id^=bc-show-consent-modal]:focus-visible{outline:none;box-shadow:var(--ring)}[id^=bc-show-consent-modal] :where(span){font-family:inherit;font-size:inherit;line-height:inherit;text-transform:none;letter-spacing:0}[id^=bc-show-consent-modal] :where(svg){overflow:visible}[id^=bc-show-consent-modal] :where(svg:not([fill])){fill:currentColor}[id^=bc-show-consent-modal] :where(svg *){fill:inherit;stroke:inherit;stroke-width:inherit}[id^=bc-show-consent-modal] .bc-privacy-icon{width:14px;height:14px;color:var(--brand-primary);flex:0 0 auto}.bc-consent-trigger-wrapper{width:100%;text-align:center;padding:24px 20px}#bc-show-consent-modal-floating{position:fixed;right:20px;bottom:20px;z-index:9997;box-shadow:0 8px 24px -12px rgba(20,15,8,.35)}#bc-show-consent-modal-banner{position:fixed;bottom:0;left:0;right:0;z-index:9996;justify-content:center;width:100%;border-radius:0;border-left:0;border-right:0;border-bottom:0}#bc-show-consent-modal-minimal{background:rgba(0,0,0,0);border:0;padding:0;color:var(--brand-primary);text-decoration:underline;text-underline-offset:3px}#bc-show-consent-modal-minimal:hover,#bc-show-consent-modal-minimal:focus-visible{background:rgba(0,0,0,0);border-color:rgba(0,0,0,0);color:var(--brand-primary-hover)}@media(prefers-reduced-motion: reduce){[id^=bc-show-consent-modal]{--dur-tight: 0ms}[id^=bc-show-consent-modal],[id^=bc-show-consent-modal] *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}</style>
+            <div id="bc-show-consent-modal-outlined" role="button" tabindex="0" aria-label="Privacy settings">
+                
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="bc-privacy-icon">
+            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3zm-1 14.5h2v2h-2v-2zm0-9h2v7h-2v-7z" fill="currentColor"></path>
+        </svg>
+    
+                <span>Privacy preferences</span>
+            </div>
+        </div></div>
+        </div>
+    </footer>
+
+    <style>
+      div.fc-ccpa-root {
+        position: absolute !important;
+        bottom: 93px !important;
+        margin: auto !important;
+        width: 100% !important;
+        z-index: 9999 !important;
+        overflow: hidden !important;
+      }
+      .fc-ccpa-root .fc-dns-dialog .fc-dns-link p{
+        outline: none !important;
+        text-decoration: underline !important;
+        font-size: .7em !important;
+        font-family: sans-serif !important;
+      }
+      .fc-ccpa-root .fc-dns-dialog .fc-dns-link .fc-button-background {
+        background: none !important;
+      }
+    </style>
+
+        <div id="_pm_videoViewer" class="full-screen">
+
+  <a href="#close" class="close" id="_pm_videoViewer-close"></a>
+
+  <div class="_pmvv-body">
+
+    <div class="_pmvv-vidbox">
+
+        
+    </div>
+
+  </div>
+
+  
+</div>
+
+        
+        <script type="text/javascript">
+
+        var donation = "";
+        var live_ads = "1";
+        var img_domain = "https://static.tvtropes.org";
+        var elem = document.createElement('script');
+        elem.async = true;
+
+
+        // if page type is article or homepage load bundle_nojquery. otherwise load regular bundle.js
+        if(tvtropes_config.universal_page_type == "Article" || tvtropes_config.universal_page_type == "HomePage") {
+            elem.src = 'https://assets.tvtropes.org/design/assets/bundle_nojquery.js?rev=b8ccfbe6cb337a22f701a6570c43d773b6732790';
+        } else {
+            elem.src = 'https://assets.tvtropes.org/design/assets/bundle.js?rev=b8ccfbe6cb337a22f701a6570c43d773b6732790';
+        }
+
+        elem.onload = function() {
+                                 }
+        document.getElementsByTagName('head')[0].appendChild(elem);
+    </script>
+
+
+    
+    
+
+    
+        <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a03e54ba4f721df8',t:'MTc4MDE1MDMxNw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; visibility: hidden;"></iframe>
+
+<span style="display: none; word-break: break-all; white-space: pre-wrap; visibility: hidden;"></span><iframe marginwidth="0" marginheight="0" scrolling="no" frameborder="0" id="122b118892b4dc8" width="0" height="0" src="about:blank" name="__pb_locator__" style="display: none; height: 0px; width: 0px; border: 0px;"></iframe><table cellspacing="0" cellpadding="0" role="presentation" class="gstl_50 gssb_c" style="width: 172px; display: none; top: 234px; left: 354px; position: absolute;"><tbody><tr><td class="gssb_f"></td><td class="gssb_e" style="width: 100%;"></td></tr></tbody></table> <div style="display:none"> <span id="private_ratings"> <span class="gsc-snippet-metadata"> <span data-if="Vars.ratingstars"> <span class="gsc-rating-bar"> <span data-attr="{style:'width:' + (Vars.ratingstars * 20) + '%'}"></span> </span> <span data-if="Vars.ratingcount"> <span data-body="' ' + Vars.ratingcount"></span> <span> reviews</span> </span> </span> <span data-if="Vars.totaltime"> <span data-if="Vars.ratingstars &amp;&amp; Vars.ratingcount"> - </span> <span data-body="Vars.totaltime"></span> </span> <span data-if="Vars.calories"> <span data-if="Vars.ratingstars &amp;&amp; Vars.ratingcount || Vars.totaltime"> - </span> <span data-body="Vars.calories"></span> <span> cal</span> </span> <span data-if="Vars.pricerange"> <span data-if="Vars.ratingstars &amp;&amp; Vars.ratingcount || Vars.totaltime || Vars.calories"> - </span> <span> Price range: </span> <span data-body="Vars.pricerange"></span> </span> <span data-if="Vars.reviewer" class="gsc-reviewer"> <span data-body="' ' + Vars.reviewer"></span> </span> </span> </span> <span id="private_hproduct"> <span class="gsc-snippet-metadata"> <span data-if="Vars.availability">Availability: <span data-body="Vars.availability"></span>.</span> <span data-if="Vars.availability &amp;&amp; Vars.price">&nbsp;</span> <span data-if="Vars.price"> Price: <span data-body="Vars.price"></span>.</span> </span> </span> <span id="private_hrecipe"> <span data-if="Vars.author" class="gsc-author"> <span data-body="' ' + Vars.author"></span> </span> </span> <span id="private_recipe"> <span data-attr="0" data-body="render('private_ratings',google.search.richsnippets.merge(richSnippet.recipe))"> </span> <span data-if="Vars.richSnippet.hrecipe &amp;&amp; Vars.richSnippet.hrecipe.author &amp;&amp; !Vars.richSnippet.recipe.reviewer" data-attr="0" data-body="render('private_hrecipe',richSnippet.hrecipe)"> </span> </span> <span id="private_person"> <span data-vars="{vcard:google.search.richsnippets.merge(Vars.richSnippet.vcard)}"> <span data-if="Vars.richSnippet.vcard &amp;&amp; vcard.adr"> <span data-if="vcard.adr" class="gs-location"> <span data-body="' ' + vcard.adr"> </span> </span> </span> <span data-elif="Vars.richSnippet.person"> <span data-if="person.role" class="gsc-role"> <span data-attr="0" data-body="' ' + person.role"> </span> </span> <span data-if="person.org" class="gsc-org"> <span data-body="' @' + person.org"> </span> </span> <span data-if="person.location" class="gsc-location"> <span data-if="person.org || person.role || Vars.richSnippet.review"> - </span> <span data-body="' ' + person.location"> </span> </span> </span> <span data-if="Vars.richSnippet.vcard &amp;&amp; vcard.tel" class="gsc-tel"> <span data-if="(person &amp;&amp; (person.org || person.role || Vars.richSnippet.review || person.location)) || (Vars.richSnippet.vcard &amp;&amp; vcard.adr) "> - </span> <span data-body="' Tel: ' + vcard.tel"> </span> </span> </span> </span> <span id="private_metadata" class="gsc-snippet-metadata"> <span data-vars="{person:google.search.richsnippets.merge(Vars.richSnippet.person), product:google.search.richsnippets.merge(Vars.richSnippet.hproduct)}"> <span data-if="Vars.richSnippet.recipe" data-attr="0" data-body="render('private_recipe', Vars)"> </span> <span data-elif="Vars.richSnippet.review" data-attr="0" data-body="render('private_ratings',google.search.richsnippets.merge(richSnippet.review))"> </span> <span data-if="Vars.richSnippet.hproduct &amp;&amp; (product.availability || product.price)" data-attr="0" data-body="render('private_hproduct', product)"> </span> <span data-elif="Vars.richSnippet.person || Vars.richSnippet.vcard" data-attr="0" data-body="render('private_person', Vars)"> </span> </span> </span> <div id="base_facets"> <div class="gsc-context-box" data-facetgroup="title"> </div> </div> <div id="base_facetGroupEntry"> <div> <div class="gsc-facet-label gsc-col" style="display:inline-block;"> <a data-attr="{'data-refinementLabel': label, 'label-with-op': label_with_op}" data-body="anchor"></a> </div> <div class="gsc-facet-result gsc-col" data-body="html(width + '%')" style="display:inline-block;"> </div> <div data-attr="{'class': index == 'first' ? 'gsc-chart gsc-top gsc-col' : index == 'last' ? 'gsc-chart gsc-bottom gsc-col' : index == 'sizeone' ? 'gsc-chart gsc-bottom gsc-col gsc-top' : 'gsc-chart gsc-col'}" style="display:inline-block;"> <div class="" data-attr="{style:'width:' + width + '%'}"></div> </div> </div> </div> <div id="base_webResult"> <div class="gs-webResult gs-result" data-vars="{longUrl:function() { var i = unescapedUrl.indexOf(visibleUrl); return i &lt; 1 ? visibleUrl : unescapedUrl.substring(i);}}"> <div data-if="Vars.richSnippet" data-attr="0" data-body="render('thumbnail',richSnippet,{url:unescapedUrl,target:target})"> </div> <div class="gsc-thumbnail-inside"> <div class="gs-title"> <a class="gs-title" data-attr="{href:unescapedUrl,target:target,dir:bidiHtmlDir(title)}" data-body="html(title)"> </a> </div> </div> <div class="gsc-url-top"> <div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" data-body="visibleUrl" data-attr="{dir:bidiTextDir(visibleUrl)}"> </div> <div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" data-body="Vars.formattedUrl ? html(Vars.formattedUrl) : longUrl()" data-attr="{dir: Vars.formattedUrl ? bidiHtmlDir(Vars.formattedUrl) : bidiTextDir(longUrl()), style:'word-break:break-all;'}"> </div> <div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-breadcrumb"> <span data-body="(Vars.richSnippet &amp;&amp; Vars.richSnippet.metatags &amp;&amp; Vars.richSnippet.metatags.ogSiteName) || (Vars.breadcrumbUrl &amp;&amp; Vars.breadcrumbUrl.host) || visibleUrl"></span> <span data-if="Vars.breadcrumbUrl?.crumbs" data-foreach="Vars.breadcrumbUrl?.crumbs" data-body="' › ' + Cur"></span> </div> </div> <div class="gsc-table-result" role="main"> <div class="gsc-table-cell-snippet-close"> <div class="gs-title gsc-table-cell-thumbnail gsc-thumbnail-left"> <a class="gs-title" data-attr="{href:unescapedUrl,target:target,dir:bidiHtmlDir(title)}" data-body="html(title)"> </a> </div> <div class="gs-fileFormat" data-if="Vars.fileFormat"> <span class="gs-fileFormat" data-body="localizedMessages['file-format'] + ' '"></span> <span class="gs-fileFormatType" data-body="Vars.fileFormat"></span> </div> <div data-if="google.search.CurrentLocale == 'en' &amp;&amp; Vars.richSnippet"> <span data-attr="0" data-body="render('private_metadata', Vars)"> </span> </div> <div class="gs-bidi-start-align gs-snippet" data-body="html(content)" data-attr="{dir:bidiHtmlDir(content)}"> </div> <div class="gsc-url-bottom"> <div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-short" data-body="visibleUrl" data-attr="{dir:bidiTextDir(visibleUrl)}"> </div> <div class="gs-bidi-start-align gs-visibleUrl gs-visibleUrl-long" data-body="Vars.formattedUrl ? html(Vars.formattedUrl) : longUrl()" data-attr="{dir: Vars.formattedUrl ? bidiHtmlDir(Vars.formattedUrl) : bidiTextDir(longUrl()), style:'word-break:break-all;'}"> </div> </div> <div data-if="Vars.richSnippet &amp;&amp; Vars.richSnippet.action" class="gs-actions" data-body="render('action',richSnippet,{url:unescapedUrl,target:target})"> </div> <div class="gs-richsnippet-box" style="display: none;"> </div> <div class="gs-per-result-labels" data-attr="{url:unescapedUrl}"> <span data-body="localizedMessages['labeled']" data-if="Vars.perResultLabels"></span> <div data-foreach="Vars.perResultLabels" data-attr="0" data-if="Vars.perResultLabels"> <a class="gs-label" data-attr="{'data-refinementLabel': Cur['label'], 'label-with-op': Cur['label_with_op'], 'dir' : bidiTextDir(Cur.anchor)}" data-body="Cur.anchor"></a> <span data-body="bidiTextMarkAfter(Cur.anchor)"></span> </div> </div> </div> </div> </div> </div> <div id="base_imageResult_image"><a data-attr="{ 'class':imageClass }"><img data-attr="{ 'src':Vars.tbLargeUrl || Vars.tbMedUrl || Vars.tbUrl, 'title':titleNoFormatting, 'alt': titleNoFormatting, 'class':imageClass }"></a></div> <div id="base_imageResult_text"><div class="gs-title gs-ellipsis"><a class="gs-title" data-attr="{ href:originalContextUrl, target:target, dir:bidiHtmlDir(title) }" data-body="html(title)"></a></div><div class="gs-visibleUrl gs-bidi-start-align gs-ellipsis gsc-url-top" data-attr="{title:visibleUrl, dir:bidiTextDir(visibleUrl)}" data-body="visibleUrl"></div><div class="gs-snippet gs-bidi-start-align gs-ellipsis" data-attr="{title:contentNoFormatting, dir:bidiHtmlDir(content)}" data-body="html(content)"></div><div class="gs-size gs-ellipsis" data-body="width + '×' + height + ' ⋅ '"></div><div class="gs-visibleUrl gs-bidi-start-align gs-ellipsis gsc-url-bottom" data-attr="{title:visibleUrl, dir:bidiTextDir(visibleUrl)}" data-body="visibleUrl"></div></div> <div id="base_imageResult_content"><div data-body="render('base_imageResult_image', Vars)" class="gs-image-box"></div><div data-body="render('base_imageResult_text', Vars)" class="gs-text-box gs-ellipsis"></div></div> <div id="base_imageResult_popup"><div class="gs-result gs-imageResult gs-imageResult-popup"><div class="gs-image-thumbnail-box"><div data-body="render('base_imageResult_image', Vars, { imageClass: 'gs-image gs-image-scalable' })" class="gs-image-box"></div></div><div data-body="render('base_imageResult_content', Vars, { imageClass: 'gs-image' })" class="gs-image-popup-box"></div></div><div class="gs-imagePreviewArea-invisible"><a class="gs-previewLink" data-attr="{href:Vars.originalContextUrl, target:target}"></a><div class="gs-previewSnippet"><div class="gs-previewTitle"><a class="gs-previewLink" data-attr="{href:Vars.originalContextUrl, target:target}" data-body="titleNoFormatting"></a></div><div class="gs-previewUrl" data-body="visibleUrl"></div><div class="gs-previewSize" data-body="width + '×' + height"></div><div class="gs-previewDescription" data-body="contentNoFormatting"></div></div></div></div> <div id="base_thumbnail"> <div data-attr="0" data-vars="{tn:(Vars.cseThumbnail &amp;&amp; cseThumbnail.src) ? cseThumbnail : ( (Vars.thumbnail &amp;&amp; thumbnail.src) ? thumbnail : {src:Vars.document &amp;&amp; document.thumbnailUrl})}"> <div class="gsc-table-cell-thumbnail gsc-thumbnail" data-if="tn.src"> <div data-if="!tn.width || !tn.height || tn.width &gt;= tn.height * 7 / 5" class="gs-image-box gs-web-image-box gs-web-image-box-landscape"> <a class="gs-image" data-attr="{href:url,target:target}"> <img class="gs-image" data-attr="{ src:tn.src, alt:localizedMessages['thumbnail-image'], }"> </a> </div> <div data-elif="true" class="gs-image-box gs-web-image-box gs-web-image-box-portrait"> <a class="gs-image" data-attr="{href:url,target:target}"> <img class="gs-image" data-attr="{ src:tn.src, alt:localizedMessages['thumbnail-image'], }"> </a> </div> </div> </div> </div> <div id="base_action"> <div data-foreach="Vars.action" data-attr="0"> <div data-attr="{'class': 'gs-action ' + Cur['class']}" data-if="Cur.url &amp;&amp; Cur.label"> <a class="gs-action" data-attr="{href:Cur.url,target:target,dir:bidiTextDir(Cur.label)}" data-body="Cur.label"></a> </div> </div> </div> </div> <script type="text/javascript" src="https://ep2.adtrafficquality.google/sodar/sodar2.js"></script></body><div id="bc-cmp-host" data-bc-cmp="" style="display: contents !important;"><iframe name="__gppLocator" aria-hidden="true" style="display: none;"></iframe><iframe name="__tcfapiLocator" aria-hidden="true" style="display: none;"></iframe></div></html>

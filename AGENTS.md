@@ -1,56 +1,36 @@
-# AGENTS.md — pytvtropes
+# pytvtropes
 
-Python client for the tvtropes.org narrative-knowledge graph. Structured
-metadata only; never media files. Models on the `pyiafd` HTML-scraper sibling.
+Python HTML scraper for tvtropes.org.
 
-## Layout
+## Map
 
-| Path | Role |
-| --- | --- |
-| `pytvtropes/__init__.py` | public API surface (`__all__`) |
-| `pytvtropes/transport.py` | HTTP via `unblock_requests.CloudflareSession` (→ curl-cffi → requests); `get_html`, `set_delay`, `use_requests` |
-| `pytvtropes/_clean.py` | text cleaning, `slug_to_title` |
-| `pytvtropes/_parse.py` | BeautifulSoup parsing of PmWiki pages |
-| `pytvtropes/_media.py` | namespace → media-type table |
-| `pytvtropes/models.py` | `Trope`, `Work`, `Example` dataclasses |
-| `pytvtropes/trope.py` | `get_trope` / `parse_trope` |
-| `pytvtropes/work.py` | `get_work` / `parse_work` |
-| `pytvtropes/index.py` | `list_index` / `iter_tropes` enumeration |
-| `pytvtropes/ids.py` | `ExternalIds.extra` converters, anchored on `tvtropes_id` |
-| `pytvtropes/dataset.py` | `export_jsonl` / `export_all` → `tropes`, `trope_examples` configs |
+| Path | Holds |
+| :--- | :--- |
+| `pytvtropes/trope.py`, `work.py`, `index.py` | Page calls |
+| `pytvtropes/_parse.py` | BeautifulSoup parser |
+| `pytvtropes/models.py` | `Trope`, `Work`, `Example` |
+| `pytvtropes/transport.py` | Shared session and request delay |
+| `pytvtropes/search.py` | Site search through FlareSolverr |
+| `pytvtropes/dataset.py`, `ids.py` | JSONL export and flat dictionaries |
+| `tests/` | Offline parser tests on saved pages, and tests marked `live` |
+| `docs/fixtures/` | Synthetic pages for the examples of the docs |
 
-## The graph
+## Commands
 
-- **Trope** page = `Main/<Trope>`; carries name, namespace, description, related
-  tropes, and `Example` edges grouped by media-type folder.
-- **Work** page = `<Namespace>/<Work>`; namespace encodes the medium.
-- **Example** = edge `(trope_id, work_id, media, text)`. One per cited work.
-- Canonical id: `tvtropes_id` = `<Namespace>/<Page>` (WikiWord slug).
+```bash
+uv venv
+source .venv/bin/activate
+uv pip install --prerelease=allow -e ".[test]"
+pytest -q
+git clone https://github.com/LeMetadatarr/.github ../.github  # once
+python ../.github/scripts/check_examples.py
+```
 
-## Parsing notes
+CI checks the examples with `.github/workflows/docs.yml`, which calls the checker of [LeMetadatarr/.github](https://github.com/LeMetadatarr/.github).
 
-- Content lives in `<div id="main-article"> … </article>`.
-- Description = lead `<p>` paragraphs before the first folder / example list.
-- Examples = top-level `<li>` under each `<div class="folder">`; the first
-  `<a class="twikilink">` is the work. A leading `Main/` link in an example is a
-  trope reference, not a work — skipped as an edge.
-- Disambiguation/franchise pages (e.g. `Film/BackToTheFuture`) list sub-pages,
-  not tropes; the trope-centric path is the reliable extraction route.
+## Rules
 
-## Conventions
-
-- Branches: `dev` (work) → `master` (release); default `dev`. Never `main`.
-- Private repo under the **TigreGotico** org.
-- Commit identity `JarbasAi <jarbasai@mailfence.com>`.
-- Never edit `version.py` beyond the initial seed; versions bump from
-  conventional-commit prefixes once CI is wired.
-
-## Tests
-
-- Offline, fixture-based: `pytest -q` (uses `tests/fixtures/ChekhovsGun.html`).
-- Live smoke: `pytest -m live` (hits tvtropes.org).
-
-## TODO
-
-See `TODO.md`. Notably: no `.github/workflows` yet — wire up `gh-automations`
-reusable workflows.
+- Tests and docs checks send no request to the site.
+- Docs examples use invented pages.
+- A change of a model field changes the tables in `docs/`.
+- Never edit `pytvtropes/version.py` or `CHANGELOG.md`. The release workflows write them.

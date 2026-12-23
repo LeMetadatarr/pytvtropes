@@ -5,16 +5,27 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pytvtropes"
 dynamic = ["version"]
-description = "Python scraper / client for the tvtropes.org narrative-knowledge graph"
+description = "Python HTML scraper for the tvtropes.org PmWiki (best-effort CSS selectors, no public API)"
 license = { text = "Apache-2.0" }
 authors = [{ name = "JarbasAi", email = "jarbasai@mailfence.com" }]
-requires-python = ">=3.8"
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+requires-python = ">=3.11"
 dependencies = [
     "unblock_requests",
     "beautifulsoup4",
 ]
 
 [project.optional-dependencies]
+anon = ["anon_requests"]
 dataset = ["datasets"]
 test = ["pytest"]
 
@@ -22,7 +33,9 @@ test = ["pytest"]
 pytvtropes = "pytvtropes.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/TigreGotico/pytvtropes"
+Homepage = "https://github.com/LeMetadatarr/pytvtropes"
+Source = "https://github.com/LeMetadatarr/pytvtropes"
+"Bug Tracker" = "https://github.com/LeMetadatarr/pytvtropes/issues"
 
 [tool.pytest.ini_options]
 markers = [

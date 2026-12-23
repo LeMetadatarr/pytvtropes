@@ -1,62 +1,49 @@
-# Dataset export
+# Datasets
+<!-- agent-hint
+covers: how to write tropes to JSONL and what each row holds
+source: pytvtropes/dataset.py
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: connection.md
+-->
 
-`pytvtropes.dataset` exports the narrative graph as **two HF-publishable,
-streaming JSONL configs**. JSON Lines loads directly with
-`datasets.load_dataset("json", ...)` and streams without holding the corpus in
-memory.
+This page writes trope objects to JSONL files. The example uses [synthetic pages](fixtures/README.md).
 
-## Configs
-
-### `tropes`
-One row per trope.
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `id` | string | canonical `tvtropes_id` (`Main/ChekhovsGun`) |
-| `name` | string | trope name |
-| `namespace` | string | usually `Main` |
-| `description` | string | lead definition text |
-| `related` | list[string] | related trope ids |
-
-### `trope_examples`
-One row per cross-reference edge.
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `trope` | string | source trope id |
-| `work` | string | cited work id |
-| `work_title` | string | work display title |
-| `media` | string | media-type folder (`""` if un-foldered) |
-| `text` | string | gloss of how the work uses the trope |
-
-## Exporting
+## Example
 
 ```python
 import pytvtropes
 
-tropes = [pytvtropes.get_trope(p) for p in ("ChekhovsGun", "BrickJoke", "RedHerring")]
-
-# both configs + manifest.json
-counts = pytvtropes.export_all(tropes, "./tvtropes_data")
-# {'tropes': 3, 'trope_examples': 128}
-
-# or a single config
-pytvtropes.export_jsonl(tropes, "tropes.jsonl", config="tropes")
-pytvtropes.export_jsonl(tropes, "examples.jsonl", config="trope_examples")
+tropes = [pytvtropes.get_trope("ExampleTrope")]
+print(pytvtropes.export_all(tropes, "tvtropes_data"))
+with open("tvtropes_data/trope_examples.jsonl", encoding="utf-8") as rows:
+    print(rows.readline().strip())
 ```
 
-## Loading with `datasets`
-
-```python
-from datasets import load_dataset
-
-tropes = load_dataset("json", data_files="tvtropes_data/tropes.jsonl", split="train")
-edges  = load_dataset("json", data_files="tvtropes_data/trope_examples.jsonl",
-                      split="train", streaming=True)
+```text
+{'tropes': 1, 'trope_examples': 2}
+{"trope": "Main/ExampleTrope", "work": "Film/ExampleMovie", "work_title": "Example Movie", "media": "Film", "text": "Example Movie: an invented use."}
 ```
 
-## Provenance
+## Functions
 
-TVTropes content is CC BY-NC-SA — derived datasets are **non-commercial** and
-must attribute the source (every record carries `id` / `tvtropes_id`). See
-[`../PROVENANCE.md`](../PROVENANCE.md).
+| Call | Result |
+| :--- | :--- |
+| `export_jsonl(tropes, path, config="tropes")` | Writes one file and returns the number of rows |
+| `export_all(tropes, out_dir)` | Writes both files and `manifest.json`, and returns the counts |
+
+Another `config` name raises `ValueError`. A new export replaces the files.
+
+`datasets.load_dataset("json", data_files="tvtropes_data/tropes.jsonl")` reads a file. The `dataset` extra installs `datasets`.
+
+## Rows
+
+| Config | Fields |
+| :--- | :--- |
+| `tropes` | `id`, `name`, `namespace`, `description`, `related` |
+| `trope_examples` | `trope`, `work`, `work_title`, `media`, `text` |
+
+A row has no `url`. Build the address from the identifier: `https://tvtropes.org/pmwiki/pmwiki.php/<id>`.
+
+---
+[← Read pages](client.md) · [Home](index.md) · [Next →](connection.md)

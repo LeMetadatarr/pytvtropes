@@ -1,89 +1,58 @@
 # pytvtropes
+<!-- agent-hint
+covers: what pytvtropes is, how to install it and one first request
+source: pytvtropes/trope.py, pytvtropes/transport.py, pyproject.toml
+generated: no
+verify: python ../.github/scripts/check_examples.py
+see: docs/index.md
+-->
 
-Python scraper / client for the [tvtropes.org](https://tvtropes.org) PmWiki — a
-catalogue of narrative devices (*tropes*) and the media *works* that use them.
+pytvtropes is a Python scraper for [TV Tropes](https://tvtropes.org), a wiki about narrative devices (tropes) and the works that use them. It reads trope pages, work pages and index pages, and it writes tropes to JSONL files.
 
-`pytvtropes` extracts **structured metadata only**: trope definitions and the
-trope&harr;work cross-reference graph. It never downloads media files.
+The site has no public API, so a change of its HTML can break the parser. pytvtropes downloads no images or other media files.
+
+You are responsible for the terms of [TV Tropes](https://tvtropes.org).
 
 ## Install
 
+You need Python 3.11 or later. Install from a clone, because `pytvtropes` is not on PyPI.
+
 ```bash
-pip install -e . --no-deps   # then provide unblock_requests + beautifulsoup4
+git clone https://github.com/LeMetadatarr/pytvtropes
+cd pytvtropes
+uv venv
+source .venv/bin/activate
+uv pip install --prerelease=allow .
 ```
 
-Transport prefers `unblock_requests.CloudflareSession`, falling back to
-`curl-cffi` and then plain `requests`. TVTropes serves PmWiki over plain HTTPS;
-a browser User-Agent is enough — no FlareSolverr proxy is needed.
+## Quickstart
 
-## The graph
-
-Three entities map onto the wiki structure:
-
-| Entity    | Page                                   | `tvtropes_id`        |
-| --------- | -------------------------------------- | -------------------- |
-| `Trope`   | `Main/<Trope>`                         | `Main/ChekhovsGun`   |
-| `Work`    | `<Namespace>/<Work>`                   | `Film/Inception`     |
-| `Example` | an edge `(trope, work, media)`         | — (an edge, no page) |
-
-## Quick start
+The output comes from [synthetic pages](docs/fixtures/README.md). The trope is invented.
 
 ```python
 import pytvtropes
 
-trope = pytvtropes.get_trope("ChekhovsGun")
-print(trope.name)            # "Chekhov's Gun"
-print(trope.description)     # lead definition paragraphs
-print(trope.related[:3])     # ['Main/Foreshadowing', ...]
-
-for ex in trope.examples[:3]:
-    print(ex.media, ex.work_id, "—", ex.work_title)
-    # "Film" "Film/Inception" — "Inception"
-
-work = pytvtropes.get_work("Film/Inception")
-print(work.media, work.title, len(work.tropes))
+trope = pytvtropes.get_trope("ExampleTrope")
+print(trope.name, trope.media_types)
+for example in trope.examples:
+    print(example.work_id, "-", example.work_title)
 ```
 
-Enumerate trope slugs via index pages:
-
-```python
-for namespace, page in pytvtropes.iter_tropes():
-    print(namespace, page)        # ('Main', 'ChekhovsGun'), ...
+```text
+Example Trope ['Film', 'Literature']
+Film/ExampleMovie - Example Movie
+Literature/ExampleNovel - Example Novel
 ```
 
-## ExternalIds
+## Documentation
 
-`pytvtropes.ids` serialises models into the mediavocab `ExternalIds.extra`
-key-space, anchored on a canonical `tvtropes_id`:
-
-```python
-from pytvtropes.ids import trope_to_extra, work_to_extra
-extra = trope_to_extra(trope)
-extra["tvtropes_id"]   # "Main/ChekhovsGun"
-```
-
-## Dataset export
-
-```python
-tropes = [pytvtropes.get_trope(p) for p in ("ChekhovsGun", "BrickJoke")]
-pytvtropes.export_all(tropes, "./tvtropes_data")
-# writes tropes.jsonl + trope_examples.jsonl + manifest.json
-```
-
-See [`docs/`](docs/) for the full reference and [`docs/dataset.md`](docs/dataset.md)
-for the HF-publishable configs. Source attribution and the non-commercial note
-are in [`PROVENANCE.md`](PROVENANCE.md).
-
-## CLI
-
-```bash
-python -m pytvtropes trope ChekhovsGun
-python -m pytvtropes work Film/Inception
-python -m pytvtropes index Tropes
-python -m pytvtropes export ChekhovsGun BrickJoke --out ./tvtropes_data
-```
+| Page | What you get there |
+| :--- | :--- |
+| [Documentation index](docs/index.md) | The reading order |
+| [Read pages](docs/client.md) | Tropes, works, indexes, fields, command line |
+| [Datasets](docs/dataset.md) | The JSONL export and its fields |
+| [Connection and errors](docs/connection.md) | Delay, session, proxy, timeout, search, errors |
 
 ## License
 
-Apache-2.0. Scraped content is owned by TVTropes and its contributors
-(CC BY-NC-SA); see `PROVENANCE.md`.
+The code is Apache-2.0.
