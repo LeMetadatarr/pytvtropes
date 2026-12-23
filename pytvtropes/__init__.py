@@ -19,7 +19,7 @@ from pytvtropes.ids import trope_to_extra, work_to_extra
 from pytvtropes.index import iter_tropes, list_index
 from pytvtropes.models import Example, Trope, Work
 from pytvtropes.search import SearchResult, search
-from pytvtropes.transport import get_html, reset_session, set_delay, use_requests
+from pytvtropes.transport import PageNotFound, TVTropesError, get_html, reset_session, set_delay, use_requests
 from pytvtropes.trope import get_laconic, get_trope, parse_trope
 from pytvtropes.work import get_work, parse_work
 from pytvtropes.version import __version__
@@ -53,4 +53,6 @@ __all__ = [
     "reset_session",
     "use_requests",
     "get_html",
+    "TVTropesError",
+    "PageNotFound",
 ]

@@ -41,9 +41,11 @@ The calls take different forms of a name:
 | :--- | :--- |
 | `get_trope` | A page name, `Namespace/Page` or a full address |
 | `get_work` | `Namespace/Page`, a full address, or a page name with `namespace=`. Without a namespace it raises `ValueError` |
-| `get_laconic`, `list_index`, `iter_tropes` | A page name only, such as `trope.page` |
+| `get_laconic` | A page name, `Main/Page` or `Laconic/Page`. Another namespace raises `ValueError` |
+| `list_index` | A page name or `Namespace/Page` |
+| `iter_tropes` | A list of those |
 
-Do not pass `trope.id` to `get_laconic` or `list_index`. `get_laconic("Main/ExampleTrope")` returns an empty string and no error ([issue 16](https://github.com/LeMetadatarr/pytvtropes/issues/16)). `list_index("Main/ExampleTrope")` asks for a page that does not exist and raises `requests.HTTPError`.
+`trope.id` works with `get_laconic` and `list_index`.
 
 There is no lookup by a title with spaces.
 
@@ -53,13 +55,13 @@ There is no lookup by a title with spaces.
 | :--- | :--- |
 | `get_trope(page, namespace="Main")` | `Trope` |
 | `get_work(page, namespace="")` | `Work` |
-| `get_laconic(page)` | The one-sentence summary, or an empty string |
+| `get_laconic(page)` | The one-sentence summary, or an empty string when there is no such page |
 | `search(query)` | A list of `SearchResult`. See [Search](connection.md#search) |
 | `list_index(page="Tropes", namespace="Main")` | The `Main` links of an index page, as `(namespace, page)` |
 | `iter_tropes(seeds=None)` | Those links for each seed page, each one time |
 | `parse_trope(html, page)`, `parse_work(html, page, namespace)` | The same objects from HTML that you have |
 
-`get_laconic` returns an empty string for each error, also for a refused request ([issue 11](https://github.com/LeMetadatarr/pytvtropes/issues/11)).
+`get_laconic` returns an empty string only when there is no such page: HTTP status 404, or a page that says that the site has no such article. Each other error raises, and a laconic page without text raises `pytvtropes.TVTropesError`.
 
 `iter_tropes` reads one level only. Its default seeds are in `pytvtropes.index.SEED_INDEXES`. A link on an index page can be a second index, not a trope.
 
@@ -72,13 +74,13 @@ There is no lookup by a title with spaces.
 | `Work` | `id`, `title`, `namespace`, `page`, `url`, `media`, `description`, `tropes` |
 | `SearchResult` | `title`, `url`, `snippet`, `namespace`, `page`, `tvtropes_id` |
 
-`Trope`, `Example` and `Work` have `as_dict`. `description` is the text of the paragraphs of the article, also of paragraphs that follow a list ([issue 13](https://github.com/LeMetadatarr/pytvtropes/issues/13)). `related` holds the `Main` links of these paragraphs. An example is one item of the outer list of a folder, or of a list on a page with no folders. Only the first wiki link of the item counts. An item with two works gives one example, and an item whose first link is a `Main` page gives none. A work that has two items gives two examples, and `works` names it one time. `media` is the folder label, or empty on a page with no folders. `Work.media` comes from the namespace. `Work.tropes` holds each `Main` link of the page.
+`Trope`, `Example` and `Work` have `as_dict`. `description` is the text of the paragraphs that come before the first list or folder of the article. `related` holds the `Main` links of these paragraphs. An example is one item of the outer list of a folder, or of a list on a page with no folders. Only the first wiki link of the item counts. An item with two works gives one example, and an item whose first link is a `Main` page gives none. A work that has two items gives two examples, and `works` names it one time. `media` is the folder label, or empty on a page with no folders. `Work.media` comes from the namespace. `Work.tropes` holds each `Main` link of the page.
 
 pytvtropes reads one page for each call. It does not follow the sub-pages that a long page has, so the list of examples can be incomplete.
 
 `pytvtropes.trope_to_extra(trope)` and `work_to_extra(work)` give flat dictionaries of strings with `tvtropes_` keys, such as `tvtropes_id` and `tvtropes_url`.
 
-A request with HTTP status 400 or higher raises an error. A page that answers 200 without the expected HTML gives an object with empty lists, so an empty list does not prove that a trope has no examples.
+A request with HTTP status 400 or higher raises an error. A page that answers 200 raises `TVTropesError` when it has no article. It also raises for a trope with no description and no examples, a work with no description and no tropes, and an index with no trope link. A trope that has a description can still have an empty list of examples.
 
 ## Command line
 

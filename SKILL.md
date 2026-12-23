@@ -20,7 +20,7 @@ uv pip install --prerelease=allow .
 
 | Call | Returns |
 | :--- | :--- |
-| `get_laconic(page)` | A one-sentence summary. Pass the page name, not `Main/Page`. An empty string can mean an error |
+| `get_laconic(page)` | A one-sentence summary, or an empty string when there is no such page |
 | `get_trope(page)` | A trope with its examples |
 | `get_work("Namespace/Page")` | A work with its tropes |
 | `list_index(page)` | The links of an index page |
@@ -31,4 +31,4 @@ The pages [Read pages](docs/client.md) and [Connection and errors](docs/connecti
 ## How to report results
 
 - Name TV Tropes as the source and give the page address.
-- A list of examples can be incomplete, and an empty list can come from a changed page.
+- A list of examples can be incomplete. `TVTropesError` means that the page could not be read, not that the trope has no examples.

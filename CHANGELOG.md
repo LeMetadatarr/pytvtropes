@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.0.4a1](https://github.com/LeMetadatarr/pytvtropes/tree/0.0.4a1) (2026-12-23)
+
+[Full Changelog](https://github.com/LeMetadatarr/pytvtropes/compare/0.0.3a1...0.0.4a1)
+
+**Merged pull requests:**
+
+- fix: raise on a page that cannot be read [\#17](https://github.com/LeMetadatarr/pytvtropes/pull/17) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.3a1](https://github.com/LeMetadatarr/pytvtropes/tree/0.0.3a1) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pytvtropes/compare/0.0.2a1...0.0.3a1)
+
+**Merged pull requests:**
+
+- fix\(ci\): require Python 3.11 or later [\#9](https://github.com/LeMetadatarr/pytvtropes/pull/9) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.2a1](https://github.com/LeMetadatarr/pytvtropes/tree/0.0.2a1) (2026-12-22)
 
 [Full Changelog](https://github.com/LeMetadatarr/pytvtropes/compare/0.0.1a1...0.0.2a1)

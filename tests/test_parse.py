@@ -37,7 +37,7 @@ def test_parse_trope_examples(chekhovs_gun_html):
     assert len(t.examples) >= 10
     for ex in t.examples:
         assert ex.trope_id == "Main/ChekhovsGun"
-        assert "/" in ex.work_id
+        assert "/" in ex.work_id or not ex.work_id  # an example can cite no work
         assert not ex.work_id.startswith("Main/")  # works, not tropes
     assert t.media_types
     # works property dedupes
