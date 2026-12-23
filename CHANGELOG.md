@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.4a2](https://github.com/LeMetadatarr/pytvtropes/tree/0.0.4a2) (2026-12-23)
+
+[Full Changelog](https://github.com/LeMetadatarr/pytvtropes/compare/0.0.4a1...0.0.4a2)
+
+**Merged pull requests:**
+
+- docs: README, docs index, navigation and agent hints [\#14](https://github.com/LeMetadatarr/pytvtropes/pull/14) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.4a1](https://github.com/LeMetadatarr/pytvtropes/tree/0.0.4a1) (2026-12-23)
 
 [Full Changelog](https://github.com/LeMetadatarr/pytvtropes/compare/0.0.3a1...0.0.4a1)
