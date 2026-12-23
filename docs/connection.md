@@ -57,6 +57,7 @@ Each hit is a `SearchResult`. `title`, `url` and `snippet` come from the result 
 | :--- | :--- |
 | `requests.HTTPError` | HTTP status 400 or higher |
 | `TVTropesError` | A page that cannot be read, or a FlareSolverr server that gives no page. It is a subclass of `RuntimeError` |
+| `pytvtropes.PageNotFound` | The site says, with status 200, that it has no such article. It is a subclass of `TVTropesError` |
 | `RuntimeError` | The server sent a challenge page or a block page |
 | `requests.ConnectionError`, `requests.Timeout` | Network failure or no answer in time, without `curl-cffi` |
 | `ValueError` | A work name without a namespace, or an unknown dataset config |
