@@ -1,0 +1,32 @@
+[
+ {
+  "url": "https://tvtropes.org/pmwiki/pmwiki.php/Main/ExampleTrope",
+  "status": 200,
+  "body": "<html><head><title>Example Trope - TV Tropes</title></head><body><div id='main-article'><p>An invented trope for the docs examples. It is close to <a class='twikilink' href='/pmwiki/pmwiki.php/Main/OtherExampleTrope'>another invented trope</a>.</p><div class='folderlabel'>Film</div><div class='folder'><ul><li><a class='twikilink' href='/pmwiki/pmwiki.php/Film/ExampleMovie'>Example Movie</a>: an invented use.</li></ul></div><div class='folderlabel'>Literature</div><div class='folder'><ul><li><a class='twikilink' href='/pmwiki/pmwiki.php/Literature/ExampleNovel'>Example Novel</a>: a second invented use.</li></ul></div></div></body></html>"
+ },
+ {
+  "url": "https://tvtropes.org/pmwiki/pmwiki.php/Laconic/ExampleTrope",
+  "status": 200,
+  "body": "<html><head><title>Example Trope (Laconic) - TV Tropes</title></head><body><div id='main-article'><p>One invented sentence.</p></div></body></html>"
+ },
+ {
+  "url": "https://tvtropes.org/pmwiki/pmwiki.php/Film/ExampleMovie",
+  "status": 200,
+  "body": "<html><head><title>Example Movie (Film) - TV Tropes</title></head><body><div id='main-article'><p>An invented film.</p><ul><li><a class='twikilink' href='/pmwiki/pmwiki.php/Main/ExampleTrope'>Example Trope</a>: used one time.</li></ul></div></body></html>"
+ },
+ {
+  "url": "https://tvtropes.org/pmwiki/pmwiki.php/Main/Tropes",
+  "status": 200,
+  "body": "<html><head><title>Tropes - TV Tropes</title></head><body><div id='main-article'><ul><li><a class='twikilink' href='/pmwiki/pmwiki.php/Main/ExampleTrope'>Example Trope</a></li><li><a class='twikilink' href='/pmwiki/pmwiki.php/Main/OtherExampleTrope'>Other</a></li></ul></div></body></html>"
+ },
+ {
+  "url": "https://tvtropes.org/pmwiki/pmwiki.php/Main/RefusedPage",
+  "status": 403,
+  "body": "<html><head><title>Refused - TV Tropes</title></head><body><div id='main-article'><p>no</p></div></body></html>"
+ },
+ {
+  "url": "https://tvtropes.org/pmwiki/pmwiki.php/Laconic/RefusedPage",
+  "status": 403,
+  "body": "<html><head><title>Refused - TV Tropes</title></head><body><div id='main-article'><p>no</p></div></body></html>"
+ }
+]
