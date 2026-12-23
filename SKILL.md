@@ -74,7 +74,7 @@ for r in results:
     print(r.title, r.namespace, r.page, r.snippet)
 ```
 
-Returns `[]` silently when FlareSolverr is unavailable. `SearchResult` fields: `title`, `url`, `snippet`, `namespace`, `page`, `tvtropes_id`.
+Raises `TVTropesError` when the page holds no rendered result, as without FlareSolverr. Returns `[]` only when the page says that there is no result. `SearchResult` fields: `title`, `url`, `snippet`, `namespace`, `page`, `tvtropes_id`.
 
 ### `list_index(page="Tropes", namespace="Main") -> List[Tuple[str, str]]`
 

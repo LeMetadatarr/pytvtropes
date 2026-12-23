@@ -8,8 +8,8 @@ class="gcse-search">``; results only appear after JS executes.
 To get rendered results without a headed browser this module uses FlareSolverr
 (configured via ``PYTVTROPES_FLARESOLVERR_URL`` or the ``flaresolverr_url``
 argument).  When no FlareSolverr URL is configured, ``search()`` falls back to
-plain HTML parsing of the shell page, which returns an empty result list — the
-caller receives ``[]`` rather than an error.
+plain HTML parsing of the shell page, which holds no result, so it raises
+:class:`~pytvtropes.transport.TVTropesError`.
 
 Examples::
 
@@ -37,6 +37,7 @@ from typing import List, Optional
 
 from pytvtropes._parse import link_to_id
 from pytvtropes._clean import clean
+from pytvtropes.transport import TVTropesError
 
 _SEARCH_PATH = "/pmwiki/search_result.php"
 _BASE = "https://tvtropes.org"
@@ -127,7 +128,9 @@ def _fetch_via_flaresolverr(url: str, flaresolverr_url: str, timeout: int = 35) 
     resp.raise_for_status()
     data = resp.json()
     solution = data.get("solution", {})
-    return solution.get("response", "")
+    if data.get("status") != "ok" or solution.get("status", 200) >= 400 or not solution.get("response"):
+        raise TVTropesError(f"FlareSolverr gave no page: {data.get('message') or solution.get('status')}")
+    return solution["response"]
 
 
 def _resolve_flaresolverr_url(explicit: Optional[str]) -> Optional[str]:
@@ -148,14 +151,16 @@ def search(
         query:            The search term (e.g. ``"chekhov gun"``).
         flaresolverr_url: FlareSolverr base URL (e.g. ``"http://localhost:8191"``).
                           Falls back to the ``PYTVTROPES_FLARESOLVERR_URL``
-                          environment variable.  When neither is set the method
-                          returns ``[]`` (the raw page contains no results
-                          without JS execution).
+                          environment variable.  When neither is set the raw
+                          page holds no results and the call raises.
         timeout:          HTTP timeout passed to FlareSolverr, in seconds.
 
     Returns:
-        A list of :class:`SearchResult` objects, or ``[]`` when FlareSolverr is
-        unavailable or the query returns no hits.
+        A list of :class:`SearchResult` objects, or ``[]`` when the query has
+        no hits.
+
+    Raises:
+        TVTropesError: when the page holds no rendered result.
     """
     import urllib.parse
 
@@ -171,4 +176,7 @@ def search(
 
         html = get_html(search_url)
 
-    return _parse_search_html(html)
+    results = _parse_search_html(html)
+    if not results and "gs-no-results-result" not in html:
+        raise TVTropesError("the page holds no search result; FlareSolverr renders them")
+    return results
